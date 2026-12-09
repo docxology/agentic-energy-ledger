@@ -331,3 +331,87 @@ def posterior_figure(r: CreationResult, out: Path) -> Path:
     _bits_axis(b, r)
     fig.tight_layout()
     return _save(fig, out)
+
+
+def cover_figure(r: CreationResult, out: Path, meta: dict[str, str]) -> Path:
+    """Cover: title and author block, headline numbers derived from the run, and three small summary panels."""
+    t = r.report.totals
+    tokens = sum(u.usage.total for u in r.usages)
+    d = r.default_timing
+    fig = plt.figure(figsize=(8.2, 6.4), facecolor="white")
+    fig.add_artist(plt.Rectangle((0, 0.70), 1, 0.30, transform=fig.transFigure, color="#0F2A43", zorder=0))
+    fig.text(0.05, 0.925, meta["title"], color="white", fontsize=20, fontweight="bold", va="center")
+    fig.text(0.05, 0.855, meta["subtitle"], color="#CFE3F5", fontsize=9.5, va="center", wrap=True)
+    fig.text(0.05, 0.775, meta["author"], color="white", fontsize=12.5, fontweight="bold", va="center")
+    fig.text(
+        0.05,
+        0.735,
+        f"v{meta['version']}  ·  {meta['date']}  ·  {meta['license']}  ·  {meta['repo']}",
+        color="#CFE3F5",
+        fontsize=8.5,
+        va="center",
+    )
+    tiles = [
+        (f"{t.requests}", "model requests"),
+        (f"{tokens / 1e6:.1f} M", "tokens"),
+        (
+            f"{t.joules_central / 1e3:,.0f} kJ",
+            f"central energy ({t.joules_low / 1e3:,.0f} to {t.joules_high / 1e3:,.0f})",
+        ),
+        (f"{d['wall_s'] / 60:.0f} min", f"wall-clock, {d['active_fraction']:.0%} active"),
+        (f"{r.bits_gained:.2f} bits", "gained about total energy"),
+    ]
+    for i, (big, small) in enumerate(tiles):
+        x = 0.05 + i * 0.19
+        fig.text(x, 0.625, big, fontsize=15, fontweight="bold", color=BLUE if i != 4 else ORANGE, va="center")
+        fig.text(x, 0.585, small, fontsize=7, color="#444444", va="center")
+    ax1 = fig.add_axes((0.07, 0.17, 0.24, 0.33))
+    kinds = [k for k in KIND_COLOURS if any(x.kind == k for x in r.timings)]
+    ax1.barh(
+        kinds,
+        [sum(x.wall_s for x in r.timings if x.kind == k) / 60 for k in kinds],
+        color=[KIND_COLOURS[k] for k in kinds],
+    )
+    ax1.invert_yaxis()
+    ax1.set_title("clock time by kind (min)", fontsize=8.5)
+    ax1.tick_params(labelsize=7.5)
+    ax2 = fig.add_axes((0.40, 0.17, 0.24, 0.33))
+    tok = {c: sum(getattr(u.usage, c) for u in r.usages) for c in TOKEN_CATEGORIES}
+    en = dict.fromkeys(TOKEN_CATEGORIES, 0.0)
+    for u in r.usages:
+        for c, j in r.model.central_by_category(u.model, u.usage).items():
+            en[c] += j
+    for y, vals in enumerate((tok, en)):
+        left, tot = 0.0, sum(vals.values())
+        for c in TOKEN_CATEGORIES:
+            ax2.barh(y, vals[c] / tot, left=left, color=CAT_COLOURS[c], edgecolor="white", lw=0.4)
+            left += vals[c] / tot
+    ax2.set_yticks([0, 1], ["tokens", "energy"], fontsize=7.5)
+    ax2.invert_yaxis()
+    ax2.set_xlim(0, 1)
+    ax2.xaxis.set_major_formatter(lambda x, _: f"{x:.0%}")
+    ax2.tick_params(labelsize=7.5)
+    ax2.set_title("tokens vs joules by category", fontsize=8.5)
+    ax2.legend(
+        handles=[Patch(color=CAT_COLOURS[c], label=CAT_LABELS[c]) for c in TOKEN_CATEGORIES],
+        frameon=False,
+        fontsize=6.5,
+        ncol=2,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.12),
+    )
+    ax3 = fig.add_axes((0.73, 0.17, 0.24, 0.33))
+    ax3.bar(range(len(BIN_LABELS)), [r.posterior[b] for b in BIN_LABELS], color=ORANGE)
+    ax3.set_xticks(range(len(BIN_LABELS)), ["<10k", "10-100k", "100k-1M", ">1M"], fontsize=7, rotation=20)
+    ax3.set_ylim(0, 1)
+    ax3.tick_params(labelsize=7.5)
+    ax3.set_title("belief over energy (J)", fontsize=8.5)
+    fig.text(
+        0.05,
+        0.025,
+        "Tokens, joules and bits of uncertainty reduced, per step and per model. "
+        "Energy rests on assumed coefficients; local calibration pending.",
+        fontsize=7,
+        color="#555555",
+    )
+    return _save(fig, out)

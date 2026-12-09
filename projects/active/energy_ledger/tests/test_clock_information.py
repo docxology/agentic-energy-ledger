@@ -9,7 +9,7 @@ import pytest
 
 from energy_ledger.creation import analyse, prose_words
 from energy_ledger.energy import EnergyModel
-from energy_ledger.figures import portfolio_figure, resources_figure, timeline_figure, voi_figure
+from energy_ledger.figures import cover_figure, portfolio_figure, resources_figure, timeline_figure, voi_figure
 from energy_ledger.manuscript_variables import build_variables
 from energy_ledger.models import TokenUsage, UsageRecord
 from energy_ledger.questions import bin_index, conditional_question, labels_for, measured_question, nominal_total
@@ -84,3 +84,22 @@ def test_new_figures_and_variables(result, tmp_path: Path) -> None:
     for k in ("WALL_MIN", "ACTIVE_PCT", "BITS_NOMINAL", "CLOCK_TABLE", "KIND_TABLE", "QUESTION_TABLE", "VOI_TOP"):
         assert v[k]
     assert all(isinstance(x, str) for x in v.values())
+
+
+def test_cover_figure_and_zenodo_metadata(result, tmp_path: Path) -> None:
+    import json
+
+    meta = {
+        "title": "T",
+        "subtitle": "S",
+        "author": "Daniel Friedman",
+        "version": "0.1.0",
+        "date": "2026-12-09",
+        "license": "Apache-2.0",
+        "repo": "o/r",
+    }
+
+    assert cover_figure(result, tmp_path / "c.png", meta).stat().st_size > 10000
+    z = json.loads((ROOT / ".zenodo.json").read_text())
+    assert z["creators"][0]["name"] == "Friedman, Daniel" and z["license"] == "apache-2.0"
+    assert json.loads((ROOT / "codemeta.json").read_text())["author"][0]["familyName"] == "Friedman"

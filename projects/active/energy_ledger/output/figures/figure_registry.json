@@ -1,6 +1,20 @@
 {
-  "fig:step_energy": {
+  "fig:cover": {
     "figure_id": "figure_000",
+    "filename": "cover.png",
+    "caption": "Cover: the energy and information ledger of its own creation",
+    "label": "fig:cover",
+    "section": "Results",
+    "width": "0.8\\textwidth",
+    "placement": "h",
+    "generated_by": "creation_analysis.py",
+    "metadata": {
+      "alt_text": "Title and author block above five headline numbers (requests, tokens, central energy, wall-clock, bits gained) and three panels: clock time by kind, token versus energy share by category, and the belief over total energy.",
+      "source": "energy_ledger"
+    }
+  },
+  "fig:step_energy": {
+    "figure_id": "figure_001",
     "filename": "step_energy.png",
     "caption": "Energy of the creation by step",
     "label": "fig:step_energy",
@@ -14,7 +28,7 @@
     }
   },
   "fig:token_energy_share": {
-    "figure_id": "figure_001",
+    "figure_id": "figure_002",
     "filename": "token_energy_share.png",
     "caption": "Share of tokens versus share of central energy by category",
     "label": "fig:token_energy_share",
@@ -28,7 +42,7 @@
     }
   },
   "fig:timeline": {
-    "figure_id": "figure_002",
+    "figure_id": "figure_003",
     "filename": "timeline.png",
     "caption": "Creation timeline on the clock",
     "label": "fig:timeline",
@@ -42,7 +56,7 @@
     }
   },
   "fig:resources": {
-    "figure_id": "figure_003",
+    "figure_id": "figure_004",
     "filename": "resources.png",
     "caption": "Resources by kind of work",
     "label": "fig:resources",
@@ -56,7 +70,7 @@
     }
   },
   "fig:voi": {
-    "figure_id": "figure_004",
+    "figure_id": "figure_005",
     "filename": "voi.png",
     "caption": "Value of information per coefficient",
     "label": "fig:voi",
@@ -70,7 +84,7 @@
     }
   },
   "fig:portfolio": {
-    "figure_id": "figure_005",
+    "figure_id": "figure_006",
     "filename": "portfolio.png",
     "caption": "Information portfolio",
     "label": "fig:portfolio",
@@ -84,7 +98,7 @@
     }
   },
   "fig:posterior": {
-    "figure_id": "figure_006",
+    "figure_id": "figure_007",
     "filename": "posterior.png",
     "caption": "Monte-Carlo distribution of total energy and the belief update",
     "label": "fig:posterior",

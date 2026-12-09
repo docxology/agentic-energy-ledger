@@ -69,6 +69,9 @@ def test_analysis_script_end_to_end(tmp_path: Path) -> None:
     (work / "scripts" / "creation_analysis.py").write_text((ROOT / "scripts" / "creation_analysis.py").read_text())
     (work / "src").mkdir()
     (work / "data").mkdir()
+    (work / "manuscript").mkdir()
+    (work / "manuscript" / "config.yaml").write_text((ROOT / "manuscript" / "config.yaml").read_text())
+    (work / "manuscript" / "02_x.md").write_text("Some words here.\n")
     for f in (ROOT / "data").glob("creation_*.json"):
         (work / "data" / f.name).write_text(f.read_text())
     r = subprocess.run(

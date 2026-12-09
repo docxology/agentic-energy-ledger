@@ -1,0 +1,101 @@
+{
+ "t0": 1796841840.0,
+ "steps": [
+  {
+   "name": "01-explore-template",
+   "start": 1796841840.0,
+   "end": 1796841900.0,
+   "kind": "planning"
+  },
+  {
+   "name": "02-create-private-repo",
+   "start": 1796841900.0,
+   "end": 1796841925.0,
+   "kind": "ops"
+  },
+  {
+   "name": "03-implement-ledger-core",
+   "start": 1796841925.0,
+   "end": 1796842040.0,
+   "kind": "software"
+  },
+  {
+   "name": "04-tests-lint-typecheck",
+   "start": 1796842040.0,
+   "end": 1796842090.0,
+   "kind": "software"
+  },
+  {
+   "name": "05-cli-usage-export",
+   "start": 1796842090.0,
+   "end": 1796842130.0,
+   "kind": "software"
+  },
+  {
+   "name": "06-docs-and-publish",
+   "start": 1796842130.0,
+   "end": 1796842325.0,
+   "kind": "ops"
+  },
+  {
+   "name": "07-pr-ci-monitor-and-fix",
+   "start": 1796842325.0,
+   "end": 1796842550.0,
+   "kind": "ops"
+  },
+  {
+   "name": "08-scope-standalone-rebuild",
+   "start": 1796842550.0,
+   "end": 1796842727.0,
+   "kind": "planning"
+  },
+  {
+   "name": "09-restructure-and-library-extensions",
+   "start": 1796842727.0,
+   "end": 1796842970.0,
+   "kind": "software"
+  },
+  {
+   "name": "10-tests-and-coverage",
+   "start": 1796842970.0,
+   "end": 1796843150.0,
+   "kind": "software"
+  },
+  {
+   "name": "11-manuscript-and-metadata",
+   "start": 1796843150.0,
+   "end": 1796843255.0,
+   "kind": "manuscript"
+  },
+  {
+   "name": "12-render-validate-debug",
+   "start": 1796843255.0,
+   "end": 1796843400.0,
+   "kind": "manuscript"
+  },
+  {
+   "name": "13-trim-ci-docs-and-final-refresh",
+   "start": 1796843400.0,
+   "end": 1796843533.7533853,
+   "kind": "ops"
+  },
+  {
+   "name": "14-visuals-authorship-cleanup",
+   "start": 1796843533.7533853,
+   "end": 1796844064.54,
+   "kind": "manuscript"
+  },
+  {
+   "name": "15-clock-time-and-information-methods",
+   "kind": "software",
+   "start": 1796844064.54,
+   "end": 1796844412.964
+  },
+  {
+   "name": "16-manuscript-final-render",
+   "kind": "manuscript",
+   "start": 1796844412.964,
+   "end": 1796845776.127
+  }
+ ]
+}

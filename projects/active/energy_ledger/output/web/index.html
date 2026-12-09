@@ -891,6 +891,15 @@ class="toc-section-number">8</span> References</a></li>
 </nav>
 <main id="main-content" tabindex="-1">
 
+<figure id="fig:cover">
+<a class="figure-full-size-link" href="../figures/cover.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Cover."><img src="../figures/cover.png" style="width:100.0%"
+alt="Title and author block above five headline numbers (requests, tokens, central energy, wall-clock, bits gained) and three panels: clock time by kind, token versus energy share by category, and the belief over total energy." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Cover. Title and author block, headline
+numbers from the run (requests, tokens, central energy, wall-clock, bits
+gained), and three summaries: clock time by kind of work, token share
+versus energy share by category, and the belief over the total-energy
+decade.</figcaption>
+</figure>
 <h1 data-number="1" id="sec:abstract"><span
 class="header-section-number">1</span> Abstract</h1>
 <p>Agentic research consumes tokens, tokens consume electricity, and the
@@ -909,19 +918,19 @@ ratio to the Landauer limit <span class="math inline">\(k_B T \ln
 data-cites="landauer1961irreversibility">(<a
 href="#ref-landauer1961irreversibility" role="doc-biblioref">Landauer
 1961</a>)</span>.</p>
-<p>The first measurement is the ledger’s own creation. 168 model
-requests on <code>claude-sonnet-5-5</code> used 338 uncached input,
-426,923 cache-write, 39,493,394 cache-read and 191,138 output tokens.
-Under assumed per-token energy bands this is 983,923 J (273 Wh) central,
-with a band of 111,218 to 9,431,971 J. Asked “what was the total energy
-of creating this repository?” over four decade-wide bins (prior 2.00
-bits), the propagated belief has entropy 0.93 bits, a gain of 1.07 bits,
-or about 921,812 J per bit.</p>
+<p>The first measurement is the ledger’s own creation. 197 model
+requests on <code>claude-sonnet-5-5</code> used 400 uncached input,
+457,782 cache-write, 45,304,886 cache-read and 203,938 output tokens.
+Under assumed per-token energy bands this is 1,088,092 J (302 Wh)
+central, with a band of 122,175 to 10,542,076 J. Asked “what was the
+total energy of creating this repository?” over four decade-wide bins
+(prior 2.00 bits), the propagated belief has entropy 0.90 bits, a gain
+of 1.10 bits, or about 987,829 J per bit.</p>
 <p>Clock time is recorded alongside order and progress: the session took
-47.4 minutes of wall-clock, 36.2 of them agent-active (77%), for 168
-requests, about 348 kJ and 16.7 minutes per thousand words of manuscript
-prose. Scoring four questions the work answered gives a nominal 6.1 bits
-(4.0 from measured quantities, 2.1 conditional on assumptions), an upper
+69.5 minutes of wall-clock, 41.2 of them agent-active (59%), for 197
+requests, about 378 kJ and 24.2 minutes per thousand words of manuscript
+prose. Scoring four questions the work answered gives a nominal 6.2 bits
+(4.0 from measured quantities, 2.2 conditional on assumptions), an upper
 bound because the questions are correlated and their priors were set
 after the fact.</p>
 <p>Because providers publish no per-token energy, the ledger also
@@ -1124,7 +1133,7 @@ the agentic work that created this repository?
 is uniform (2.00 bits).</p>
 <h2 data-number="4.1" id="sec:res_tokens"><span
 class="header-section-number">4.1</span> Tokens</h2>
-<p>The creation session spanned 47 minutes and made 168 deduplicated
+<p>The creation session spanned 70 minutes and made 197 deduplicated
 requests across 16 attributed steps on <code>claude-sonnet-5-5</code>.
 Advisor models configured for the session: <code>claude-opus-5-5</code>;
 their tokens are not reported in the transcript usage and are
@@ -1143,31 +1152,31 @@ category’s share of tokens and of central energy.</caption>
 <tbody>
 <tr class="odd">
 <td>uncached input</td>
-<td style="text-align: right;">338</td>
+<td style="text-align: right;">400</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 </tr>
 <tr class="even">
 <td>cache write</td>
-<td style="text-align: right;">426,923</td>
-<td style="text-align: right;">1.1%</td>
-<td style="text-align: right;">5.2%</td>
+<td style="text-align: right;">457,782</td>
+<td style="text-align: right;">1.0%</td>
+<td style="text-align: right;">5.0%</td>
 </tr>
 <tr class="odd">
 <td>cache read</td>
-<td style="text-align: right;">39,493,394</td>
-<td style="text-align: right;">98.5%</td>
-<td style="text-align: right;">48.2%</td>
+<td style="text-align: right;">45,304,886</td>
+<td style="text-align: right;">98.6%</td>
+<td style="text-align: right;">50.0%</td>
 </tr>
 <tr class="even">
-<td>output (of which thinking: 52,441)</td>
-<td style="text-align: right;">191,138</td>
-<td style="text-align: right;">0.5%</td>
-<td style="text-align: right;">46.6%</td>
+<td>output (of which thinking: 54,450)</td>
+<td style="text-align: right;">203,938</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;">45.0%</td>
 </tr>
 <tr class="odd">
 <td><strong>all categories</strong></td>
-<td style="text-align: right;"><strong>40,111,793</strong></td>
+<td style="text-align: right;"><strong>45,967,006</strong></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 </tr>
@@ -1359,22 +1368,22 @@ fact and are judgment calls.</caption>
 </tr>
 <tr class="even">
 <td>16-manuscript-final-render</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">22,488</td>
-<td style="text-align: right;">2,438,796</td>
-<td style="text-align: right;">12,390</td>
-<td style="text-align: right;">61,703</td>
-<td>7,019 to 585,442</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">53,347</td>
+<td style="text-align: right;">8,250,288</td>
+<td style="text-align: right;">25,190</td>
+<td style="text-align: right;">165,872</td>
+<td>17,976 to 1,695,547</td>
 </tr>
 </tbody>
 </table></div>
 <h2 data-number="4.2" id="sec:res_energy"><span
 class="header-section-number">4.2</span> Energy</h2>
-<p>Under the assumed bands the interval total is 111,218 to 9,431,971 J,
-central 983,923 J (30.9 to 2,620 Wh, central 273 Wh). Monte-Carlo draws
-(20,000) give a 95% interval of 249,303 to 5,534,141 J with median
-1,497,751 J. Local compute added 700 J (method: cpu-time-estimate),
+<p>Under the assumed bands the interval total is 122,175 to 10,542,076
+J, central 1,088,092 J (33.9 to 2,928 Wh, central 302 Wh). Monte-Carlo
+draws (20,000) give a 95% interval of 272,952 to 6,241,774 J with median
+1,647,245 J. Local compute added 700 J (method: cpu-time-estimate),
 which is negligible beside the model-side estimate.</p>
 <figure id="fig:step_energy">
 <a class="figure-full-size-link" href="../figures/step_energy.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Energy by step."><img src="../figures/step_energy.png" style="width:100.0%"
@@ -1385,10 +1394,10 @@ central as a dot.</figcaption>
 </figure>
 <h2 data-number="4.3" id="sec:res_clock"><span
 class="header-section-number">4.3</span> Clock time and resources</h2>
-<p>The session took <strong>47.4 minutes</strong> of wall-clock. At the
-default threshold 36.2 minutes (77%) were agent-active; the active
-fraction is 64% at the 60 s threshold and 77% at 300 s. Central energy
-over active time implies a mean power of 453 W, a model-implied
+<p>The session took <strong>69.5 minutes</strong> of wall-clock. At the
+default threshold 41.2 minutes (59%) were agent-active; the active
+fraction is 48% at the 60 s threshold and 67% at 300 s. Central energy
+over active time implies a mean power of 440 W, a model-implied
 figure.</p>
 <figure id="fig:timeline">
 <a class="figure-full-size-link" href="../figures/timeline.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Creation on the clock."><img src="../figures/timeline.png" style="width:100.0%"
@@ -1544,10 +1553,10 @@ waiting.</caption>
 <tr class="even">
 <td>16-manuscript-final-render</td>
 <td>manuscript</td>
-<td style="text-align: right;">4.5</td>
-<td style="text-align: right;">4.4</td>
-<td style="text-align: right;">99%</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">26.7</td>
+<td style="text-align: right;">9.4</td>
+<td style="text-align: right;">35%</td>
+<td style="text-align: right;">43</td>
 </tr>
 </tbody>
 </table></div>
@@ -1575,21 +1584,21 @@ waiting.</caption>
 <td style="text-align: right;">16.3</td>
 <td style="text-align: right;">12.9</td>
 <td style="text-align: right;">441</td>
-<td style="text-align: right;">45%</td>
+<td style="text-align: right;">41%</td>
 </tr>
 <tr class="odd">
 <td>ops</td>
 <td style="text-align: right;">9.6</td>
 <td style="text-align: right;">5.8</td>
 <td style="text-align: right;">161</td>
-<td style="text-align: right;">16%</td>
+<td style="text-align: right;">15%</td>
 </tr>
 <tr class="even">
 <td>manuscript</td>
-<td style="text-align: right;">17.5</td>
-<td style="text-align: right;">15.3</td>
-<td style="text-align: right;">310</td>
-<td style="text-align: right;">31%</td>
+<td style="text-align: right;">39.7</td>
+<td style="text-align: right;">20.3</td>
+<td style="text-align: right;">414</td>
+<td style="text-align: right;">38%</td>
 </tr>
 </tbody>
 </table></div>
@@ -1601,19 +1610,19 @@ active minutes, central energy, and model-implied mean
 power.</figcaption>
 </figure>
 <p><strong>Cost of a manuscript.</strong> Steps tagged manuscript took
-17.5 minutes and 310 kJ (31% of the total). That is a lower bound for
+39.7 minutes and 414 kJ (38% of the total). That is a lower bound for
 producing the manuscript, since it depends on the software, analysis and
 operations around it; the whole-project figures are the upper bound. The
-numbered sections hold 2,828 words of prose, so the whole project cost
-348 kJ and 16.7 minutes per thousand words, or 14,184 tokens per
+numbered sections hold 2,875 words of prose, so the whole project cost
+378 kJ and 24.2 minutes per thousand words, or 15,989 tokens per
 word.</p>
 <h2 data-number="4.4" id="sec:res_info"><span
 class="header-section-number">4.4</span> Information</h2>
 <p>Binning the Monte-Carlo draws gives the posterior in the posterior
-figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.348 for 100 kJ to 1
-MJ and 0.652 above 1 MJ. Entropy falls from 2.00 to 0.93 bits, a gain of
-<strong>1.07 bits</strong>. This gives <strong>921,812 J per
-bit</strong> (band 104,779 to 8,830,939), about 3.21e+26 times the
+figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.314 for 100 kJ to 1
+MJ and 0.686 above 1 MJ. Entropy falls from 2.00 to 0.90 bits, a gain of
+<strong>1.10 bits</strong>. This gives <strong>987,829 J per
+bit</strong> (band 111,481 to 9,565,154), about 3.44e+26 times the
 Landauer floor.</p>
 <figure id="fig:posterior">
 <a class="figure-full-size-link" href="../figures/posterior.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Left: Monte-Carlo distribution of total energy with decade edges, median"><img src="../figures/posterior.png" style="width:100.0%"
@@ -1623,7 +1632,7 @@ energy with decade edges, median and 95% interval. Right: prior and
 posterior belief over the energy decade.</figcaption>
 </figure>
 <p>A secondary question asks whether output tokens account for more than
-half of the joules. Given the bands the probability is 0.38: cache reads
+half of the joules. Given the bands the probability is 0.36: cache reads
 are so numerous that the answer depends on the ratio of cache-read to
 output coefficients, which the assumed bands do not pin down. Only
 measurement narrows it, as described in the local-LLM calibration
@@ -1656,7 +1665,7 @@ conditional ones use entropy reduction.</caption>
 <td>Total energy decade (J)</td>
 <td>assumption-conditional</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">1.07</td>
+<td style="text-align: right;">1.10</td>
 </tr>
 <tr class="even">
 <td>Q2</td>
@@ -1688,12 +1697,12 @@ alt="Bits gained per question, measured versus assumption-conditional, against e
 ceiling. Measured and assumption-conditional bits are separate
 classes.</figcaption>
 </figure>
-<p>The nominal total is 6.1 bits, 4.0 measured and 2.1 conditional, an
-upper bound. Against it the session cost 159,992 J per nominal bit, or
-6.3 bits per megajoule, 0.13 bits per minute and 2.2 bits per thousand
+<p>The nominal total is 6.2 bits, 4.0 measured and 2.2 conditional, an
+upper bound. Against it the session cost 175,955 J per nominal bit, or
+5.7 bits per megajoule, 0.09 bits per minute and 2.2 bits per thousand
 words. These rates compare designs of the same ledger, not research
 projects: the measured questions are near the ceiling by construction,
-so the informative number is the one about the physical quantity, 1.07
+so the informative number is the one about the physical quantity, 1.10
 bits about energy.</p>
 <p><strong>Which measurement is worth most.</strong> Learning
 <code>sonnet/cache_read</code> exactly adds an expected 0.27 bits about

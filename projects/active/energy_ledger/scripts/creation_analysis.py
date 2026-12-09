@@ -16,6 +16,13 @@ sys.path.insert(0, str(ROOT / "src"))
 
 FIGURES = (
     (
+        "cover.png",
+        "Cover: the energy and information ledger of its own creation",
+        "fig:cover",
+        "Title and author block above five headline numbers (requests, tokens, central energy, wall-clock, bits gained) "
+        "and three panels: clock time by kind, token versus energy share by category, and the belief over total energy.",
+    ),
+    (
         "step_energy.png",
         "Energy of the creation by step",
         "fig:step_energy",
@@ -87,6 +94,7 @@ def main() -> int:
     from energy_ledger.accounting import render_markdown, report_json
     from energy_ledger.creation import analyse
     from energy_ledger.figures import (
+        cover_figure,
         portfolio_figure,
         posterior_figure,
         resources_figure,
@@ -121,6 +129,19 @@ def main() -> int:
         )
     )
     fig = out / "figures"
+    import yaml
+
+    cfg = yaml.safe_load((ROOT / "manuscript" / "config.yaml").read_text())
+    meta = {
+        "title": cfg["paper"]["title"],
+        "subtitle": cfg["paper"]["subtitle"],
+        "author": cfg["authors"][0]["name"],
+        "version": cfg["paper"]["version"],
+        "date": cfg["paper"]["date"],
+        "license": cfg["metadata"]["license"],
+        "repo": cfg["publication"]["github_repository"],
+    }
+    cover_figure(result, fig / "cover.png", meta)
     step_energy_figure(result, fig / "step_energy.png")
     token_energy_share_figure(result, fig / "token_energy_share.png")
     timeline_figure(result, fig / "timeline.png")

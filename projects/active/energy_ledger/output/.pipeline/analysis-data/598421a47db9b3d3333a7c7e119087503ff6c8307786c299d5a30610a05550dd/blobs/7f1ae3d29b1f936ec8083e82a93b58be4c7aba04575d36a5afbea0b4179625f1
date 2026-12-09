@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Friedman" />
+  <meta name="description" content="Per-step tokens, joules and bits of uncertainty reduced, applied first to its own creation" />
+  <title>An Agentic Energy and Information Ledger</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header id="title-block-header">
+<h1 class="title">An Agentic Energy and Information Ledger</h1>
+<p class="subtitle">Per-step tokens, joules and bits of uncertainty
+reduced, applied first to its own creation</p>
+<p class="author">Daniel Friedman</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#sec:abstract" id="toc-sec:abstract"><span
+class="toc-section-number">1</span> Abstract</a></li>
+<li><a href="#sec:introduction" id="toc-sec:introduction"><span
+class="toc-section-number">2</span> Introduction</a>
+<ul>
+<li><a href="#sec:contributions" id="toc-sec:contributions"><span
+class="toc-section-number">2.1</span> Contributions</a></li>
+<li><a href="#sec:noclaims" id="toc-sec:noclaims"><span
+class="toc-section-number">2.2</span> What this paper does not
+claim</a></li>
+</ul></li>
+<li><a href="#sec:methodology" id="toc-sec:methodology"><span
+class="toc-section-number">3</span> Methodology</a>
+<ul>
+<li><a href="#sec:tokens" id="toc-sec:tokens"><span
+class="toc-section-number">3.1</span> Tokens</a></li>
+<li><a href="#sec:energy" id="toc-sec:energy"><span
+class="toc-section-number">3.2</span> Energy</a></li>
+<li><a href="#sec:information" id="toc-sec:information"><span
+class="toc-section-number">3.3</span> Information</a></li>
+<li><a href="#sec:clock" id="toc-sec:clock"><span
+class="toc-section-number">3.4</span> Clock time</a></li>
+<li><a href="#sec:portfolio" id="toc-sec:portfolio"><span
+class="toc-section-number">3.5</span> Questions and their bits</a></li>
+<li><a href="#sec:voi" id="toc-sec:voi"><span
+class="toc-section-number">3.6</span> Value of information</a></li>
+<li><a href="#sec:landauer" id="toc-sec:landauer"><span
+class="toc-section-number">3.7</span> Joules per bit and the physical
+floor</a></li>
+<li><a href="#sec:integrity" id="toc-sec:integrity"><span
+class="toc-section-number">3.8</span> Integrity</a></li>
+</ul></li>
+<li><a href="#sec:results" id="toc-sec:results"><span
+class="toc-section-number">4</span> Results: the ledger accounts for its
+own creation</a>
+<ul>
+<li><a href="#sec:res_tokens" id="toc-sec:res_tokens"><span
+class="toc-section-number">4.1</span> Tokens</a></li>
+<li><a href="#sec:res_energy" id="toc-sec:res_energy"><span
+class="toc-section-number">4.2</span> Energy</a></li>
+<li><a href="#sec:res_clock" id="toc-sec:res_clock"><span
+class="toc-section-number">4.3</span> Clock time and resources</a></li>
+<li><a href="#sec:res_info" id="toc-sec:res_info"><span
+class="toc-section-number">4.4</span> Information</a></li>
+<li><a href="#sec:res_worth" id="toc-sec:res_worth"><span
+class="toc-section-number">4.5</span> What the work is worth in
+bits</a></li>
+<li><a href="#sec:reading" id="toc-sec:reading"><span
+class="toc-section-number">4.6</span> Reading the result</a></li>
+</ul></li>
+<li><a href="#sec:local" id="toc-sec:local"><span
+class="toc-section-number">5</span> Local-LLM calibration protocol</a>
+<ul>
+<li><a href="#sec:verified" id="toc-sec:verified"><span
+class="toc-section-number">5.1</span> What was verified, and what was
+not</a></li>
+<li><a href="#sec:transfer" id="toc-sec:transfer"><span
+class="toc-section-number">5.2</span> Transfer limits</a></li>
+</ul></li>
+<li><a href="#sec:limits" id="toc-sec:limits"><span
+class="toc-section-number">6</span> Limitations and threats to
+validity</a></li>
+<li><a href="#sec:reproducibility" id="toc-sec:reproducibility"><span
+class="toc-section-number">7</span> Reproducibility</a></li>
+<li><a href="#sec:references" id="toc-sec:references"><span
+class="toc-section-number">8</span> References</a></li>
+</ul>
+</nav>
+<main id="main-content" tabindex="-1">
+
+<h1 data-number="1" id="sec:abstract"><span
+class="header-section-number">1</span> Abstract</h1>
+<p>Agentic research consumes tokens, tokens consume electricity, and the
+point of research is to remove uncertainty about a question. We describe
+a ledger that joins these three quantities per step: provider-reported
+tokens by model (input, cache-write, cache-read, output), energy in
+joules with explicit low/central/high uncertainty bands, and bits of
+uncertainty reduced about a stated question, scored both by entropy
+reduction and, when ground truth exists, by a proper log score <span
+class="citation" data-cites="good1952rational gneiting2007strictly">(<a
+href="#ref-good1952rational" role="doc-biblioref">Good 1952</a>; <a
+href="#ref-gneiting2007strictly" role="doc-biblioref">Gneiting and
+Raftery 2007</a>)</span>. The ledger reports joules per bit and its
+ratio to the Landauer limit <span class="math inline">\(k_B T \ln
+2\)</span> <span class="citation"
+data-cites="landauer1961irreversibility">(<a
+href="#ref-landauer1961irreversibility" role="doc-biblioref">Landauer
+1961</a>)</span>.</p>
+<p>The first measurement is the ledger’s own creation. 168 model
+requests on <code>claude-sonnet-5-5</code> used 338 uncached input,
+426,923 cache-write, 39,493,394 cache-read and 191,138 output tokens.
+Under assumed per-token energy bands this is 983,923 J (273 Wh) central,
+with a band of 111,218 to 9,431,971 J. Asked “what was the total energy
+of creating this repository?” over four decade-wide bins (prior 2.00
+bits), the propagated belief has entropy 0.93 bits, a gain of 1.07 bits,
+or about 921,812 J per bit.</p>
+<p>Clock time is recorded alongside order and progress: the session took
+47.4 minutes of wall-clock, 36.2 of them agent-active (77%), for 168
+requests, about 348 kJ and 16.7 minutes per thousand words of manuscript
+prose. Scoring four questions the work answered gives a nominal 6.1 bits
+(4.0 from measured quantities, 2.1 conditional on assumptions), an upper
+bound because the questions are correlated and their priors were set
+after the fact.</p>
+<p>Because providers publish no per-token energy, the ledger also
+measures local open-weights inference through the Ollama API with
+idle-baseline subtraction and a regression for prefill and decode joules
+per token. That calibration protocol is implemented and tested against a
+real loopback server but <strong>has not yet been run on physical
+hardware</strong>; every energy figure here is therefore conditional on
+assumed coefficients.</p>
+<p><strong>Keywords:</strong> energy accounting; large language models;
+agentic workflows; information gain; Landauer limit</p>
+
+<hr />
+
+<h1 data-number="2" id="sec:introduction"><span
+class="header-section-number">2</span> Introduction</h1>
+<p>Two bodies of work rarely meet. Energy studies of machine learning
+estimate the cost of training and serving models <span class="citation"
+data-cites="strubell2019energy patterson2021carbon luccioni2023estimating">(<a
+href="#ref-strubell2019energy" role="doc-biblioref">Strubell, Ganesh,
+and McCallum 2019</a>; <a href="#ref-patterson2021carbon"
+role="doc-biblioref">Patterson et al. 2021</a>; <a
+href="#ref-luccioni2023estimating" role="doc-biblioref">Luccioni,
+Viguier, and Ligozat 2023</a>)</span>. Research methodology asks how
+much a piece of work taught us. An agentic research project spends both:
+tokens and watts on one side, answers on the other. We ask a single
+accounting question of any such project: <em>how many joules did it take
+to remove how many bits of uncertainty about what?</em></p>
+<h2 data-number="2.1" id="sec:contributions"><span
+class="header-section-number">2.1</span> Contributions</h2>
+<ol type="1">
+<li><strong>A per-step ledger</strong> of exact provider-reported tokens
+by model, attributed to named time windows, stored as an append-only
+hash-chained file.</li>
+<li><strong>An energy model with honest uncertainty</strong>: joules per
+token as low/central/high bands with correlated Monte-Carlo propagation,
+plus a datacenter overhead (PUE) band. All defaults are labelled
+assumptions.</li>
+<li><strong>An information measure</strong> tied to a stated question:
+entropy reduction as a running estimate and a proper log score on
+resolution.</li>
+<li><strong>A local-LLM calibration path</strong> that turns a local
+model’s wall-measured energy into measured prefill and decode joules per
+token with bootstrap intervals.</li>
+<li><strong>A first measurement</strong>: the ledger accounts for its
+own creation (the Results section).</li>
+</ol>
+<h2 data-number="2.2" id="sec:noclaims"><span
+class="header-section-number">2.2</span> What this paper does not
+claim</h2>
+<p>It does not claim to know the energy per token of any hosted model.
+It does not claim that the bits gained about the creation-energy
+question mean the underlying energy is now known; they measure how far
+the <em>declared assumptions</em> concentrate belief. It does not claim
+the local calibration has been executed on hardware (the local-LLM
+calibration section).</p>
+<p>The software lives in this repository’s
+<code>src/energy_ledger/</code>. It is built and rendered with the
+conventions of the research-project template <span class="citation"
+data-cites="friedman2026template">(<a href="#ref-friedman2026template"
+role="doc-biblioref">Friedman 2026</a>)</span>; no part of the method
+was added to that template.</p>
+
+<hr />
+
+<h1 data-number="3" id="sec:methodology"><span
+class="header-section-number">3</span> Methodology</h1>
+<h2 data-number="3.1" id="sec:tokens"><span
+class="header-section-number">3.1</span> Tokens</h2>
+<p>For each model request the ledger records the provider’s own usage
+fields: uncached input <span
+class="math inline">\(n_{\mathrm{in}}\)</span>, cache-write <span
+class="math inline">\(n_{\mathrm{cw}}\)</span>, cache-read <span
+class="math inline">\(n_{\mathrm{cr}}\)</span> and output <span
+class="math inline">\(n_{\mathrm{out}}\)</span> tokens (thinking tokens
+are a subset of output). Transcripts stream a request as several lines
+sharing one message identifier; the parser keeps one record per
+identifier with the field-wise maximum, because summing lines would
+over-count. Requests are attributed to a step when their timestamp falls
+in the step’s half-open window <span
+class="math inline">\([t_{\mathrm{start}}, t_{\mathrm{end}})\)</span>;
+others are reported as unattributed rather than guessed. Committed usage
+data contains identifiers, models, times and counts only, never prompt
+text.</p>
+<h2 data-number="3.2" id="sec:energy"><span
+class="header-section-number">3.2</span> Energy</h2>
+<p>Energy of a request on model <span class="math inline">\(m\)</span>
+is</p>
+<p><span class="math display">\[
+E =
+\mathrm{PUE}\sum_{c\in\{\mathrm{in},\mathrm{cw},\mathrm{cr},\mathrm{out}\}}
+n_c\, \epsilon_{m,c}
+\]</span></p>
+<p>where <span class="math inline">\(\epsilon_{m,c}\)</span> is joules
+per token for category <span class="math inline">\(c\)</span>. Each
+<span class="math inline">\(\epsilon_{m,c}\)</span> and PUE is a band
+<span class="math inline">\([\ell, \bar{x}, h]\)</span>. Bands combine
+in two ways. <em>Interval</em> totals use all lows, all centrals and all
+highs. <em>Monte-Carlo</em> totals draw each coefficient log-uniformly
+in its band, sharing one draw per (model tier, category) across all
+requests so that coefficient error is correlated rather than averaged
+away, and report percentiles of total joules. Defaults put decode above
+prefill by roughly an order of magnitude and cache reads another order
+lower; they are assumptions, not vendor measurements, and are tagged
+<code>assumption</code> in the code. Local compute is added from the
+best available meter: an external wall meter, GPU board power, RAPL, or,
+weakest, CPU-seconds times an assumed wattage; the method is recorded
+per step.</p>
+<h2 data-number="3.3" id="sec:information"><span
+class="header-section-number">3.3</span> Information</h2>
+<p>A question has mutually exclusive hypotheses and a prior <span
+class="math inline">\(p_0\)</span>. A belief <span
+class="math inline">\(p\)</span> has entropy <span
+class="math inline">\(H(p) = -\sum_h p_h \log_2 p_h\)</span> <span
+class="citation" data-cites="shannon1948mathematical">(<a
+href="#ref-shannon1948mathematical" role="doc-biblioref">Shannon
+1948</a>)</span>. Entropy reduction is <span
+class="math inline">\(H(p_0) - H(p)\)</span>. It is cheap but gameable:
+moving belief to near-certainty lowers entropy whether or not the belief
+is right. When the question resolves to truth <span
+class="math inline">\(h^\ast\)</span> we use the log score gain</p>
+<p><span class="math display">\[
+\Delta_{\log} = \log_2 \frac{p(h^\ast)}{p_0(h^\ast)}
+\]</span></p>
+<p>a strictly proper rule <span class="citation"
+data-cites="good1952rational gneiting2007strictly">(<a
+href="#ref-good1952rational" role="doc-biblioref">Good 1952</a>; <a
+href="#ref-gneiting2007strictly" role="doc-biblioref">Gneiting and
+Raftery 2007</a>)</span>: confident wrong beliefs lose bits. For the
+creation-energy question no ground truth for hosted-model energy exists,
+so only entropy reduction is available and is conditional on the
+declared bands.</p>
+<h2 data-number="3.4" id="sec:clock"><span
+class="header-section-number">3.4</span> Clock time</h2>
+<p>A request’s latency is not in the usage record, but each request is
+issued when the previous turn’s tools finish. The gap between
+consecutive request timestamps inside a step is therefore the active
+turn (model plus tools) when it is at most an idle threshold, and
+waiting otherwise (a person, CI, a pause). Time in a step before its
+first or after its last request is <em>unobserved</em>. The default
+threshold is 120 seconds; every result is also reported at 60 and 300
+seconds. Each step carries a kind (planning, software, ops, manuscript)
+so cost can be summed by kind. Dividing central energy by active time
+gives a model-implied mean power, which is a consistency check on the
+assumed coefficients and not a measurement.</p>
+<h2 data-number="3.5" id="sec:portfolio"><span
+class="header-section-number">3.5</span> Questions and their bits</h2>
+<p>A single question undervalues the work, so four are scored.
+<em>Measured</em> questions (cache-read share of tokens, session
+wall-clock) are resolved by exact measurement of the thing asked: the
+posterior is a point mass and the bits equal the proper log score <span
+class="math inline">\(\log_2(1/p_{\text{truth}})\)</span> under a
+uniform prior. <em>Assumption-conditional</em> questions (total energy
+decade, active fraction) propagate evidence through declared
+assumptions, and their bits are entropy reduction conditional on those
+assumptions. Priors were declared after the session, so the bits measure
+value against a uniform prior over arbitrary bins, not pre-registered
+surprise, and each question’s bits are capped at <span
+class="math inline">\(\log_2\)</span> of its bin count. Bits are summed
+only as a nominal total: outcomes are correlated (energy depends on
+tokens), so the sum is an upper bound.</p>
+<h2 data-number="3.6" id="sec:voi"><span
+class="header-section-number">3.6</span> Value of information</h2>
+<p>Total joules are PUE times the sum over tier and category of tokens
+times a coefficient. Revealing one coefficient exactly, drawn from its
+band, leaves the others uncertain. The expected drop in decade-posterior
+entropy, averaged over the revealed value, is the expected value of
+perfect information in bits. It ranks which coefficient a local
+calibration should pin down first.</p>
+<h2 data-number="3.7" id="sec:landauer"><span
+class="header-section-number">3.7</span> Joules per bit and the physical
+floor</h2>
+<p>Total joules (model plus local) divided by bits gained gives joules
+per bit. Erasing one bit at temperature <span
+class="math inline">\(T\)</span> costs at least <span
+class="math inline">\(k_B T \ln 2\)</span> <span class="citation"
+data-cites="landauer1961irreversibility berut2012experimental">(<a
+href="#ref-landauer1961irreversibility" role="doc-biblioref">Landauer
+1961</a>; <a href="#ref-berut2012experimental"
+role="doc-biblioref">Bérut et al. 2012</a>)</span>, 2.871e-21 J at 300
+K. We report the ratio of observed joules per bit to that floor to make
+the gap visible; it is a scale reference, not a claim that inference
+operates near it.</p>
+<h2 data-number="3.8" id="sec:integrity"><span
+class="header-section-number">3.8</span> Integrity</h2>
+<p>Ledger events are JSON lines, each carrying the SHA-256 of its
+predecessor and its own body. Verification and reporting refuse an
+edited, reordered or inserted event. This is tamper-evidence, not proof
+that what was logged is true.</p>
+
+<hr />
+
+<h1 data-number="4" id="sec:results"><span
+class="header-section-number">4</span> Results: the ledger accounts for
+its own creation</h1>
+<p><strong>Question.</strong> What was the total energy, in joules, of
+the agentic work that created this repository?
+<strong>Hypotheses</strong> are four decade bins of total joules (below
+10 kJ, 10 to 100 kJ, 100 kJ to 1 MJ, above 1 MJ). <strong>Prior</strong>
+is uniform (2.00 bits).</p>
+<h2 data-number="4.1" id="sec:res_tokens"><span
+class="header-section-number">4.1</span> Tokens</h2>
+<p>The creation session spanned 47 minutes and made 168 deduplicated
+requests across 16 attributed steps on <code>claude-sonnet-5-5</code>.
+Advisor models configured for the session: <code>claude-opus-5-5</code>;
+their tokens are not reported in the transcript usage and are
+<strong>not counted</strong>, so all totals are lower bounds.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Provider-reported tokens for the creation session, and each category’s share of tokens and of central energy."><table data-responsive-table="true">
+<caption>Provider-reported tokens for the creation session, and each
+category’s share of tokens and of central energy.</caption>
+<thead>
+<tr class="header">
+<th>category</th>
+<th style="text-align: right;">tokens</th>
+<th style="text-align: right;">share of tokens</th>
+<th style="text-align: right;">share of central energy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>uncached input</td>
+<td style="text-align: right;">338</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr class="even">
+<td>cache write</td>
+<td style="text-align: right;">426,923</td>
+<td style="text-align: right;">1.1%</td>
+<td style="text-align: right;">5.2%</td>
+</tr>
+<tr class="odd">
+<td>cache read</td>
+<td style="text-align: right;">39,493,394</td>
+<td style="text-align: right;">98.5%</td>
+<td style="text-align: right;">48.2%</td>
+</tr>
+<tr class="even">
+<td>output (of which thinking: 52,441)</td>
+<td style="text-align: right;">191,138</td>
+<td style="text-align: right;">0.5%</td>
+<td style="text-align: right;">46.6%</td>
+</tr>
+<tr class="odd">
+<td><strong>all categories</strong></td>
+<td style="text-align: right;"><strong>40,111,793</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+<figure id="fig:token_energy_share">
+<a class="figure-full-size-link" href="../figures/token_energy_share.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Token share versus central-energy share by category."><img src="../figures/token_energy_share.png" style="width:95.0%"
+alt="Two 100 percent stacked bars comparing each token category&#x27;s share of tokens with its share of central energy." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Token share versus central-energy share
+by category. Cache reads dominate the token count; how much they matter
+for energy is set by the assumed coefficients.</figcaption>
+</figure>
+<p>Per step, the same counts are:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Tokens and energy by step. Step windows are assigned after the fact and are judgment calls."><table data-responsive-table="true">
+<caption>Tokens and energy by step. Step windows are assigned after the
+fact and are judgment calls.</caption>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 5%" />
+<col style="width: 7%" />
+<col style="width: 10%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 9%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>step</th>
+<th style="text-align: right;">req.</th>
+<th style="text-align: right;">input</th>
+<th style="text-align: right;">cache wr.</th>
+<th style="text-align: right;">cache rd.</th>
+<th style="text-align: right;">output</th>
+<th style="text-align: right;">central J</th>
+<th>band J</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01-explore-template</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">67,072</td>
+<td style="text-align: right;">291,820</td>
+<td style="text-align: right;">3,632</td>
+<td style="text-align: right;">20,268</td>
+<td>2,257 to 198,870</td>
+</tr>
+<tr class="even">
+<td>02-create-private-repo</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6,456</td>
+<td style="text-align: right;">249,125</td>
+<td style="text-align: right;">3,603</td>
+<td style="text-align: right;">12,412</td>
+<td>1,534 to 101,104</td>
+</tr>
+<tr class="odd">
+<td>03-implement-ledger-core</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">18,205</td>
+<td style="text-align: right;">685,876</td>
+<td style="text-align: right;">19,442</td>
+<td style="text-align: right;">57,077</td>
+<td>7,371 to 421,832</td>
+</tr>
+<tr class="even">
+<td>04-tests-lint-typecheck</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9,268</td>
+<td style="text-align: right;">612,710</td>
+<td style="text-align: right;">2,802</td>
+<td style="text-align: right;">15,190</td>
+<td>1,701 to 147,850</td>
+</tr>
+<tr class="odd">
+<td>05-cli-usage-export</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8,225</td>
+<td style="text-align: right;">645,891</td>
+<td style="text-align: right;">10,191</td>
+<td style="text-align: right;">33,197</td>
+<td>4,164 to 262,097</td>
+</tr>
+<tr class="even">
+<td>06-docs-and-publish</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">18,855</td>
+<td style="text-align: right;">2,444,982</td>
+<td style="text-align: right;">7,522</td>
+<td style="text-align: right;">49,659</td>
+<td>5,379 to 507,903</td>
+</tr>
+<tr class="odd">
+<td>07-pr-ci-monitor-and-fix</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">10,970</td>
+<td style="text-align: right;">3,241,881</td>
+<td style="text-align: right;">3,299</td>
+<td style="text-align: right;">48,141</td>
+<td>4,776 to 552,279</td>
+</tr>
+<tr class="even">
+<td>08-scope-standalone-rebuild</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">20,061</td>
+<td style="text-align: right;">2,259,054</td>
+<td style="text-align: right;">9,264</td>
+<td style="text-align: right;">51,752</td>
+<td>5,763 to 507,943</td>
+</tr>
+<tr class="odd">
+<td>09-restructure-and-library-extensions</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">43,513</td>
+<td style="text-align: right;">4,338,046</td>
+<td style="text-align: right;">39,158</td>
+<td style="text-align: right;">151,262</td>
+<td>18,173 to 1,303,399</td>
+</tr>
+<tr class="even">
+<td>10-tests-and-coverage</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">21,929</td>
+<td style="text-align: right;">4,382,290</td>
+<td style="text-align: right;">8,076</td>
+<td style="text-align: right;">74,605</td>
+<td>7,727 to 811,424</td>
+</tr>
+<tr class="odd">
+<td>11-manuscript-and-metadata</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8,406</td>
+<td style="text-align: right;">2,288,586</td>
+<td style="text-align: right;">5,855</td>
+<td style="text-align: right;">42,526</td>
+<td>4,542 to 443,746</td>
+</tr>
+<tr class="even">
+<td>12-render-validate-debug</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">9,677</td>
+<td style="text-align: right;">1,770,348</td>
+<td style="text-align: right;">4,982</td>
+<td style="text-align: right;">34,364</td>
+<td>3,698 to 354,814</td>
+</tr>
+<tr class="odd">
+<td>13-trim-ci-docs-and-final-refresh</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">12,948</td>
+<td style="text-align: right;">2,454,976</td>
+<td style="text-align: right;">8,314</td>
+<td style="text-align: right;">50,969</td>
+<td>5,587 to 512,401</td>
+</tr>
+<tr class="even">
+<td>14-visuals-authorship-cleanup</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">44,308</td>
+<td style="text-align: right;">8,313,963</td>
+<td style="text-align: right;">27,435</td>
+<td style="text-align: right;">170,935</td>
+<td>18,687 to 1,725,159</td>
+</tr>
+<tr class="odd">
+<td>15-clock-time-and-information-methods</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">104,542</td>
+<td style="text-align: right;">3,075,050</td>
+<td style="text-align: right;">25,173</td>
+<td style="text-align: right;">109,864</td>
+<td>12,840 to 995,707</td>
+</tr>
+<tr class="even">
+<td>16-manuscript-final-render</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">22,488</td>
+<td style="text-align: right;">2,438,796</td>
+<td style="text-align: right;">12,390</td>
+<td style="text-align: right;">61,703</td>
+<td>7,019 to 585,442</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="4.2" id="sec:res_energy"><span
+class="header-section-number">4.2</span> Energy</h2>
+<p>Under the assumed bands the interval total is 111,218 to 9,431,971 J,
+central 983,923 J (30.9 to 2,620 Wh, central 273 Wh). Monte-Carlo draws
+(20,000) give a 95% interval of 249,303 to 5,534,141 J with median
+1,497,751 J. Local compute added 700 J (method: cpu-time-estimate),
+which is negligible beside the model-side estimate.</p>
+<figure id="fig:step_energy">
+<a class="figure-full-size-link" href="../figures/step_energy.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Energy by step."><img src="../figures/step_energy.png" style="width:100.0%"
+alt="Left: stacked horizontal bars of central energy per step split by token category. Right: the assumed low-to-high band per step on a log axis." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Energy by step. Left: central estimate
+stacked by token category. Right: the assumed band on a log axis,
+central as a dot.</figcaption>
+</figure>
+<h2 data-number="4.3" id="sec:res_clock"><span
+class="header-section-number">4.3</span> Clock time and resources</h2>
+<p>The session took <strong>47.4 minutes</strong> of wall-clock. At the
+default threshold 36.2 minutes (77%) were agent-active; the active
+fraction is 64% at the 60 s threshold and 77% at 300 s. Central energy
+over active time implies a mean power of 453 W, a model-implied
+figure.</p>
+<figure id="fig:timeline">
+<a class="figure-full-size-link" href="../figures/timeline.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Creation on the clock."><img src="../figures/timeline.png" style="width:100.0%"
+alt="Top: Gantt of steps on UTC clock time coloured by kind with one tick per model request. Bottom: cumulative central energy with the assumed band shaded." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Creation on the clock. Top: steps on UTC
+clock time coloured by kind, one tick per model request, with
+wall-clock, active share and request count. Bottom: cumulative central
+energy with the assumed band.</figcaption>
+</figure>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Clock time per step. Active time uses the default idle threshold; the remainder of each step is unobserved or waiting."><table data-responsive-table="true">
+<caption>Clock time per step. Active time uses the default idle
+threshold; the remainder of each step is unobserved or
+waiting.</caption>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 14%" />
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 10%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>step</th>
+<th>kind</th>
+<th style="text-align: right;">wall min</th>
+<th style="text-align: right;">active min</th>
+<th style="text-align: right;">active</th>
+<th style="text-align: right;">req.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01-explore-template</td>
+<td>planning</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">49%</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>02-create-private-repo</td>
+<td>ops</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>03-implement-ledger-core</td>
+<td>software</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">74%</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td>04-tests-lint-typecheck</td>
+<td>software</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">58%</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>05-cli-usage-export</td>
+<td>software</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">81%</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>06-docs-and-publish</td>
+<td>ops</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">59%</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td>07-pr-ci-monitor-and-fix</td>
+<td>ops</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">51%</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td>08-scope-standalone-rebuild</td>
+<td>planning</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">58%</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td>09-restructure-and-library-extensions</td>
+<td>software</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">93%</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td>10-tests-and-coverage</td>
+<td>software</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">82%</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td>11-manuscript-and-metadata</td>
+<td>manuscript</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">44%</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td>12-render-validate-debug</td>
+<td>manuscript</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">76%</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td>13-trim-ci-docs-and-final-refresh</td>
+<td>ops</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">86%</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td>14-visuals-authorship-cleanup</td>
+<td>manuscript</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">8.3</td>
+<td style="text-align: right;">94%</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="odd">
+<td>15-clock-time-and-information-methods</td>
+<td>software</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">4.2</td>
+<td style="text-align: right;">73%</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td>16-manuscript-final-render</td>
+<td>manuscript</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">99%</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Resources by kind of work."><table data-responsive-table="true">
+<caption>Resources by kind of work.</caption>
+<thead>
+<tr class="header">
+<th>kind</th>
+<th style="text-align: right;">wall min</th>
+<th style="text-align: right;">active min</th>
+<th style="text-align: right;">central kJ</th>
+<th style="text-align: right;">share of kJ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>planning</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">7%</td>
+</tr>
+<tr class="even">
+<td>software</td>
+<td style="text-align: right;">16.3</td>
+<td style="text-align: right;">12.9</td>
+<td style="text-align: right;">441</td>
+<td style="text-align: right;">45%</td>
+</tr>
+<tr class="odd">
+<td>ops</td>
+<td style="text-align: right;">9.6</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">16%</td>
+</tr>
+<tr class="even">
+<td>manuscript</td>
+<td style="text-align: right;">17.5</td>
+<td style="text-align: right;">15.3</td>
+<td style="text-align: right;">310</td>
+<td style="text-align: right;">31%</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="fig:resources">
+<a class="figure-full-size-link" href="../figures/resources.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Resources by kind of work: wall-clock"><img src="../figures/resources.png" style="width:100.0%"
+alt="Three bar panels by step kind: wall-clock and active minutes, central energy, and implied mean power." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Resources by kind of work: wall-clock and
+active minutes, central energy, and model-implied mean
+power.</figcaption>
+</figure>
+<p><strong>Cost of a manuscript.</strong> Steps tagged manuscript took
+17.5 minutes and 310 kJ (31% of the total). That is a lower bound for
+producing the manuscript, since it depends on the software, analysis and
+operations around it; the whole-project figures are the upper bound. The
+numbered sections hold 2,828 words of prose, so the whole project cost
+348 kJ and 16.7 minutes per thousand words, or 14,184 tokens per
+word.</p>
+<h2 data-number="4.4" id="sec:res_info"><span
+class="header-section-number">4.4</span> Information</h2>
+<p>Binning the Monte-Carlo draws gives the posterior in the posterior
+figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.348 for 100 kJ to 1
+MJ and 0.652 above 1 MJ. Entropy falls from 2.00 to 0.93 bits, a gain of
+<strong>1.07 bits</strong>. This gives <strong>921,812 J per
+bit</strong> (band 104,779 to 8,830,939), about 3.21e+26 times the
+Landauer floor.</p>
+<figure id="fig:posterior">
+<a class="figure-full-size-link" href="../figures/posterior.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Left: Monte-Carlo distribution of total energy with decade edges, median"><img src="../figures/posterior.png" style="width:100.0%"
+alt="Left: histogram of log10 total joules with decade edges, median and 95 percent interval. Right: prior versus posterior bars over four energy decades." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Left: Monte-Carlo distribution of total
+energy with decade edges, median and 95% interval. Right: prior and
+posterior belief over the energy decade.</figcaption>
+</figure>
+<p>A secondary question asks whether output tokens account for more than
+half of the joules. Given the bands the probability is 0.38: cache reads
+are so numerous that the answer depends on the ratio of cache-read to
+output coefficients, which the assumed bands do not pin down. Only
+measurement narrows it, as described in the local-LLM calibration
+section.</p>
+<h2 data-number="4.5" id="sec:res_worth"><span
+class="header-section-number">4.5</span> What the work is worth in
+bits</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Questions scored in bits. Measured questions use the log score; conditional ones use entropy reduction."><table data-responsive-table="true">
+<caption>Questions scored in bits. Measured questions use the log score;
+conditional ones use entropy reduction.</caption>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 46%" />
+<col style="width: 29%" />
+<col style="width: 8%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>id</th>
+<th>question</th>
+<th>basis</th>
+<th style="text-align: right;">bins</th>
+<th style="text-align: right;">bits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1</td>
+<td>Total energy decade (J)</td>
+<td>assumption-conditional</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.07</td>
+</tr>
+<tr class="even">
+<td>Q2</td>
+<td>Cache-read share of tokens</td>
+<td>measured</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.00</td>
+</tr>
+<tr class="odd">
+<td>Q3</td>
+<td>Session wall-clock</td>
+<td>measured</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.00</td>
+</tr>
+<tr class="even">
+<td>Q4</td>
+<td>Agent-active fraction of wall-clock</td>
+<td>assumption-conditional</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.08</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="fig:portfolio">
+<a class="figure-full-size-link" href="../figures/portfolio.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Bits per question against each question’s ceiling."><img src="../figures/portfolio.png" style="width:90.0%"
+alt="Bits gained per question, measured versus assumption-conditional, against each question&#x27;s log2 ceiling." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Bits per question against each question’s
+ceiling. Measured and assumption-conditional bits are separate
+classes.</figcaption>
+</figure>
+<p>The nominal total is 6.1 bits, 4.0 measured and 2.1 conditional, an
+upper bound. Against it the session cost 159,992 J per nominal bit, or
+6.3 bits per megajoule, 0.13 bits per minute and 2.2 bits per thousand
+words. These rates compare designs of the same ledger, not research
+projects: the measured questions are near the ceiling by construction,
+so the informative number is the one about the physical quantity, 1.07
+bits about energy.</p>
+<p><strong>Which measurement is worth most.</strong> Learning
+<code>sonnet/cache_read</code> exactly adds an expected 0.27 bits about
+the energy decade, <code>sonnet/output</code> adds 0.15, and all other
+coefficients together 0.01. A local calibration should therefore target
+those two coefficients first.</p>
+<figure id="fig:voi">
+<a class="figure-full-size-link" href="../figures/voi.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Expected bits added by learning each coefficient exactly."><img src="../figures/voi.png" style="width:75.0%"
+alt="Horizontal bars of the expected bits gained by learning each energy coefficient exactly." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Expected bits added by learning each
+coefficient exactly.</figcaption>
+</figure>
+<h2 data-number="4.6" id="sec:reading"><span
+class="header-section-number">4.6</span> Reading the result</h2>
+<p>The posterior mass is a statement about our <em>assumptions</em>.
+Narrowing the coefficient bands, not collecting more tokens, is what
+would add bits. The ledger therefore reports a large joules-per-bit
+figure without apology: energy was spent and the declared model leaves
+part of the decade question open.</p>
+
+<hr />
+
+<h1 data-number="5" id="sec:local"><span
+class="header-section-number">5</span> Local-LLM calibration
+protocol</h1>
+<p>Hosted-model energy is unpublished, but a local open-weights model
+can be metered. The <code>energy_ledger</code> package implements the
+following protocol against the Ollama HTTP API <span class="citation"
+data-cites="ollama_api">(<a href="#ref-ollama_api"
+role="doc-biblioref">Ollama contributors, n.d.</a>)</span>.</p>
+<ol type="1">
+<li><strong>Exact tokens.</strong> <code>/api/generate</code> with
+<code>stream: false</code> returns <code>prompt_eval_count</code> and
+<code>eval_count</code>; tokens are read back, never estimated from word
+counts.</li>
+<li><strong>Meter.</strong> Choose the best available rung: an external
+wall meter or smart plug via a command that prints watts (system
+boundary, preferred); NVIDIA board power via <code>nvidia-smi</code>
+(GPU only); RAPL (CPU package only). Power is integrated by
+trapezoid-rule sampling in a thread, closing the final partial
+interval.</li>
+<li><strong>Idle baseline.</strong> Measure mean idle watts for a fixed
+interval and subtract it over each run’s wall time, so only the
+<em>marginal</em> energy of inference is attributed.</li>
+<li><strong>Warm start.</strong> Run one unmetered generation so model
+load is outside the measured region.</li>
+<li><strong>Design.</strong> A full factorial over prompt length and
+output length with repeats decorrelates prefill from decode.</li>
+<li><strong>Fit.</strong> Ordinary least squares <span
+class="math inline">\(J_{\mathrm{net}} = a\, n_{\mathrm{prompt}} + b\,
+n_{\mathrm{out}} + c\)</span> with 95% bootstrap intervals gives prefill
+<span class="math inline">\(a\)</span>, decode <span
+class="math inline">\(b\)</span> and per-request overhead <span
+class="math inline">\(c\)</span>. Rank-deficient designs are
+rejected.</li>
+<li><strong>Use.</strong> <code>calibrated_model</code> gives that local
+model <em>measured</em> coefficients while other tiers keep their
+assumed bands. Cache-read is not observable through Ollama and is set as
+an explicit assumed ratio of prefill. <code>anchor_hosted</code> is an
+opt-in, explicitly assumed transfer to a hosted tier through a declared
+scale band; it is never applied by default.</li>
+</ol>
+<h2 data-number="5.1" id="sec:verified"><span
+class="header-section-number">5.1</span> What was verified, and what was
+not</h2>
+<p>The tests run a real loopback server speaking the Ollama protocol
+whose work takes wall time proportional to token counts, with a real
+power source that reports load watts while busy. The fit recovers the
+known per-token joules within tolerance, decode exceeds prefill, and
+invalid designs are refused. This verifies the
+<strong>estimator</strong>. It does <strong>not</strong> verify any
+physical model: no Ollama server, GPU or power meter was available where
+this repository was built, and RAPL was absent. No measured
+joules-per-token figure from real hardware appears in this paper.
+Running <code>scripts/calibrate_local_llm.py</code> on the user’s
+machine produces one.</p>
+<h2 data-number="5.2" id="sec:transfer"><span
+class="header-section-number">5.2</span> Transfer limits</h2>
+<p>Even a good local measurement bounds hosted energy only through
+assumptions about parameter count, batching, quantisation and hardware.
+We therefore treat local calibration as (i) exact for the local model on
+that machine, (ii) informative about the <em>shape</em> (decode over
+prefill, cache-read over prefill), and (iii) an anchor for hosted models
+only with a declared scale band.</p>
+
+<hr />
+
+<h1 data-number="6" id="sec:limits"><span
+class="header-section-number">6</span> Limitations and threats to
+validity</h1>
+<ul>
+<li><strong>Assumed coefficients.</strong> Every hosted-model energy
+figure rests on declared bands, not vendor data. The posterior over
+energy decades is conditional on them.</li>
+<li><strong>Lower bound on tokens.</strong> Advisor-model tokens and any
+provider-side hidden computation are not in the transcript usage. Steps
+outside the transcript (human time, other tools) are not counted.</li>
+<li><strong>System boundary.</strong> Datacenter energy is modelled at
+the IT boundary times a PUE band; embodied energy of hardware,
+networking, cooling of user devices and the user’s own client are
+excluded.</li>
+<li><strong>Step attribution.</strong> Step windows for the creation
+were assigned after the fact from timestamps and the work phase, not
+recorded live; boundaries are judgment calls.</li>
+<li><strong>No ground truth.</strong> Without a resolution, only entropy
+reduction is available, and it is gameable. We state the bits as
+conditional, not as knowledge about the physical world.</li>
+<li><strong>Prior arbitrariness.</strong> The decade bins and uniform
+prior are a modelling choice; another binning gives a different bit
+count.</li>
+<li><strong>Local calibration unexecuted.</strong> See the verification
+subsection of the calibration section.</li>
+<li><strong>Single run.</strong> One creation session is one sample;
+nothing here generalises across projects.</li>
+<li><strong>Idle threshold.</strong> Active versus waiting time depends
+on a declared threshold; results are shown at three. Unobserved time
+inside a step is neither active nor waiting.</li>
+<li><strong>Post-hoc priors and correlated questions.</strong> Priors
+for the portfolio were declared after the session and the four outcomes
+are correlated, so the nominal bit sum is an upper bound and not an
+amount of knowledge.</li>
+<li><strong>Manuscript cost bounds.</strong> Steps tagged manuscript
+give a lower bound on manuscript cost; the whole project is the upper
+bound. Tags are judgment calls.</li>
+<li><strong>Clock times.</strong> Timestamps come from request records;
+tool run time between requests is inferred from gaps, not measured.</li>
+</ul>
+
+<hr />
+
+<h1 data-number="7" id="sec:reproducibility"><span
+class="header-section-number">7</span> Reproducibility</h1>
+<p>All numbers in the Results section are produced by
+<code>scripts/creation_analysis.py</code> from committed, prompt-free
+usage data (<code>data/creation_usage.json</code>,
+<code>data/creation_steps.json</code>,
+<code>data/creation_local.json</code>) and injected through
+<code>scripts/z_generate_manuscript_variables.py</code>; none is typed
+by hand. Monte-Carlo draws are seeded (seed 20261209, 20,000 samples).
+The ledger file <code>output/data/creation_ledger.jsonl</code> is
+hash-chained and verified before every report.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run pytest projects/active/energy_ledger/tests <span class="at">--cov</span><span class="op">=</span>projects/active/energy_ledger/src</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python projects/active/energy_ledger/scripts/creation_analysis.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/pipeline/stage_03_render.py <span class="at">--project</span> active/energy_ledger</span></code></pre></div>
+<p>To refresh the creation data from a Claude Code session, run
+<code>python -m energy_ledger export-usage --transcripts &lt;session dir&gt; --out data/creation_usage.json</code>
+and update the step windows;
+<code>scripts/refresh_creation_data.py --transcripts &lt;dir&gt; --new-step NAME --kind KIND</code>
+does both and keeps clock times current. Raw transcripts contain prompts
+and must not be committed.</p>
+
+<hr />
+
+<h1 data-number="8" id="sec:references"><span
+class="header-section-number">8</span> References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-berut2012experimental" class="csl-entry" role="listitem">
+Bérut, Antoine, Artak Arakelyan, Artyom Petrosyan, Sergio Ciliberto,
+Raphaël Dillenschneider, and Eric Lutz. 2012. <span>“Experimental
+Verification of <span class="nocase">Landauer’s</span> Principle Linking
+Information and Thermodynamics.”</span> <em>Nature</em> 483: 187–89. <a
+href="https://doi.org/10.1038/nature10872">https://doi.org/10.1038/nature10872</a>.
+</div>
+<div id="ref-friedman2026template" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026. <span>“A Template/ Approach to Reproducible
+Generative Research: Architecture and Ergonomics from Configuration
+Through Publication.”</span> <a
+href="https://doi.org/10.5281/zenodo.19139090"
+class="uri">https://doi.org/10.5281/zenodo.19139090</a>. <a
+href="https://doi.org/10.5281/zenodo.19139090">https://doi.org/10.5281/zenodo.19139090</a>.
+</div>
+<div id="ref-gneiting2007strictly" class="csl-entry" role="listitem">
+Gneiting, Tilmann, and Adrian E. Raftery. 2007. <span>“Strictly Proper
+Scoring Rules, Prediction, and Estimation.”</span> <em>Journal of the
+American Statistical Association</em> 102 (477): 359–78. <a
+href="https://doi.org/10.1198/016214506000001437">https://doi.org/10.1198/016214506000001437</a>.
+</div>
+<div id="ref-good1952rational" class="csl-entry" role="listitem">
+Good, I. J. 1952. <span>“Rational Decisions.”</span> <em>Journal of the
+Royal Statistical Society: Series B</em> 14 (1): 107–14. <a
+href="https://doi.org/10.1111/j.2517-6161.1952.tb00104.x">https://doi.org/10.1111/j.2517-6161.1952.tb00104.x</a>.
+</div>
+<div id="ref-landauer1961irreversibility" class="csl-entry"
+role="listitem">
+Landauer, Rolf. 1961. <span>“Irreversibility and Heat Generation in the
+Computing Process.”</span> <em>IBM Journal of Research and
+Development</em> 5 (3): 183–91. <a
+href="https://doi.org/10.1147/rd.53.0183">https://doi.org/10.1147/rd.53.0183</a>.
+</div>
+<div id="ref-luccioni2023estimating" class="csl-entry" role="listitem">
+Luccioni, Alexandra Sasha, Sylvain Viguier, and Anne-Laure Ligozat.
+2023. <span>“Estimating the Carbon Footprint of <span>BLOOM</span>, a
+176<span>B</span> Parameter Language Model.”</span> <em>Journal of
+Machine Learning Research</em> 24 (253): 1–15.
+</div>
+<div id="ref-ollama_api" class="csl-entry" role="listitem">
+Ollama contributors. n.d. <span>“Ollama <span>API</span>
+Documentation.”</span> <a
+href="https://github.com/ollama/ollama/blob/main/docs/api.md"
+class="uri">https://github.com/ollama/ollama/blob/main/docs/api.md</a>.
+</div>
+<div id="ref-patterson2021carbon" class="csl-entry" role="listitem">
+Patterson, David, Joseph Gonzalez, Quoc Le, Chen Liang, Lluis-Miquel
+Munguia, Daniel Rothchild, David So, Maud Texier, and Jeff Dean. 2021.
+<span>“Carbon Emissions and Large Neural Network Training.”</span>
+<em>arXiv Preprint arXiv:2104.10350</em>.
+</div>
+<div id="ref-shannon1948mathematical" class="csl-entry" role="listitem">
+Shannon, Claude E. 1948. <span>“A Mathematical Theory of
+Communication.”</span> <em>Bell System Technical Journal</em> 27 (3):
+379–423. <a
+href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">https://doi.org/10.1002/j.1538-7305.1948.tb01338.x</a>.
+</div>
+<div id="ref-strubell2019energy" class="csl-entry" role="listitem">
+Strubell, Emma, Ananya Ganesh, and Andrew McCallum. 2019. <span>“Energy
+and Policy Considerations for Deep Learning in <span>NLP</span>.”</span>
+In <em>Proceedings of the 57th Annual Meeting of the Association for
+Computational Linguistics</em>, 3645–50. <a
+href="https://doi.org/10.18653/v1/P19-1355">https://doi.org/10.18653/v1/P19-1355</a>.
+</div>
+</div>
+
+</main>
+</body>
+</html>

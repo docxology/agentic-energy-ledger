@@ -814,6 +814,15 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
+<figure id="fig:cover">
+<a class="figure-full-size-link" href="../figures/cover.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Cover."><img src="../figures/cover.png" style="width:100.0%"
+alt="Title and author block above five headline numbers (requests, tokens, central energy, wall-clock, bits gained) and three panels: clock time by kind, token versus energy share by category, and the belief over total energy." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Cover. Title and author block, headline
+numbers from the run (requests, tokens, central energy, wall-clock, bits
+gained), and three summaries: clock time by kind of work, token share
+versus energy share by category, and the belief over the total-energy
+decade.</figcaption>
+</figure>
 <h1 data-number="1" id="sec:abstract"><span
 class="header-section-number">1</span> Abstract</h1>
 <p>Agentic research consumes tokens, tokens consume electricity, and the
@@ -832,19 +841,19 @@ ratio to the Landauer limit <span class="math inline">\(k_B T \ln
 data-cites="landauer1961irreversibility">(<a
 href="manuscript__99_references.html#ref-landauer1961irreversibility" role="doc-biblioref">Landauer
 1961</a>)</span>.</p>
-<p>The first measurement is the ledger’s own creation. 168 model
-requests on <code>claude-sonnet-5-5</code> used 338 uncached input,
-426,923 cache-write, 39,493,394 cache-read and 191,138 output tokens.
-Under assumed per-token energy bands this is 983,923 J (273 Wh) central,
-with a band of 111,218 to 9,431,971 J. Asked “what was the total energy
-of creating this repository?” over four decade-wide bins (prior 2.00
-bits), the propagated belief has entropy 0.93 bits, a gain of 1.07 bits,
-or about 921,812 J per bit.</p>
+<p>The first measurement is the ledger’s own creation. 197 model
+requests on <code>claude-sonnet-5-5</code> used 400 uncached input,
+457,782 cache-write, 45,304,886 cache-read and 203,938 output tokens.
+Under assumed per-token energy bands this is 1,088,092 J (302 Wh)
+central, with a band of 122,175 to 10,542,076 J. Asked “what was the
+total energy of creating this repository?” over four decade-wide bins
+(prior 2.00 bits), the propagated belief has entropy 0.90 bits, a gain
+of 1.10 bits, or about 987,829 J per bit.</p>
 <p>Clock time is recorded alongside order and progress: the session took
-47.4 minutes of wall-clock, 36.2 of them agent-active (77%), for 168
-requests, about 348 kJ and 16.7 minutes per thousand words of manuscript
-prose. Scoring four questions the work answered gives a nominal 6.1 bits
-(4.0 from measured quantities, 2.1 conditional on assumptions), an upper
+69.5 minutes of wall-clock, 41.2 of them agent-active (59%), for 197
+requests, about 378 kJ and 24.2 minutes per thousand words of manuscript
+prose. Scoring four questions the work answered gives a nominal 6.2 bits
+(4.0 from measured quantities, 2.2 conditional on assumptions), an upper
 bound because the questions are correlated and their priors were set
 after the fact.</p>
 <p>Because providers publish no per-token energy, the ledger also
