@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Thin orchestrator: first measurement/estimation = this repository's own creation.
+"""Thin orchestrator: the first measurement and estimation is this repository's own creation.
 
-Reads committed prompt-free usage data (data/creation_*.json), runs the ledger analysis in
-``energy_ledger.creation``, writes output/data/creation_report.json, the ledger, and two figures.
+Reads committed prompt-free usage data (data/creation_*.json), runs ``energy_ledger.creation``, and writes the ledger,
+JSON/Markdown reports, four figures, and the figure registry under output/.
 """
 
 from __future__ import annotations
@@ -14,9 +14,38 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+FIGURES = (
+    (
+        "step_energy.png",
+        "Energy of the creation by step",
+        "fig:step_energy",
+        "Left: stacked horizontal bars of central energy per step split by token category. "
+        "Right: the assumed low-to-high band per step on a log axis.",
+    ),
+    (
+        "token_energy_share.png",
+        "Share of tokens versus share of central energy by category",
+        "fig:token_energy_share",
+        "Two 100 percent stacked bars comparing each token category's share of tokens with its share of central energy.",
+    ),
+    (
+        "timeline.png",
+        "Cumulative output tokens and energy over the session",
+        "fig:timeline",
+        "Top: cumulative output tokens over minutes. Bottom: cumulative central energy with the assumed band shaded.",
+    ),
+    (
+        "posterior.png",
+        "Monte-Carlo distribution of total energy and the belief update",
+        "fig:posterior",
+        "Left: histogram of log10 total joules with decade edges, median and 95 percent interval. "
+        "Right: prior versus posterior bars over four energy decades.",
+    ),
+)
+
 
 def _register_figures(registry: Path) -> None:
-    """Register figures with the template's FigureManager so manuscript labels bind to files (skipped standalone)."""
+    """Register figures with the template FigureManager so manuscript labels bind to files (skipped if absent)."""
     root = next((p for p in ROOT.parents if (p / "infrastructure").is_dir() and (p / "pyproject.toml").is_file()), None)
     if root is None:
         return
@@ -25,20 +54,7 @@ def _register_figures(registry: Path) -> None:
 
     fm = FigureManager(registry_file=str(registry))
     fm.figures, fm.counter = {}, 0
-    for filename, caption, label, alt in (
-        (
-            "step_energy.png",
-            "Energy per step with assumed band",
-            "fig:step_energy",
-            "Horizontal ranges show the low-to-high assumed energy band per step on a log axis; dots mark the central estimate.",
-        ),
-        (
-            "posterior.png",
-            "Prior and posterior belief over the energy decade",
-            "fig:posterior",
-            "Paired bars compare a uniform prior with the Monte-Carlo posterior over four energy decades.",
-        ),
-    ):
+    for filename, caption, label, alt in FIGURES:
         fm.register_figure(
             filename=filename,
             caption=caption,
@@ -52,7 +68,7 @@ def _register_figures(registry: Path) -> None:
 def main() -> int:
     from energy_ledger.accounting import render_markdown, report_json
     from energy_ledger.creation import analyse
-    from energy_ledger.figures import posterior_figure, step_energy_figure
+    from energy_ledger.figures import posterior_figure, step_energy_figure, timeline_figure, token_energy_share_figure
 
     out = ROOT / "output"
     (out / "data").mkdir(parents=True, exist_ok=True)
@@ -72,9 +88,12 @@ def main() -> int:
             indent=2,
         )
     )
-    step_energy_figure(result, out / "figures" / "step_energy.png")
-    posterior_figure(result, out / "figures" / "posterior.png")
-    _register_figures(out / "figures" / "figure_registry.json")
+    fig = out / "figures"
+    step_energy_figure(result, fig / "step_energy.png")
+    token_energy_share_figure(result, fig / "token_energy_share.png")
+    timeline_figure(result, fig / "timeline.png")
+    posterior_figure(result, fig / "posterior.png")
+    _register_figures(fig / "figure_registry.json")
     print(f"bits gained: {result.bits_gained:.3f}; total central J: {result.report.totals.joules_central:,.0f}")
     return 0
 

@@ -120,13 +120,13 @@
 \urlstyle{same}
 \hypersetup{
   pdftitle={An Agentic Energy and Information Ledger},
-  pdfauthor={docxology},
+  pdfauthor={Daniel Friedman},
   pdflang={en},
   colorlinks=true,linkcolor=red,urlcolor=red,citecolor=red,anchorcolor=red,filecolor=red,
   pdfcreator={LaTeX via pandoc}}
 
 \title{An Agentic Energy and Information Ledger}
-\author{docxology}
+\author{Daniel Friedman}
 \date{}
 
 \IfFileExists{seqsplit.sty}{\usepackage{seqsplit}}{}
@@ -148,7 +148,7 @@
 \protected\def\breaktt#1{\begingroup\ttfamily\tpl_break_punct:n {#1}\endgroup}
 \ExplSyntaxOff
 \title{An Agentic Energy and Information Ledger}
-\author{docxology\\\footnotesize{Independent}}
+\author{Daniel Friedman}
 \date{2026-12-09}
 
 % Core mathematics
@@ -192,7 +192,6 @@
 
 % ── Unicode-capable mono font for code listings ──────────────────────
 % DejaVu Sans Mono (TeX Live fonts-dejavu / system fonts) covers Greek and the math glyphs used in code blocks.
-% This project deliberately does not require JuliaMono so it renders on a stock Debian/Ubuntu TeX install.
 \usepackage{fontspec}
 \setmonofont{DejaVu Sans Mono}[Scale=0.88]
 
@@ -243,14 +242,14 @@ reduction and, when ground truth exists, by a proper log score
 joules per bit and its ratio to the Landauer limit \(k_B T \ln 2\)
 \citep{landauer1961irreversibility}.
 
-The first measurement is the ledger's own creation. 116 model requests
-on \breaktt{claude-sonnet-5-5} used 231 uncached input, 255,585
-cache-write, 25,665,585 cache-read and 126,140 output tokens. Under
-assumed per-token energy bands this is 641,421 J (178 Wh) central, with
-a band of 72,672 to 6,125,662 J. Asked ``what was the total energy of
+The first measurement is the ledger's own creation. 141 model requests
+on \breaktt{claude-sonnet-5-5} used 283 uncached input, 299,893
+cache-write, 33,979,548 cache-read and 153,575 output tokens. Under
+assumed per-token energy bands this is 812,356 J (226 Wh) central, with
+a band of 91,359 to 7,850,821 J. Asked ``what was the total energy of
 creating this repository?'' over four decade-wide bins (prior 2.00
-bits), the propagated belief has entropy 1.01 bits, a gain of 0.99 bits,
-or about 649,624 J per bit.
+bits), the propagated belief has entropy 0.98 bits, a gain of 1.02 bits,
+or about 798,830 J per bit.
 
 Because providers publish no per-token energy, the ledger also measures
 local open-weights inference through the Ollama API with idle-baseline
@@ -412,50 +411,173 @@ MJ). \textbf{Prior} is uniform (2.00 bits).
 \hypertarget{sec:res_tokens}{%
 \subsection{Tokens}\label{sec:res_tokens}}
 
-The creation session made 116 deduplicated requests across 13 attributed
-steps on \breaktt{claude-sonnet-5-5}. Advisor models configured for the
-session: \texttt{claude-opus-5-5}; their tokens are not reported in the
-transcript usage and are \textbf{not counted}, so all totals are lower
-bounds.
+The creation session spanned 37 minutes and made 141 deduplicated
+requests across 14 attributed steps on \breaktt{claude-sonnet-5-5}.
+Advisor models configured for the session: \texttt{claude-opus-5-5};
+their tokens are not reported in the transcript usage and are
+\textbf{not counted}, so all totals are lower bounds.
 
-\begin{longtable}[]{@{}lr@{}}
-\caption{Provider-reported tokens for the creation
-session}\tabularnewline
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Provider-reported tokens for the creation session, and each
+category's share of tokens and of central energy.}\tabularnewline
 \toprule\noalign{}
 c\allowbreak{}a\allowbreak{}t\allowbreak{}e\allowbreak{}g\allowbreak{}o\allowbreak{}r\allowbreak{}y
 &
-t\allowbreak{}o\allowbreak{}k\allowbreak{}e\allowbreak{}n\allowbreak{}s \\
+t\allowbreak{}o\allowbreak{}k\allowbreak{}e\allowbreak{}n\allowbreak{}s
+& s\allowbreak{}h\allowbreak{}a\allowbreak{}r\allowbreak{}e of
+t\allowbreak{}o\allowbreak{}k\allowbreak{}e\allowbreak{}n\allowbreak{}s
+& s\allowbreak{}h\allowbreak{}a\allowbreak{}r\allowbreak{}e of
+c\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}r\allowbreak{}a\allowbreak{}l
+e\allowbreak{}n\allowbreak{}e\allowbreak{}r\allowbreak{}g\allowbreak{}y \\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
 c\allowbreak{}a\allowbreak{}t\allowbreak{}e\allowbreak{}g\allowbreak{}o\allowbreak{}r\allowbreak{}y
 &
-t\allowbreak{}o\allowbreak{}k\allowbreak{}e\allowbreak{}n\allowbreak{}s \\
+t\allowbreak{}o\allowbreak{}k\allowbreak{}e\allowbreak{}n\allowbreak{}s
+& s\allowbreak{}h\allowbreak{}a\allowbreak{}r\allowbreak{}e of
+t\allowbreak{}o\allowbreak{}k\allowbreak{}e\allowbreak{}n\allowbreak{}s
+& s\allowbreak{}h\allowbreak{}a\allowbreak{}r\allowbreak{}e of
+c\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}r\allowbreak{}a\allowbreak{}l
+e\allowbreak{}n\allowbreak{}e\allowbreak{}r\allowbreak{}g\allowbreak{}y \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-uncached input & 231 \\
-cache write & 255,585 \\
-cache read & 25,665,585 \\
-output (of which thinking: 35,524) & 126,140 \\
-\textbf{all categories} & \textbf{26,047,541} \\
+uncached input & 283 & 0.0\% & 0.0\% \\
+cache write & 299,893 & 0.9\% & 4.4\% \\
+cache read & 33,979,548 & 98.7\% & 50.2\% \\
+output (of which thinking: 41,006) & 153,575 & 0.4\% & 45.4\% \\
+\textbf{all categories} & \textbf{34,433,299} & & \\
+\end{longtable}
+
+\begin{figure}
+\hypertarget{fig:token_energy_share}{%
+\centering
+\includegraphics[width=0.95\textwidth,height=0.5\textheight]{../figures/token_energy_share.png}
+\caption{Token share versus central-energy share by category. Cache
+reads dominate the token count; how much they matter for energy is set
+by the assumed coefficients.}\label{fig:token_energy_share}
+}
+\end{figure}
+
+Per step, the same counts are:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2906}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0598}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0769}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1026}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1197}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0855}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0940}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1709}}@{}}
+\caption{Tokens and energy by step. Step windows are assigned after the
+fact and are judgment calls.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+s\allowbreak{}t\allowbreak{}e\allowbreak{}p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+r\allowbreak{}e\allowbreak{}q\allowbreak{}.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+i\allowbreak{}n\allowbreak{}p\allowbreak{}u\allowbreak{}t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\allowbreak{}a\allowbreak{}c\allowbreak{}h\allowbreak{}e
+w\allowbreak{}r\allowbreak{}.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\allowbreak{}a\allowbreak{}c\allowbreak{}h\allowbreak{}e
+r\allowbreak{}d\allowbreak{}.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+o\allowbreak{}u\allowbreak{}t\allowbreak{}p\allowbreak{}u\allowbreak{}t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}r\allowbreak{}a\allowbreak{}l
+J
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+b\allowbreak{}a\allowbreak{}n\allowbreak{}d J
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+s\allowbreak{}t\allowbreak{}e\allowbreak{}p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+r\allowbreak{}e\allowbreak{}q\allowbreak{}.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+i\allowbreak{}n\allowbreak{}p\allowbreak{}u\allowbreak{}t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\allowbreak{}a\allowbreak{}c\allowbreak{}h\allowbreak{}e
+w\allowbreak{}r\allowbreak{}.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\allowbreak{}a\allowbreak{}c\allowbreak{}h\allowbreak{}e
+r\allowbreak{}d\allowbreak{}.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+o\allowbreak{}u\allowbreak{}t\allowbreak{}p\allowbreak{}u\allowbreak{}t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}r\allowbreak{}a\allowbreak{}l
+J
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+b\allowbreak{}a\allowbreak{}n\allowbreak{}d J
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+01-explore-template & 3 & 6 & 67,072 & 291,820 & 3,632 & 20,268 & 2,257
+to 198,870 \\
+02-create-private-repo & 2 & 4 & 6,456 & 249,125 & 3,603 & 12,412 &
+1,534 to 101,104 \\
+03-implement-ledger-core & 5 & 9 & 18,205 & 685,876 & 19,442 & 57,077 &
+7,371 to 421,832 \\
+04-tests-lint-typecheck & 4 & 8 & 9,268 & 612,710 & 2,802 & 15,190 &
+1,701 to 147,850 \\
+05-cli-usage-export & 4 & 7 & 8,225 & 645,891 & 10,191 & 33,197 & 4,164
+to 262,097 \\
+06-docs-and-publish & 14 & 29 & 18,855 & 2,444,982 & 7,522 & 49,659 &
+5,379 to 507,903 \\
+07-pr-ci-monitor-and-fix & 17 & 38 & 10,970 & 3,241,881 & 3,299 & 48,141
+& 4,776 to 552,279 \\
+08-scope-standalone-rebuild & 11 & 22 & 20,061 & 2,259,054 & 9,264 &
+51,752 & 5,763 to 507,943 \\
+09-restructure-and-library-extensions & 18 & 35 & 43,513 & 4,338,046 &
+39,158 & 151,262 & 18,173 to 1,303,399 \\
+10-tests-and-coverage & 16 & 31 & 21,929 & 4,382,290 & 8,076 & 74,605 &
+7,727 to 811,424 \\
+11-manuscript-and-metadata & 8 & 16 & 8,406 & 2,288,586 & 5,855 & 42,526
+& 4,542 to 443,746 \\
+12-render-validate-debug & 6 & 11 & 9,677 & 1,770,348 & 4,982 & 34,364 &
+3,698 to 354,814 \\
+13-trim-ci-docs-and-final-refresh & 8 & 15 & 12,948 & 2,454,976 & 8,314
+& 50,969 & 5,587 to 512,401 \\
+14-visuals-authorship-cleanup & 25 & 52 & 44,308 & 8,313,963 & 27,435 &
+170,935 & 18,687 to 1,725,159 \\
 \end{longtable}
 
 \hypertarget{sec:res_energy}{%
 \subsection{Energy}\label{sec:res_energy}}
 
-Under the assumed bands the interval total is 72,672 to 6,125,662 J,
-central 641,421 J (20.2 to 1,702 Wh, central 178 Wh). Monte-Carlo draws
-(20,000) give a 95\% interval of 167,318 to 3,581,589 J with median
-965,433 J. Local compute added 700 J (method: cpu-time-estimate).
+Under the assumed bands the interval total is 91,359 to 7,850,821 J,
+central 812,356 J (25.4 to 2,181 Wh, central 226 Wh). Monte-Carlo draws
+(20,000) give a 95\% interval of 210,750 to 4,653,605 J with median
+1,217,396 J. Local compute added 700 J (method: cpu-time-estimate),
+which is negligible beside the model-side estimate.
 
 \begin{figure}
 \hypertarget{fig:step_energy}{%
 \centering
-\includegraphics[width=0.85\textwidth,height=0.5\textheight]{../figures/step_energy.png}
-\caption{Energy per step: grey line is the assumed band, dot the central
-estimate.}\label{fig:step_energy}
+\includegraphics[width=1\textwidth,height=0.5\textheight]{../figures/step_energy.png}
+\caption{Energy by step. Left: central estimate stacked by token
+category. Right: the assumed band on a log axis, central as a
+dot.}\label{fig:step_energy}
+}
+\end{figure}
+
+\begin{figure}
+\hypertarget{fig:timeline}{%
+\centering
+\includegraphics[width=0.9\textwidth,height=0.5\textheight]{../figures/timeline.png}
+\caption{Cumulative output tokens and energy over the session. Grey
+bands alternate steps; the shaded region is the assumed
+band.}\label{fig:timeline}
 }
 \end{figure}
 
@@ -463,25 +585,27 @@ estimate.}\label{fig:step_energy}
 \subsection{Information}\label{sec:res_info}}
 
 Binning the Monte-Carlo draws gives the posterior in the posterior
-figure: 0.000 below 10 kJ, 0.001 for 10 to 100 kJ, 0.514 for 100 kJ to 1
-MJ and 0.485 above 1 MJ. Entropy falls from 2.00 to 1.01 bits, a gain of
-\textbf{0.99 bits}. This gives \textbf{649,624 J per bit} (band 74,230
-to 6,197,943), about 2.26e+26 times the Landauer floor.
+figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.422 for 100 kJ to 1
+MJ and 0.578 above 1 MJ. Entropy falls from 2.00 to 0.98 bits, a gain of
+\textbf{1.02 bits}. This gives \textbf{798,830 J per bit} (band 90,449
+to 7,714,143), about 2.78e+26 times the Landauer floor.
 
 \begin{figure}
 \hypertarget{fig:posterior}{%
 \centering
-\includegraphics[width=0.7\textwidth,height=0.5\textheight]{../figures/posterior.png}
-\caption{Prior and posterior belief over the energy decade of the
-creation.}\label{fig:posterior}
+\includegraphics[width=1\textwidth,height=0.5\textheight]{../figures/posterior.png}
+\caption{Left: Monte-Carlo distribution of total energy with decade
+edges, median and 95\% interval. Right: prior and posterior belief over
+the energy decade.}\label{fig:posterior}
 }
 \end{figure}
 
 A secondary question asks whether output tokens account for more than
-half of the joules. Given the bands the probability is 0.39: cache reads
+half of the joules. Given the bands the probability is 0.37: cache reads
 are so numerous that the answer depends on the ratio of cache-read to
 output coefficients, which the assumed bands do not pin down. Only
-measurement narrows it (the local-LLM calibration section).
+measurement narrows it, as described in the local-LLM calibration
+section.
 
 \hypertarget{sec:reading}{%
 \subsection{Reading the result}\label{sec:reading}}
@@ -490,7 +614,7 @@ The posterior mass is a statement about our \emph{assumptions}.
 Narrowing the coefficient bands, not collecting more tokens, is what
 would add bits. The ledger therefore reports a large joules-per-bit
 figure without apology: energy was spent and the declared model leaves
-most of the decade question open.
+part of the decade question open.
 
 \newpage
 
@@ -632,31 +756,9 @@ not be committed.
 
 \newpage
 
-\hypertarget{sec:references}{%
-\section{References}\label{sec:references}}
-
-Bibliography lives in \breaktt{manuscript/references.bib} and is read by
-Pandoc during PDF render. The build pipeline invokes Pandoc with
-\texttt{-\/-natbib}, so every \texttt{{[}@key{]}} citation in the
-manuscript is rewritten to the appropriate
-\texttt{\textbackslash{}cite\{\}}/\texttt{\textbackslash{}citep\{\}}/\texttt{\textbackslash{}citet\{\}}
-LaTeX command and resolved against the bib file.
-
-To validate that \texttt{references.bib} is syntactically clean and
-contains the required fields per entry type:
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\ExtensionTok{uv}\NormalTok{ run python }\AttributeTok{{-}m}\NormalTok{ infrastructure.reference.citation.cli validate }\DataTypeTok{\textbackslash{}}
-\NormalTok{    projects/templates/template\_code\_project/manuscript/references.bib }\AttributeTok{{-}{-}strict}
-\end{Highlighting}
-\end{Shaded}
 
 
-
-
-\providecommand{\bibsection}{}
-\renewcommand{\bibsection}{}
+\clearpage
 
 \bibliography{references}
 \end{document}

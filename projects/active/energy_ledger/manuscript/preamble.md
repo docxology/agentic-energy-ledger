@@ -46,7 +46,6 @@ This file contains LaTeX packages and commands that are automatically injected i
 
 % ── Unicode-capable mono font for code listings ──────────────────────
 % DejaVu Sans Mono (TeX Live fonts-dejavu / system fonts) covers Greek and the math glyphs used in code blocks.
-% This project deliberately does not require JuliaMono so it renders on a stock Debian/Ubuntu TeX install.
 \usepackage{fontspec}
 \setmonofont{DejaVu Sans Mono}[Scale=0.88]
 

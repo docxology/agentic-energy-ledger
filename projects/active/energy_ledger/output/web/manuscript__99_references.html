@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="author" content="docxology" />
+  <meta name="author" content="Daniel Friedman" />
   <meta name="description" content="Per-step tokens, joules and bits of uncertainty reduced, applied first to its own creation" />
   <title>An Agentic Energy and Information Ledger</title>
   <style>
@@ -816,17 +816,73 @@ mjx-container[display="true"] {
 <main id="main-content" tabindex="-1">
 <h1 data-number="8" id="sec:references"><span
 class="header-section-number">8</span> References</h1>
-<p>Bibliography lives in <code>manuscript/references.bib</code> and is
-read by Pandoc during PDF render. The build pipeline invokes Pandoc with
-<code>--natbib</code>, so every <code>[@key]</code> citation in the
-manuscript is rewritten to the appropriate
-<code>\cite{}</code>/<code>\citep{}</code>/<code>\citet{}</code> LaTeX
-command and resolved against the bib file.</p>
-<p>To validate that <code>references.bib</code> is syntactically clean
-and contains the required fields per entry type:</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> infrastructure.reference.citation.cli validate <span class="dt">\</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    projects/templates/template_code_project/manuscript/references.bib <span class="at">--strict</span></span></code></pre></div>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-berut2012experimental" class="csl-entry" role="listitem">
+Bérut, Antoine, Artak Arakelyan, Artyom Petrosyan, Sergio Ciliberto,
+Raphaël Dillenschneider, and Eric Lutz. 2012. <span>“Experimental
+Verification of <span class="nocase">Landauer’s</span> Principle Linking
+Information and Thermodynamics.”</span> <em>Nature</em> 483: 187–89. <a
+href="https://doi.org/10.1038/nature10872">https://doi.org/10.1038/nature10872</a>.
+</div>
+<div id="ref-friedman2026template" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026. <span>“A Template/ Approach to Reproducible
+Generative Research: Architecture and Ergonomics from Configuration
+Through Publication.”</span> <a
+href="https://doi.org/10.5281/zenodo.19139090"
+class="uri">https://doi.org/10.5281/zenodo.19139090</a>. <a
+href="https://doi.org/10.5281/zenodo.19139090">https://doi.org/10.5281/zenodo.19139090</a>.
+</div>
+<div id="ref-gneiting2007strictly" class="csl-entry" role="listitem">
+Gneiting, Tilmann, and Adrian E. Raftery. 2007. <span>“Strictly Proper
+Scoring Rules, Prediction, and Estimation.”</span> <em>Journal of the
+American Statistical Association</em> 102 (477): 359–78. <a
+href="https://doi.org/10.1198/016214506000001437">https://doi.org/10.1198/016214506000001437</a>.
+</div>
+<div id="ref-good1952rational" class="csl-entry" role="listitem">
+Good, I. J. 1952. <span>“Rational Decisions.”</span> <em>Journal of the
+Royal Statistical Society: Series B</em> 14 (1): 107–14. <a
+href="https://doi.org/10.1111/j.2517-6161.1952.tb00104.x">https://doi.org/10.1111/j.2517-6161.1952.tb00104.x</a>.
+</div>
+<div id="ref-landauer1961irreversibility" class="csl-entry"
+role="listitem">
+Landauer, Rolf. 1961. <span>“Irreversibility and Heat Generation in the
+Computing Process.”</span> <em>IBM Journal of Research and
+Development</em> 5 (3): 183–91. <a
+href="https://doi.org/10.1147/rd.53.0183">https://doi.org/10.1147/rd.53.0183</a>.
+</div>
+<div id="ref-luccioni2023estimating" class="csl-entry" role="listitem">
+Luccioni, Alexandra Sasha, Sylvain Viguier, and Anne-Laure Ligozat.
+2023. <span>“Estimating the Carbon Footprint of <span>BLOOM</span>, a
+176<span>B</span> Parameter Language Model.”</span> <em>Journal of
+Machine Learning Research</em> 24 (253): 1–15.
+</div>
+<div id="ref-ollama_api" class="csl-entry" role="listitem">
+Ollama contributors. n.d. <span>“Ollama <span>API</span>
+Documentation.”</span> <a
+href="https://github.com/ollama/ollama/blob/main/docs/api.md"
+class="uri">https://github.com/ollama/ollama/blob/main/docs/api.md</a>.
+</div>
+<div id="ref-patterson2021carbon" class="csl-entry" role="listitem">
+Patterson, David, Joseph Gonzalez, Quoc Le, Chen Liang, Lluis-Miquel
+Munguia, Daniel Rothchild, David So, Maud Texier, and Jeff Dean. 2021.
+<span>“Carbon Emissions and Large Neural Network Training.”</span>
+<em>arXiv Preprint arXiv:2104.10350</em>.
+</div>
+<div id="ref-shannon1948mathematical" class="csl-entry" role="listitem">
+Shannon, Claude E. 1948. <span>“A Mathematical Theory of
+Communication.”</span> <em>Bell System Technical Journal</em> 27 (3):
+379–423. <a
+href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">https://doi.org/10.1002/j.1538-7305.1948.tb01338.x</a>.
+</div>
+<div id="ref-strubell2019energy" class="csl-entry" role="listitem">
+Strubell, Emma, Ananya Ganesh, and Andrew McCallum. 2019. <span>“Energy
+and Policy Considerations for Deep Learning in <span>NLP</span>.”</span>
+In <em>Proceedings of the 57th Annual Meeting of the Association for
+Computational Linguistics</em>, 3645–50. <a
+href="https://doi.org/10.18653/v1/P19-1355">https://doi.org/10.18653/v1/P19-1355</a>.
+</div>
+</div>
 </main>
 </body>
 </html>

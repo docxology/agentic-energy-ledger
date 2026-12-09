@@ -8,10 +8,44 @@ from typing import Any
 
 from energy_ledger.creation import BIN_LABELS, CreationResult
 from energy_ledger.energy import JOULES_PER_WH
+from energy_ledger.models import TOKEN_CATEGORIES, TokenUsage
 
 
 def _num(x: float, digits: int = 3) -> str:
     return f"{x:,.0f}" if abs(x) >= 1000 else f"{x:.{digits}g}"
+
+
+def _step_table(r: CreationResult) -> str:
+    head = (
+        "| step | req. | input | cache wr. | cache rd. | output | central J | band J |\n"
+        "|"
+        + "-" * 34
+        + "|"
+        + "-" * 6
+        + ":|"
+        + "-" * 8
+        + ":|"
+        + "-" * 11
+        + ":|"
+        + "-" * 13
+        + ":|"
+        + "-" * 9
+        + ":|"
+        + "-" * 10
+        + ":|"
+        + "-" * 20
+        + "|"
+    )
+    rows = []
+    for s in r.report.steps:
+        if not s.requests:
+            continue
+        t = sum(s.tokens.values(), TokenUsage())
+        rows.append(
+            f"| {s.name} | {s.requests} | {t.input:,} | {t.cache_write:,} | {t.cache_read:,} | {t.output:,} | "
+            f"{s.joules_central:,.0f} | {s.joules_low:,.0f} to {s.joules_high:,.0f} |"
+        )
+    return "\n".join([head, *rows])
 
 
 def build_variables(r: CreationResult) -> dict[str, str]:
@@ -52,6 +86,18 @@ def build_variables(r: CreationResult) -> dict[str, str]:
         "ADVISORS": ", ".join(f"`{m}`" for m in r.report.advisor_models) or "none",
         "LOCAL_METHOD": next(iter({d.get("method", "n/a") for d in r.local.values()} or {"n/a"})),
     }
+    en = dict.fromkeys(TOKEN_CATEGORIES, 0.0)
+    tk = dict.fromkeys(TOKEN_CATEGORIES, 0)
+    for u in r.usages:
+        for c, j in r.model.central_by_category(u.model, u.usage).items():
+            en[c] += j
+        for c in TOKEN_CATEGORIES:
+            tk[c] += getattr(u.usage, c)
+    for c in TOKEN_CATEGORIES:
+        v[f"SHARE_TOK_{c.upper()}"] = f"{tk[c] / max(1, sum(tk.values())):.1%}"
+        v[f"SHARE_J_{c.upper()}"] = f"{en[c] / max(1e-9, sum(en.values())):.1%}"
+    v["DURATION_MIN"] = f"{(r.usages[-1].timestamp - r.steps[0]['start']) / 60:.0f}"
+    v["STEP_TABLE"] = _step_table(r)
     for label, key in zip(BIN_LABELS, ("B1", "B2", "B3", "B4"), strict=True):
         v[f"POST_{key}"] = f"{r.posterior[label]:.3f}"
     return {k: str(x) for k, x in v.items()}  # injection requires strings

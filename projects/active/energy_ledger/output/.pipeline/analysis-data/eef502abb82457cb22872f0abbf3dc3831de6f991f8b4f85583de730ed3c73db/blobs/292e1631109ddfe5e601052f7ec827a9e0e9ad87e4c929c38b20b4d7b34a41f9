@@ -1,0 +1,347 @@
+{
+  "steps": [
+    {
+      "name": "01-explore-template",
+      "seconds": 60.0,
+      "requests": 3,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 6,
+          "cache_write": 67072,
+          "cache_read": 291820,
+          "output": 3632,
+          "thinking": 2852
+        }
+      },
+      "joules": {
+        "low": 2257.42,
+        "central": 20268.0,
+        "high": 198870.0
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "02-create-private-repo",
+      "seconds": 25.0,
+      "requests": 2,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 4,
+          "cache_write": 6456,
+          "cache_read": 249125,
+          "output": 3603,
+          "thinking": 3034
+        }
+      },
+      "joules": {
+        "low": 1534.0875000000003,
+        "central": 12411.9,
+        "high": 101103.75
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "03-implement-ledger-core",
+      "seconds": 115.0,
+      "requests": 5,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 9,
+          "cache_write": 18205,
+          "cache_read": 685876,
+          "output": 19442,
+          "thinking": 845
+        }
+      },
+      "joules": {
+        "low": 7370.6776,
+        "central": 57076.992,
+        "high": 421832.39999999997
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "04-tests-lint-typecheck",
+      "seconds": 50.0,
+      "requests": 4,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 8,
+          "cache_write": 9268,
+          "cache_read": 612710,
+          "output": 2802,
+          "thinking": 555
+        }
+      },
+      "joules": {
+        "low": 1700.6770000000001,
+        "central": 15190.439999999999,
+        "high": 147850.5
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "05-cli-usage-export",
+      "seconds": 40.0,
+      "requests": 4,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 7,
+          "cache_write": 8225,
+          "cache_read": 645891,
+          "output": 10191,
+          "thinking": 2234
+        }
+      },
+      "joules": {
+        "low": 4164.0621,
+        "central": 33196.932,
+        "high": 262096.65
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "06-docs-and-publish",
+      "seconds": 195.0,
+      "requests": 14,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 29,
+          "cache_write": 18855,
+          "cache_read": 2444982,
+          "output": 7522,
+          "thinking": 2068
+        }
+      },
+      "joules": {
+        "low": 5379.4642,
+        "central": 49658.664000000004,
+        "high": 507903.3000000001
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "07-pr-ci-monitor-and-fix",
+      "seconds": 225.0,
+      "requests": 17,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 38,
+          "cache_write": 10970,
+          "cache_read": 3241881,
+          "output": 3299,
+          "thinking": 392
+        }
+      },
+      "joules": {
+        "low": 4775.8270999999995,
+        "central": 48141.132,
+        "high": 552279.1500000001
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "08-scope-standalone-rebuild",
+      "seconds": 177.0,
+      "requests": 11,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 22,
+          "cache_write": 20061,
+          "cache_read": 2259054,
+          "output": 9264,
+          "thinking": 7011
+        }
+      },
+      "joules": {
+        "low": 5762.992400000001,
+        "central": 51752.208,
+        "high": 507942.59999999986
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "09-restructure-and-library-extensions",
+      "seconds": 243.0,
+      "requests": 18,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 35,
+          "cache_write": 43513,
+          "cache_read": 4338046,
+          "output": 39158,
+          "thinking": 6360
+        }
+      },
+      "joules": {
+        "low": 18173.018600000003,
+        "central": 151261.512,
+        "high": 1303398.9
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "10-tests-and-coverage",
+      "seconds": 180.0,
+      "requests": 16,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 31,
+          "cache_write": 21929,
+          "cache_read": 4382290,
+          "output": 8076,
+          "thinking": 2464
+        }
+      },
+      "joules": {
+        "low": 7727.1590000000015,
+        "central": 74605.07999999999,
+        "high": 811423.5
+      },
+      "local_joules": 131.54999999999998,
+      "bits_gained": null
+    },
+    {
+      "name": "11-manuscript-and-metadata",
+      "seconds": 105.0,
+      "requests": 8,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 16,
+          "cache_write": 8406,
+          "cache_read": 2288586,
+          "output": 5855,
+          "thinking": 1809
+        }
+      },
+      "joules": {
+        "low": 4542.2366,
+        "central": 42525.672,
+        "high": 443745.9
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "12-render-validate-debug",
+      "seconds": 145.0,
+      "requests": 6,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 11,
+          "cache_write": 9677,
+          "cache_read": 1770348,
+          "output": 4982,
+          "thinking": 2456
+        }
+      },
+      "joules": {
+        "low": 3698.0108000000005,
+        "central": 34363.536,
+        "high": 354814.20000000007
+      },
+      "local_joules": 568.8000000000001,
+      "bits_gained": null
+    },
+    {
+      "name": "13-trim-ci-docs-and-final-refresh",
+      "seconds": 133.75338530540466,
+      "requests": 8,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 15,
+          "cache_write": 12948,
+          "cache_read": 2454976,
+          "output": 8314,
+          "thinking": 3444
+        }
+      },
+      "joules": {
+        "low": 5586.686599999999,
+        "central": 50968.872,
+        "high": 512400.9
+      },
+      "local_joules": 0.0,
+      "bits_gained": null
+    },
+    {
+      "name": "14-visuals-authorship-cleanup",
+      "seconds": 530.7866146564484,
+      "requests": 25,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 52,
+          "cache_write": 44308,
+          "cache_read": 8313963,
+          "output": 27435,
+          "thinking": 5482
+        }
+      },
+      "joules": {
+        "low": 18686.869300000002,
+        "central": 170934.75600000002,
+        "high": 1725159.45
+      },
+      "local_joules": 0.0,
+      "bits_gained": 1.0178086212733268
+    }
+  ],
+  "total": {
+    "name": "TOTAL",
+    "seconds": 2224.539999961853,
+    "requests": 141,
+    "tokens": {
+      "claude-sonnet-5-5": {
+        "input": 283,
+        "cache_write": 299893,
+        "cache_read": 33979548,
+        "output": 153575,
+        "thinking": 41006
+      }
+    },
+    "joules": {
+      "low": 91359.18880000002,
+      "central": 812355.696,
+      "high": 7850821.200000001
+    },
+    "local_joules": 700.35,
+    "bits_gained": null
+  },
+  "question": {
+    "hypotheses": [
+      "<10 kJ",
+      "10-100 kJ",
+      "100 kJ-1 MJ",
+      ">1 MJ"
+    ],
+    "prior": {
+      "10-100 kJ": 0.25,
+      "100 kJ-1 MJ": 0.25,
+      "<10 kJ": 0.25,
+      ">1 MJ": 0.25
+    },
+    "text": "What was the total energy (J) of the agentic work that created this repository?"
+  },
+  "bits_entropy": 1.0178086212733268,
+  "bits_log_score": null,
+  "joules_per_bit": {
+    "low": 90448.77089450193,
+    "central": 798829.9853294898,
+    "high": 7714143.293635473,
+    "x_landauer_central": 2.782430722431403e+26
+  },
+  "landauer_j_per_bit": 2.870978885078724e-21,
+  "unknown_models": [],
+  "advisor_models": [
+    "claude-opus-5-5"
+  ]
+}

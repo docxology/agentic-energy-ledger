@@ -1,19 +1,19 @@
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-0-start-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-0-start-->
 ```
 
 # Abstract {#sec:abstract}
 
 Agentic research consumes tokens, tokens consume electricity, and the point of research is to remove uncertainty about a question. We describe a ledger that joins these three quantities per step: provider-reported tokens by model (input, cache-write, cache-read, output), energy in joules with explicit low/central/high uncertainty bands, and bits of uncertainty reduced about a stated question, scored both by entropy reduction and, when ground truth exists, by a proper log score [@good1952rational; @gneiting2007strictly]. The ledger reports joules per bit and its ratio to the Landauer limit $k_B T \ln 2$ [@landauer1961irreversibility].
 
-The first measurement is the ledger's own creation. 116 model requests on `claude-sonnet-5-5` used 231 uncached input, 255,585 cache-write, 25,665,585 cache-read and 126,140 output tokens. Under assumed per-token energy bands this is 641,421 J (178 Wh) central, with a band of 72,672 to 6,125,662 J. Asked "what was the total energy of creating this repository?" over four decade-wide bins (prior 2.00 bits), the propagated belief has entropy 1.01 bits, a gain of 0.99 bits, or about 649,624 J per bit.
+The first measurement is the ledger's own creation. 141 model requests on `claude-sonnet-5-5` used 283 uncached input, 299,893 cache-write, 33,979,548 cache-read and 153,575 output tokens. Under assumed per-token energy bands this is 812,356 J (226 Wh) central, with a band of 91,359 to 7,850,821 J. Asked "what was the total energy of creating this repository?" over four decade-wide bins (prior 2.00 bits), the propagated belief has entropy 0.98 bits, a gain of 1.02 bits, or about 798,830 J per bit.
 
 Because providers publish no per-token energy, the ledger also measures local open-weights inference through the Ollama API with idle-baseline subtraction and a regression for prefill and decode joules per token. That calibration protocol is implemented and tested against a real loopback server but **has not yet been run on physical hardware**; every energy figure here is therefore conditional on assumed coefficients.
 
 **Keywords:** energy accounting; large language models; agentic workflows; information gain; Landauer limit
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-0-end-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-0-end-->
 ```
 
 
@@ -23,7 +23,7 @@ Because providers publish no per-token energy, the ledger also measures local op
 
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-1-start-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-1-start-->
 ```
 
 # Introduction {#sec:introduction}
@@ -45,7 +45,7 @@ It does not claim to know the energy per token of any hosted model. It does not 
 The software lives in this repository's `src/energy_ledger/`. It is built and rendered with the conventions of the research-project template [@friedman2026template]; no part of the method was added to that template.
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-1-end-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-1-end-->
 ```
 
 
@@ -55,7 +55,7 @@ The software lives in this repository's `src/energy_ledger/`. It is built and re
 
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-2-start-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-2-start-->
 ```
 
 # Methodology {#sec:methodology}
@@ -93,7 +93,7 @@ Total joules (model plus local) divided by bits gained gives joules per bit. Era
 Ledger events are JSON lines, each carrying the SHA-256 of its predecessor and its own body. Verification and reporting refuse an edited, reordered or inserted event. This is tamper-evidence, not proof that what was logged is true.
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-2-end-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-2-end-->
 ```
 
 
@@ -103,7 +103,7 @@ Ledger events are JSON lines, each carrying the SHA-256 of its predecessor and i
 
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-3-start-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-3-start-->
 ```
 
 # Results: the ledger accounts for its own creation {#sec:results}
@@ -112,38 +112,63 @@ Ledger events are JSON lines, each carrying the SHA-256 of its predecessor and i
 
 ## Tokens {#sec:res_tokens}
 
-The creation session made 116 deduplicated requests across 13 attributed steps on `claude-sonnet-5-5`. Advisor models configured for the session: `claude-opus-5-5`; their tokens are not reported in the transcript usage and are **not counted**, so all totals are lower bounds.
+The creation session spanned 37 minutes and made 141 deduplicated requests across 14 attributed steps on `claude-sonnet-5-5`. Advisor models configured for the session: `claude-opus-5-5`; their tokens are not reported in the transcript usage and are **not counted**, so all totals are lower bounds.
 
-| category | tokens |
-|---|---:|
-| uncached input | 231 |
-| cache write | 255,585 |
-| cache read | 25,665,585 |
-| output (of which thinking: 35,524) | 126,140 |
-| **all categories** | **26,047,541** |
+| category | tokens | share of tokens | share of central energy |
+|---|---:|---:|---:|
+| uncached input | 283 | 0.0% | 0.0% |
+| cache write | 299,893 | 0.9% | 4.4% |
+| cache read | 33,979,548 | 98.7% | 50.2% |
+| output (of which thinking: 41,006) | 153,575 | 0.4% | 45.4% |
+| **all categories** | **34,433,299** | | |
 
-: Provider-reported tokens for the creation session
+: Provider-reported tokens for the creation session, and each category's share of tokens and of central energy.
+
+![Token share versus central-energy share by category. Cache reads dominate the token count; how much they matter for energy is set by the assumed coefficients.](../figures/token_energy_share.png){#fig:token_energy_share width=95%}
+
+Per step, the same counts are:
+
+| step | req. | input | cache wr. | cache rd. | output | central J | band J |
+|----------------------------------|------:|--------:|-----------:|-------------:|---------:|----------:|--------------------|
+| 01-explore-template | 3 | 6 | 67,072 | 291,820 | 3,632 | 20,268 | 2,257 to 198,870 |
+| 02-create-private-repo | 2 | 4 | 6,456 | 249,125 | 3,603 | 12,412 | 1,534 to 101,104 |
+| 03-implement-ledger-core | 5 | 9 | 18,205 | 685,876 | 19,442 | 57,077 | 7,371 to 421,832 |
+| 04-tests-lint-typecheck | 4 | 8 | 9,268 | 612,710 | 2,802 | 15,190 | 1,701 to 147,850 |
+| 05-cli-usage-export | 4 | 7 | 8,225 | 645,891 | 10,191 | 33,197 | 4,164 to 262,097 |
+| 06-docs-and-publish | 14 | 29 | 18,855 | 2,444,982 | 7,522 | 49,659 | 5,379 to 507,903 |
+| 07-pr-ci-monitor-and-fix | 17 | 38 | 10,970 | 3,241,881 | 3,299 | 48,141 | 4,776 to 552,279 |
+| 08-scope-standalone-rebuild | 11 | 22 | 20,061 | 2,259,054 | 9,264 | 51,752 | 5,763 to 507,943 |
+| 09-restructure-and-library-extensions | 18 | 35 | 43,513 | 4,338,046 | 39,158 | 151,262 | 18,173 to 1,303,399 |
+| 10-tests-and-coverage | 16 | 31 | 21,929 | 4,382,290 | 8,076 | 74,605 | 7,727 to 811,424 |
+| 11-manuscript-and-metadata | 8 | 16 | 8,406 | 2,288,586 | 5,855 | 42,526 | 4,542 to 443,746 |
+| 12-render-validate-debug | 6 | 11 | 9,677 | 1,770,348 | 4,982 | 34,364 | 3,698 to 354,814 |
+| 13-trim-ci-docs-and-final-refresh | 8 | 15 | 12,948 | 2,454,976 | 8,314 | 50,969 | 5,587 to 512,401 |
+| 14-visuals-authorship-cleanup | 25 | 52 | 44,308 | 8,313,963 | 27,435 | 170,935 | 18,687 to 1,725,159 |
+
+: Tokens and energy by step. Step windows are assigned after the fact and are judgment calls.
 
 ## Energy {#sec:res_energy}
 
-Under the assumed bands the interval total is 72,672 to 6,125,662 J, central 641,421 J (20.2 to 1,702 Wh, central 178 Wh). Monte-Carlo draws (20,000) give a 95% interval of 167,318 to 3,581,589 J with median 965,433 J. Local compute added 700 J (method: cpu-time-estimate).
+Under the assumed bands the interval total is 91,359 to 7,850,821 J, central 812,356 J (25.4 to 2,181 Wh, central 226 Wh). Monte-Carlo draws (20,000) give a 95% interval of 210,750 to 4,653,605 J with median 1,217,396 J. Local compute added 700 J (method: cpu-time-estimate), which is negligible beside the model-side estimate.
 
-![Energy per step: grey line is the assumed band, dot the central estimate.](../figures/step_energy.png){#fig:step_energy width=85%}
+![Energy by step. Left: central estimate stacked by token category. Right: the assumed band on a log axis, central as a dot.](../figures/step_energy.png){#fig:step_energy width=100%}
+
+![Cumulative output tokens and energy over the session. Grey bands alternate steps; the shaded region is the assumed band.](../figures/timeline.png){#fig:timeline width=90%}
 
 ## Information {#sec:res_info}
 
-Binning the Monte-Carlo draws gives the posterior in the posterior figure: 0.000 below 10 kJ, 0.001 for 10 to 100 kJ, 0.514 for 100 kJ to 1 MJ and 0.485 above 1 MJ. Entropy falls from 2.00 to 1.01 bits, a gain of **0.99 bits**. This gives **649,624 J per bit** (band 74,230 to 6,197,943), about 2.26e+26 times the Landauer floor.
+Binning the Monte-Carlo draws gives the posterior in the posterior figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.422 for 100 kJ to 1 MJ and 0.578 above 1 MJ. Entropy falls from 2.00 to 0.98 bits, a gain of **1.02 bits**. This gives **798,830 J per bit** (band 90,449 to 7,714,143), about 2.78e+26 times the Landauer floor.
 
-![Prior and posterior belief over the energy decade of the creation.](../figures/posterior.png){#fig:posterior width=70%}
+![Left: Monte-Carlo distribution of total energy with decade edges, median and 95% interval. Right: prior and posterior belief over the energy decade.](../figures/posterior.png){#fig:posterior width=100%}
 
-A secondary question asks whether output tokens account for more than half of the joules. Given the bands the probability is 0.39: cache reads are so numerous that the answer depends on the ratio of cache-read to output coefficients, which the assumed bands do not pin down. Only measurement narrows it (the local-LLM calibration section).
+A secondary question asks whether output tokens account for more than half of the joules. Given the bands the probability is 0.37: cache reads are so numerous that the answer depends on the ratio of cache-read to output coefficients, which the assumed bands do not pin down. Only measurement narrows it, as described in the local-LLM calibration section.
 
 ## Reading the result {#sec:reading}
 
-The posterior mass is a statement about our *assumptions*. Narrowing the coefficient bands, not collecting more tokens, is what would add bits. The ledger therefore reports a large joules-per-bit figure without apology: energy was spent and the declared model leaves most of the decade question open.
+The posterior mass is a statement about our *assumptions*. Narrowing the coefficient bands, not collecting more tokens, is what would add bits. The ledger therefore reports a large joules-per-bit figure without apology: energy was spent and the declared model leaves part of the decade question open.
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-3-end-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-3-end-->
 ```
 
 
@@ -153,7 +178,7 @@ The posterior mass is a statement about our *assumptions*. Narrowing the coeffic
 
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-4-start-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-4-start-->
 ```
 
 # Local-LLM calibration protocol {#sec:local}
@@ -177,7 +202,7 @@ The tests run a real loopback server speaking the Ollama protocol whose work tak
 Even a good local measurement bounds hosted energy only through assumptions about parameter count, batching, quantisation and hardware. We therefore treat local calibration as (i) exact for the local model on that machine, (ii) informative about the *shape* (decode over prefill, cache-read over prefill), and (iii) an anchor for hosted models only with a declared scale band.
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-4-end-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-4-end-->
 ```
 
 
@@ -187,7 +212,7 @@ Even a good local measurement bounds hosted energy only through assumptions abou
 
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-5-start-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-5-start-->
 ```
 
 # Limitations and threats to validity {#sec:limits}
@@ -202,7 +227,7 @@ Even a good local measurement bounds hosted energy only through assumptions abou
 - **Single run.** One creation session is one sample; nothing here generalises across projects.
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-5-end-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-5-end-->
 ```
 
 
@@ -212,7 +237,7 @@ Even a good local measurement bounds hosted energy only through assumptions abou
 
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-6-start-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-6-start-->
 ```
 
 # Reproducibility {#sec:reproducibility}
@@ -228,7 +253,7 @@ uv run python scripts/pipeline/stage_03_render.py --project active/energy_ledger
 To refresh the creation data from a Claude Code session, run `python -m energy_ledger export-usage --transcripts <session dir> --out data/creation_usage.json` and update the step windows. Raw transcripts contain prompts and must not be committed.
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-6-end-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-6-end-->
 ```
 
 
@@ -238,20 +263,14 @@ To refresh the creation data from a Claude Code session, run `python -m energy_l
 
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-7-start-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-7-start-->
 ```
 
 # References {#sec:references}
 
-Bibliography lives in `manuscript/references.bib` and is read by Pandoc during PDF render. The build pipeline invokes Pandoc with `--natbib`, so every `[@key]` citation in the manuscript is rewritten to the appropriate `\cite{}`/`\citep{}`/`\citet{}` LaTeX command and resolved against the bib file.
-
-To validate that `references.bib` is syntactically clean and contains the required fields per entry type:
-
-```bash
-uv run python -m infrastructure.reference.citation.cli validate \
-    projects/templates/template_code_project/manuscript/references.bib --strict
-```
+::: {#refs}
+:::
 
 ```{=html}
-<!--template-web-source-455241ffe34fdd516f86b8b88a31cee474fe93c9a41b5262c2fc6c779f7745da-7-end-->
+<!--template-web-source-dd19daeec9ae3fb8b8ed71b9f1401d0df5c5e79dea32f9a00e87cd0efc106ed9-7-end-->
 ```

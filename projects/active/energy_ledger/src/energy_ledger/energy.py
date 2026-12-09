@@ -111,6 +111,11 @@ class EnergyModel:
     def joules(self, model: str, usage: TokenUsage) -> Band:
         return self.coefficients_for(model).joules(usage, self.pue)
 
+    def central_by_category(self, model: str, usage: TokenUsage) -> dict[str, float]:
+        """Central-estimate joules (including PUE) split by token category."""
+        co = self.coefficients_for(model)
+        return {c: getattr(usage, c) * co.per_token[c].central * self.pue.central for c in TOKEN_CATEGORIES}
+
     @property
     def landauer(self) -> float:
         return landauer_joules_per_bit(self.temperature_k)

@@ -7,8 +7,7 @@ paper:
   date: "2026-12-09"
 
 authors:
-  - name: "docxology"
-    affiliation: "Independent"
+  - name: "Daniel Friedman"
     corresponding: true
 
 publication:
