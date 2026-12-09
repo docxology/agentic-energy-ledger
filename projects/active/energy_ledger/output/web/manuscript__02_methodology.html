@@ -918,8 +918,16 @@ band, leaves the others uncertain. The expected drop in decade-posterior
 entropy, averaged over the revealed value, is the expected value of
 perfect information in bits. It ranks which coefficient a local
 calibration should pin down first.</p>
-<h2 data-number="3.7" id="sec:landauer"><span
-class="header-section-number">3.7</span> Joules per bit and the physical
+<h2 data-number="3.7" id="sec:units"><span
+class="header-section-number">3.7</span> Everyday units</h2>
+<p>Total joules are also divided by round reference values (gasoline
+gallon equivalent, phone, laptop and electric-car batteries, a boiled
+litre of water, a day of household electricity and of brain activity) so
+the scale is intuitive. The constants are declared in one source file
+and quoted with their basis in the results table; they compare energy
+content only.</p>
+<h2 data-number="3.8" id="sec:landauer"><span
+class="header-section-number">3.8</span> Joules per bit and the physical
 floor</h2>
 <p>Total joules (model plus local) divided by bits gained gives joules
 per bit. Erasing one bit at temperature <span
@@ -932,8 +940,8 @@ role="doc-biblioref">Bérut et al. 2012</a>)</span>, 2.871e-21 J at 300
 K. We report the ratio of observed joules per bit to that floor to make
 the gap visible; it is a scale reference, not a claim that inference
 operates near it.</p>
-<h2 data-number="3.8" id="sec:integrity"><span
-class="header-section-number">3.8</span> Integrity</h2>
+<h2 data-number="3.9" id="sec:integrity"><span
+class="header-section-number">3.9</span> Integrity</h2>
 <p>Ledger events are JSON lines, each carrying the SHA-256 of its
 predecessor and its own body. Verification and reporting refuse an
 edited, reordered or inserted event. This is tamper-evidence, not proof

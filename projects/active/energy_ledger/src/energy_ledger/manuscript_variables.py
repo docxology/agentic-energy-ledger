@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from energy_ledger.comparisons import UNITS, equivalents, fmt
 from energy_ledger.creation import BIN_LABELS, CreationResult
 from energy_ledger.energy import JOULES_PER_WH
 from energy_ledger.models import TOKEN_CATEGORIES, TokenUsage
@@ -115,6 +116,30 @@ def _question_table(r: CreationResult) -> str:
     return "\n".join([head, *rows])
 
 
+def _compare_table(r: CreationResult) -> str:
+    t = r.report.totals
+    head = (
+        "| unit | J per unit | basis | low | central | high |\n|"
+        + "-" * 36
+        + "|"
+        + "-" * 11
+        + ":|"
+        + "-" * 42
+        + "|"
+        + "-" * 9
+        + ":|"
+        + "-" * 9
+        + ":|"
+        + "-" * 9
+        + ":|"
+    )
+    rows = []
+    for u in sorted(UNITS, key=lambda u: u.joules):
+        e = [equivalents(x)[u.key] for x in (t.joules_low, t.joules_central, t.joules_high)]
+        rows.append(f"| {u.label} | {u.joules:,.4g} | {u.basis} | {fmt(e[0])} | {fmt(e[1])} | {fmt(e[2])} |")
+    return "\n".join([head, *rows])
+
+
 def _timing_vars(r: CreationResult) -> dict[str, str]:
     d = r.default_timing
     wall_m, act_m = d["wall_s"] / 60, d["active_s"] / 60
@@ -219,6 +244,20 @@ def build_variables(r: CreationResult) -> dict[str, str]:
     v["DURATION_MIN"] = f"{(r.usages[-1].timestamp - r.steps[0]['start']) / 60:.0f}"
     v["STEP_TABLE"] = _step_table(r)
     v.update(_timing_vars(r))
+    v["COMPARE_TABLE"] = _compare_table(r)
+    eq = equivalents(r.report.totals.joules_central)
+    v.update(
+        {
+            "EQ_GALLON": fmt(eq["gallon"]),
+            "EQ_GALLON_MILL": f"{eq['gallon'] * 1000:.1f}",
+            "EQ_PHONE": fmt(eq["phone"]),
+            "EQ_LAPTOP": fmt(eq["laptop"]),
+            "EQ_AA": fmt(eq["aa"]),
+            "EQ_KETTLE": fmt(eq["kettle"]),
+            "EQ_HOME_MIN": f"{eq['home'] * 24 * 60:.0f}",
+            "EQ_EV_PCT": f"{eq['ev'] * 100:.1f}",
+        }
+    )
     for label, key in zip(BIN_LABELS, ("B1", "B2", "B3", "B4"), strict=True):
         v[f"POST_{key}"] = f"{r.posterior[label]:.3f}"
     return {k: str(x) for k, x in v.items()}  # injection requires strings

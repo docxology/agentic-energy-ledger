@@ -103,3 +103,17 @@ def test_cover_figure_and_zenodo_metadata(result, tmp_path: Path) -> None:
     z = json.loads((ROOT / ".zenodo.json").read_text())
     assert z["creators"][0]["name"] == "Friedman, Daniel" and z["license"] == "apache-2.0"
     assert json.loads((ROOT / "codemeta.json").read_text())["author"][0]["familyName"] == "Friedman"
+
+
+def test_comparisons_and_figure(result, tmp_path: Path) -> None:
+    from energy_ledger.comparisons import UNITS, equivalents, fmt
+    from energy_ledger.figures import comparison_figure
+
+    eq = equivalents(1.213e8)
+    assert eq["gallon"] == pytest.approx(1.0) and eq["home"] > 1  # a gasoline gallon exceeds a household-day
+    assert len({u.key for u in UNITS}) == len(UNITS)
+    assert fmt(1234.5) == "1,234" or fmt(1234.5) == "1,235"
+    assert fmt(2.34) == "2.3" and fmt(0.0123) == "0.012" and "e" in fmt(1e-6)
+    assert comparison_figure(result, tmp_path / "c.png").stat().st_size > 5000
+    v = build_variables(result)
+    assert "gasoline" in v["COMPARE_TABLE"] and v["EQ_GALLON"]

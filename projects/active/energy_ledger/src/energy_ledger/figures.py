@@ -14,6 +14,7 @@ from matplotlib.axes import Axes  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
+from energy_ledger.comparisons import UNITS  # noqa: E402
 from energy_ledger.creation import BIN_LABELS, EDGES, CreationResult  # noqa: E402
 from energy_ledger.models import TOKEN_CATEGORIES, TokenUsage  # noqa: E402
 
@@ -414,4 +415,25 @@ def cover_figure(r: CreationResult, out: Path, meta: dict[str, str]) -> Path:
         fontsize=7,
         color="#555555",
     )
+    return _save(fig, out)
+
+
+def comparison_figure(r: CreationResult, out: Path) -> Path:
+    """How many of each everyday unit the creation equals: central dot, assumed low-to-high range, log axis."""
+    t = r.report.totals
+    units = sorted(UNITS, key=lambda u: u.joules)
+    fig, ax = plt.subplots(figsize=(8.2, 0.42 * len(units) + 1.5))
+    for y, u in enumerate(units):
+        lo, c, hi = t.joules_low / u.joules, t.joules_central / u.joules, t.joules_high / u.joules
+        ax.hlines(y, lo, hi, color=GREY, lw=5, capstyle="round")
+        ax.plot(c, y, "o", color=BLUE, ms=7, zorder=3)
+        ax.text(hi * 1.25, y, f"{c:,.3g}", va="center", fontsize=8, color=INK)
+    ax.axvline(1, color=INK, lw=0.8, ls=":")
+    ax.set_xscale("log")
+    ax.set_yticks(range(len(units)), [u.label for u in units], fontsize=8.5)
+    ax.invert_yaxis()
+    ax.set_xlabel("number of units (1 = one unit; grey = assumed band, dot = central)")
+    ax.set_title("The creation in everyday units")
+    ax.grid(axis="x", alpha=0.25)
+    fig.tight_layout()
     return _save(fig, out)

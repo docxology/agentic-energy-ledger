@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.12.9)  9 DEC 2026 19:55
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.12.9)  9 DEC 2026 19:59
 entering extended mode
  %&-line parsing enabled.
 **_combined_manuscript.tex
@@ -1187,20 +1187,23 @@ File: ../figures/token_energy_share.png Graphic file (type bmp)
  [6]
 File: ../figures/step_energy.png Graphic file (type bmp)
 <../figures/step_energy.png>
+ [7]
+File: ../figures/comparison.png Graphic file (type bmp)
+<../figures/comparison.png>
 File: ../figures/timeline.png Graphic file (type bmp)
 <../figures/timeline.png>
- [7] [8]
+ [8] [9]
 File: ../figures/resources.png Graphic file (type bmp)
 <../figures/resources.png>
 File: ../figures/posterior.png Graphic file (type bmp)
 <../figures/posterior.png>
- [9]
+ [10]
 File: ../figures/portfolio.png Graphic file (type bmp)
 <../figures/portfolio.png>
 File: ../figures/voi.png Graphic file (type bmp)
 <../figures/voi.png>
- [10] [11] [12] [13] [14]
-(./_combined_manuscript.bbl) [15
+ [11] [12] [13] [14] [15]
+(./_combined_manuscript.bbl) [16
 
 ] (./_combined_manuscript.aux)
  ***********
@@ -1209,12 +1212,12 @@ L3 programming layer <2024-01-22>
  ***********
  )
 Here is how much of TeX's memory you used:
- 29363 strings out of 476846
- 579941 string characters out of 5803824
+ 29381 strings out of 476846
+ 580323 string characters out of 5803824
  1951627 words of memory out of 5000000
- 50941 multiletter control sequences out of 15000+600000
+ 50958 multiletter control sequences out of 15000+600000
  560630 words of font info for 77 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  90i,7n,123p,1017b,958s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on _combined_manuscript.pdf (16 pages).
+Output written on _combined_manuscript.pdf (17 pages).

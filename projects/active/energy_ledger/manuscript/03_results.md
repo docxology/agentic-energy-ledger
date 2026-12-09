@@ -32,6 +32,18 @@ Under the assumed bands the interval total is {{J_LOW}} to {{J_HIGH}} J, central
 
 
 
+## Everyday comparisons {#sec:res_compare}
+
+Joules are hard to feel, so the central estimate is also expressed in familiar units. It equals {{EQ_GALLON_MILL}} thousandths of a US gallon of gasoline, about {{EQ_PHONE}} smartphone batteries, {{EQ_LAPTOP}} laptop batteries or {{EQ_AA}} AA cells, {{EQ_KETTLE}} litres of water brought to the boil, {{EQ_EV_PCT}} percent of an electric-car pack, or {{EQ_HOME_MIN}} minutes of a US household's electricity. The band spans about two orders of magnitude, so these are scale references and not precise equivalents.
+
+{{COMPARE_TABLE}}
+
+: The creation expressed in everyday units. Unit values are round public reference figures, declared in the source; the band is the assumed low-to-high energy range.
+
+![The creation in everyday units on a log axis, with the assumed band.](../output/figures/comparison.png){#fig:comparison width=90%}
+
+Gasoline is a useful anchor because it carries chemical, not delivered, energy: burning a gallon in a car delivers a fraction of its content as motion, whereas the ledger's joules are electricity at the datacenter boundary. The comparison is of energy content only.
+
 ## Clock time and resources {#sec:res_clock}
 
 The session took **{{WALL_MIN}} minutes** of wall-clock. At the default threshold {{ACTIVE_MIN}} minutes ({{ACTIVE_PCT}}) were agent-active; the active fraction is {{ACTIVE_PCT_60}} at the 60 s threshold and {{ACTIVE_PCT_300}} at 300 s. Central energy over active time implies a mean power of {{MEAN_POWER_W}} W, a model-implied figure.

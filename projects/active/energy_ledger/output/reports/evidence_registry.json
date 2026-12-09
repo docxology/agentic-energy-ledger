@@ -1,15 +1,15 @@
 {
   "claim_boundary": "Compact evidence summary for manuscript validation; full fact dumps are opt-in debug output.",
-  "fact_count": 3832,
+  "fact_count": 3879,
   "freshness_warnings": [],
   "kind_counts": {
-    "artifact": 38,
+    "artifact": 39,
     "citation": 10,
-    "figure": 16,
-    "number": 3741,
-    "section": 27
+    "figure": 18,
+    "number": 3783,
+    "section": 29
   },
-  "omitted_fact_count": 3632,
+  "omitted_fact_count": 3679,
   "sample_facts": [
     {
       "active": true,
@@ -1404,6 +1404,32 @@
     },
     {
       "active": true,
+      "checked_at": "2026-12-09T19:59:25Z",
+      "kind": "number",
+      "occurrences": [],
+      "source": "data/creation_usage.json:$[197].usage.thinking",
+      "source_field": "$[197].usage.thinking",
+      "source_path": "data/creation_usage.json",
+      "source_tier": "data_source",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "0"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-12-09T19:59:25Z",
+      "kind": "number",
+      "occurrences": [],
+      "source": "data/creation_usage.json:$[199].usage.thinking",
+      "source_field": "$[199].usage.thinking",
+      "source_path": "data/creation_usage.json",
+      "source_tier": "data_source",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "0"
+    },
+    {
+      "active": true,
       "checked_at": "2026-12-09T19:05:03Z",
       "kind": "number",
       "occurrences": [],
@@ -1866,19 +1892,6 @@
       "source_field": "$.tool.coverage.report.fail_under",
       "source_path": "pyproject.toml",
       "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.9"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-12-09T19:55:08Z",
-      "kind": "number",
-      "occurrences": [],
-      "source": "output/data/creation_posterior.json:$.evpi_bits.pue (numeric variant)",
-      "source_field": "$.evpi_bits.pue",
-      "source_path": "output/data/creation_posterior.json",
-      "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
       "value": "0.9"
@@ -2597,28 +2610,15 @@
       "stale": false,
       "tolerance": 0.0,
       "value": "2"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-12-09T19:13:13Z",
-      "kind": "number",
-      "occurrences": [],
-      "source": "data/creation_usage.json:$[65].usage.input",
-      "source_field": "$[65].usage.input",
-      "source_path": "data/creation_usage.json",
-      "source_tier": "data_source",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2"
     }
   ],
   "schema": "template-evidence-registry-report-v1",
   "source_tiers": {
-    "artifact": 81,
+    "artifact": 86,
     "bibliography": 10,
     "configuration": 23,
-    "data_source": 2832,
-    "generated_metric": 876,
+    "data_source": 2884,
+    "generated_metric": 866,
     "project_source": 10
   }
 }

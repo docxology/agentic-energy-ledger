@@ -36,6 +36,10 @@ A single question undervalues the work, so four are scored. *Measured* questions
 
 Total joules are PUE times the sum over tier and category of tokens times a coefficient. Revealing one coefficient exactly, drawn from its band, leaves the others uncertain. The expected drop in decade-posterior entropy, averaged over the revealed value, is the expected value of perfect information in bits. It ranks which coefficient a local calibration should pin down first.
 
+## Everyday units {#sec:units}
+
+Total joules are also divided by round reference values (gasoline gallon equivalent, phone, laptop and electric-car batteries, a boiled litre of water, a day of household electricity and of brain activity) so the scale is intuitive. The constants are declared in one source file and quoted with their basis in the results table; they compare energy content only.
+
 ## Joules per bit and the physical floor {#sec:landauer}
 
 Total joules (model plus local) divided by bits gained gives joules per bit. Erasing one bit at temperature $T$ costs at least $k_B T \ln 2$ [@landauer1961irreversibility; @berut2012experimental], {{LANDAUER_J}} J at 300 K. We report the ratio of observed joules per bit to that floor to make the gap visible; it is a scale reference, not a claim that inference operates near it.
