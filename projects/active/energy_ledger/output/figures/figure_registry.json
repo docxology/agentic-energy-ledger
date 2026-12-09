@@ -9,7 +9,7 @@
     "placement": "h",
     "generated_by": "creation_analysis.py",
     "metadata": {
-      "alt_text": "Title and author block above five headline numbers (requests, tokens, central energy, wall-clock, bits gained) and three panels: clock time by kind, token versus energy share by category, and the belief over total energy.",
+      "alt_text": "Title, author and DOI block above six headline numbers (requests, tokens, central energy, wall-clock, bits gained, joules per bit) and three panels: clock time by kind, token versus energy share by category, and the belief over total energy.",
       "source": "energy_ledger"
     }
   },

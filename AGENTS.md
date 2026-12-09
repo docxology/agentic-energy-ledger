@@ -1,7 +1,7 @@
-> **Standalone-repo notice (agentic-energy-ledger).** This repository is a private standalone project. Everything below is
-> the **vendored, unmodified template manual** and describes `infrastructure/`/`scripts/`. The project itself is
-> `projects/active/energy_ledger/` (see its `AGENTS.md`); template exemplars, template tests and docs were removed. Do not add
-> ledger methods to `infrastructure/`.
+> **Standalone-repo notice (agentic-energy-ledger).** This repository is a standalone public project, released as v0.1.0
+> (DOI `10.5281/zenodo.25024886`). Everything below is the **vendored, unmodified template manual** and describes
+> `infrastructure/`/`scripts/`. The project itself is `projects/active/energy_ledger/` (see its `AGENTS.md`); template
+> exemplars, template tests and docs were removed. Do not add ledger methods to `infrastructure/`.
 
 # 🤖 AGENTS.md - System Documentation
 
