@@ -8,7 +8,7 @@ The rest of the repository is a **vendored, unmodified snapshot of `docxology/te
 Nothing from this project has been added to the template; see `export.toml`
 (`cross_root_dependencies = ["infrastructure"]`).
 
-The library itself has no template dependency. It installs with only NumPy and Matplotlib:
+The library itself has no template dependency. It installs with NumPy, Matplotlib and PyYAML:
 
 ```bash
 cd projects/active/energy_ledger
