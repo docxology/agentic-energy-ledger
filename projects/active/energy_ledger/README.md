@@ -94,7 +94,7 @@ The protocol uses exact Ollama token counts, idle-baseline subtraction, a full f
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) and the root [`README.md`](../../README.md). DOI: [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886).
+See [`CITATION.cff`](CITATION.cff) and the root [`README.md`](../../README.md). DOI: [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886); record: [zenodo.org/records/25024886](https://zenodo.org/records/25024886).
 
 ## License
 

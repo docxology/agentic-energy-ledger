@@ -5,7 +5,7 @@
 | version | 0.1.0 |
 | release date | 2026-12-09 |
 | DOI | [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886) |
-| Zenodo record | https://zenodo.org/records/25024886 |
+| Zenodo record | https://zenodo.org/records/25024886 (published) |
 | GitHub release | https://github.com/docxology/agentic-energy-ledger/releases/tag/v0.1.0 |
 | tag | `v0.1.0` |
 | license | Apache-2.0 |

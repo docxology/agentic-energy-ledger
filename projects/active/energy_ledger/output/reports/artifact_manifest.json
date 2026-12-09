@@ -210,8 +210,8 @@
     {
       "contract_match": true,
       "path": "output/manuscript/config.yaml",
-      "sha256": "ee84a74609359c283b062e0d8a13346d93a6320d5b4f61465517c24321fa03f2",
-      "size_bytes": 1687,
+      "sha256": "0ceb3460c378bf011c9f6d1434b29214490613499161484d24c2a779d099da91",
+      "size_bytes": 1685,
       "stage_name": "standalone-output-scan",
       "stage_num": 0,
       "timestamp": ""
@@ -237,7 +237,7 @@
     {
       "contract_match": true,
       "path": "output/pdf/energy_ledger_combined.pdf",
-      "sha256": "e3f11221a3406cd4f389e22a42c3ca80fb74c98dd73e80a362ad0d086c2edcf7",
+      "sha256": "cd637a89490bd2e5730dd17028ed656138c7b730fd4f6076c129559ad80b65fd",
       "size_bytes": 771792,
       "stage_name": "standalone-output-scan",
       "stage_num": 0,
