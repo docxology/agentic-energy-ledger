@@ -2,7 +2,7 @@
 
 ## 0.1.0 — 2026-12-09
 
-Initial public release (DOI [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886)).
+Initial public release (DOI [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886), [Zenodo record](https://zenodo.org/records/25024886)).
 
 - Per-step ledger of provider-reported tokens by model, energy in joules with low/central/high bands, wall-clock
   time, and bits of uncertainty reduced about a stated question.

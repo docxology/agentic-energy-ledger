@@ -13,7 +13,7 @@ authors:
     corresponding: true
 
 publication:
-  release_status: "unreleased"
+  release_status: "released"
   intended_version: "0.1.0"
   platform_version: "5.2.0"
   github_repository: "docxology/agentic-energy-ledger"
