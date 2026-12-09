@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.12.9)  9 DEC 2026 19:22
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.12.9)  9 DEC 2026 19:32
 entering extended mode
  %&-line parsing enabled.
 **_combined_manuscript.tex
@@ -1179,33 +1179,40 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono(0)/m/n' will be
 (Font)              scaled to size 8.80005pt on input line 246.
  [2]
-[3] [4]
+[3] [4] [5]
 File: ../figures/token_energy_share.png Graphic file (type bmp)
 <../figures/token_energy_share.png>
- [5]
+ [6]
 File: ../figures/step_energy.png Graphic file (type bmp)
 <../figures/step_energy.png>
 File: ../figures/timeline.png Graphic file (type bmp)
 <../figures/timeline.png>
- [6]
+ [7] [8]
+File: ../figures/resources.png Graphic file (type bmp)
+<../figures/resources.png>
 File: ../figures/posterior.png Graphic file (type bmp)
 <../figures/posterior.png>
- [7] [8] [9] [10] [11] (./_combined_manuscript.bbl) [12
+ [9]
+File: ../figures/portfolio.png Graphic file (type bmp)
+<../figures/portfolio.png>
+File: ../figures/voi.png Graphic file (type bmp)
+<../figures/voi.png>
+ [10] [11] [12] [13] [14]
+(./_combined_manuscript.bbl) [15
 
-]
-(./_combined_manuscript.aux)
+] (./_combined_manuscript.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
  )
 Here is how much of TeX's memory you used:
- 29301 strings out of 476846
- 578699 string characters out of 5803824
- 1950627 words of memory out of 5000000
- 50883 multiletter control sequences out of 15000+600000
+ 29352 strings out of 476846
+ 579697 string characters out of 5803824
+ 1951627 words of memory out of 5000000
+ 50931 multiletter control sequences out of 15000+600000
  560630 words of font info for 77 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  90i,7n,123p,1017b,958s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on _combined_manuscript.pdf (13 pages).
+Output written on _combined_manuscript.pdf (16 pages).

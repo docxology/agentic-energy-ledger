@@ -24,6 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--transcripts", required=True)
     ap.add_argument("--new-step", help="open a new final step starting just after the current last request")
+    ap.add_argument("--kind", default="software", choices=["planning", "software", "ops", "manuscript"])
     a = ap.parse_args(argv)
     p = Path(a.transcripts)
     recs = parse_transcript(find_session_transcripts(p) if p.is_dir() else [p])
@@ -36,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     end = recs[-1].timestamp + 1.0
     if a.new_step:
         boundary = spec["steps"][-1]["end"]
-        spec["steps"].append({"name": a.new_step, "start": boundary, "end": end})
+        spec["steps"].append({"name": a.new_step, "kind": a.kind, "start": boundary, "end": end})
     else:
         spec["steps"][-1]["end"] = end
     steps_path.write_text(json.dumps(spec, indent=1))

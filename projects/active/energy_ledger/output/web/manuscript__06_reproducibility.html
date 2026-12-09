@@ -831,8 +831,10 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/pipeline/stage_03_render.py <span class="at">--project</span> active/energy_ledger</span></code></pre></div>
 <p>To refresh the creation data from a Claude Code session, run
 <code>python -m energy_ledger export-usage --transcripts &lt;session dir&gt; --out data/creation_usage.json</code>
-and update the step windows. Raw transcripts contain prompts and must
-not be committed.</p>
+and update the step windows;
+<code>scripts/refresh_creation_data.py --transcripts &lt;dir&gt; --new-step NAME --kind KIND</code>
+does both and keeps clock times current. Raw transcripts contain prompts
+and must not be committed.</p>
 </main>
 </body>
 </html>

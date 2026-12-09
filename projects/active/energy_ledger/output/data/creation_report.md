@@ -17,11 +17,13 @@
 | 11-manuscript-and-metadata | 8 | claude-sonnet-5-5: 16/8406/2288586/5855 | 4,542 – 42,526 – 443,746 | 0.0 | – |
 | 12-render-validate-debug | 6 | claude-sonnet-5-5: 11/9677/1770348/4982 | 3,698 – 34,364 – 354,814 | 568.8 | – |
 | 13-trim-ci-docs-and-final-refresh | 8 | claude-sonnet-5-5: 15/12948/2454976/8314 | 5,587 – 50,969 – 512,401 | 0.0 | – |
-| 14-visuals-authorship-cleanup | 25 | claude-sonnet-5-5: 52/44308/8313963/27435 | 18,687 – 170,935 – 1,725,159 | 0.0 | +1.018 |
-| TOTAL | 141 | claude-sonnet-5-5: 283/299893/33979548/153575 | 91,359 – 812,356 – 7,850,821 | 700.4 | – |
+| 14-visuals-authorship-cleanup | 25 | claude-sonnet-5-5: 52/44308/8313963/27435 | 18,687 – 170,935 – 1,725,159 | 0.0 | – |
+| 15-clock-time-and-information-methods | 13 | claude-sonnet-5-5: 28/104542/3075050/25173 | 12,840 – 109,864 – 995,707 | 0.0 | – |
+| 16-manuscript-final-render | 14 | claude-sonnet-5-5: 27/22488/2438796/12390 | 7,019 – 61,703 – 585,442 | 0.0 | +1.068 |
+| TOTAL | 168 | claude-sonnet-5-5: 338/426923/39493394/191138 | 111,218 – 983,923 – 9,431,971 | 700.4 | – |
 
-**Total (central):** 813,056 J (225.85 Wh); band 92,060 J (25.57 Wh) … 7,851,522 J (2180.98 Wh)
-**Entropy reduction:** 1.018 bits (running estimate; gameable by overconfidence)
-**Energy per bit:** 7.99e+05 J/bit (band 9.04e+04–7.71e+06); ≈ 2.78e+26× the Landauer limit (2.87e-21 J/bit)
+**Total (central):** 984,624 J (273.51 Wh); band 111,918 J (31.09 Wh) … 9,432,671 J (2620.19 Wh)
+**Entropy reduction:** 1.068 bits (running estimate; gameable by overconfidence)
+**Energy per bit:** 9.22e+05 J/bit (band 1.05e+05–8.83e+06); ≈ 3.21e+26× the Landauer limit (2.87e-21 J/bit)
 **Note:** advisor model(s) ['claude-opus-5-5'] were configured; their tokens are not separately reported in the transcript `usage` and are NOT counted (lower bound).
 **Energy coefficients are assumptions, not vendor measurements; see `src/energy_ledger/energy.py`.**

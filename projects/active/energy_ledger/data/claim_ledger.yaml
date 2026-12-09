@@ -13,3 +13,24 @@ claims:
     source_tier: project_source
     freshness: active
     artifact_path: projects/active/energy_ledger/src/energy_ledger/calibration.py
+  - claim_id: idle-threshold-60-seconds
+    kind: number
+    value: 60
+    source: projects/active/energy_ledger/src/energy_ledger/timing.py THRESHOLDS (short idle threshold)
+    source_tier: project_source
+    freshness: active
+    artifact_path: projects/active/energy_ledger/src/energy_ledger/timing.py
+  - claim_id: idle-threshold-120-seconds
+    kind: number
+    value: 120
+    source: projects/active/energy_ledger/src/energy_ledger/timing.py THRESHOLDS (default idle threshold)
+    source_tier: project_source
+    freshness: active
+    artifact_path: projects/active/energy_ledger/src/energy_ledger/timing.py
+  - claim_id: idle-threshold-300-seconds
+    kind: number
+    value: 300
+    source: projects/active/energy_ledger/src/energy_ledger/timing.py THRESHOLDS (long idle threshold)
+    source_tier: project_source
+    freshness: active
+    artifact_path: projects/active/energy_ledger/src/energy_ledger/timing.py

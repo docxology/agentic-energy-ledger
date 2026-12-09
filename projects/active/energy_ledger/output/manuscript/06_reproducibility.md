@@ -8,4 +8,4 @@ uv run python projects/active/energy_ledger/scripts/creation_analysis.py
 uv run python scripts/pipeline/stage_03_render.py --project active/energy_ledger
 ```
 
-To refresh the creation data from a Claude Code session, run `python -m energy_ledger export-usage --transcripts <session dir> --out data/creation_usage.json` and update the step windows. Raw transcripts contain prompts and must not be committed.
+To refresh the creation data from a Claude Code session, run `python -m energy_ledger export-usage --transcripts <session dir> --out data/creation_usage.json` and update the step windows; `scripts/refresh_creation_data.py --transcripts <dir> --new-step NAME --kind KIND` does both and keeps clock times current. Raw transcripts contain prompts and must not be committed.

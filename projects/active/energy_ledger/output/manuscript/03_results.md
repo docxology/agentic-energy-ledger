@@ -4,15 +4,15 @@
 
 ## Tokens {#sec:res_tokens}
 
-The creation session spanned 37 minutes and made 141 deduplicated requests across 14 attributed steps on `claude-sonnet-5-5`. Advisor models configured for the session: `claude-opus-5-5`; their tokens are not reported in the transcript usage and are **not counted**, so all totals are lower bounds.
+The creation session spanned 47 minutes and made 168 deduplicated requests across 16 attributed steps on `claude-sonnet-5-5`. Advisor models configured for the session: `claude-opus-5-5`; their tokens are not reported in the transcript usage and are **not counted**, so all totals are lower bounds.
 
 | category | tokens | share of tokens | share of central energy |
 |---|---:|---:|---:|
-| uncached input | 283 | 0.0% | 0.0% |
-| cache write | 299,893 | 0.9% | 4.4% |
-| cache read | 33,979,548 | 98.7% | 50.2% |
-| output (of which thinking: 41,006) | 153,575 | 0.4% | 45.4% |
-| **all categories** | **34,433,299** | | |
+| uncached input | 338 | 0.0% | 0.0% |
+| cache write | 426,923 | 1.1% | 5.2% |
+| cache read | 39,493,394 | 98.5% | 48.2% |
+| output (of which thinking: 52,441) | 191,138 | 0.5% | 46.6% |
+| **all categories** | **40,111,793** | | |
 
 : Provider-reported tokens for the creation session, and each category's share of tokens and of central energy.
 
@@ -36,24 +36,85 @@ Per step, the same counts are:
 | 12-render-validate-debug | 6 | 11 | 9,677 | 1,770,348 | 4,982 | 34,364 | 3,698 to 354,814 |
 | 13-trim-ci-docs-and-final-refresh | 8 | 15 | 12,948 | 2,454,976 | 8,314 | 50,969 | 5,587 to 512,401 |
 | 14-visuals-authorship-cleanup | 25 | 52 | 44,308 | 8,313,963 | 27,435 | 170,935 | 18,687 to 1,725,159 |
+| 15-clock-time-and-information-methods | 13 | 28 | 104,542 | 3,075,050 | 25,173 | 109,864 | 12,840 to 995,707 |
+| 16-manuscript-final-render | 14 | 27 | 22,488 | 2,438,796 | 12,390 | 61,703 | 7,019 to 585,442 |
 
 : Tokens and energy by step. Step windows are assigned after the fact and are judgment calls.
 
 ## Energy {#sec:res_energy}
 
-Under the assumed bands the interval total is 91,359 to 7,850,821 J, central 812,356 J (25.4 to 2,181 Wh, central 226 Wh). Monte-Carlo draws (20,000) give a 95% interval of 210,750 to 4,653,605 J with median 1,217,396 J. Local compute added 700 J (method: cpu-time-estimate), which is negligible beside the model-side estimate.
+Under the assumed bands the interval total is 111,218 to 9,431,971 J, central 983,923 J (30.9 to 2,620 Wh, central 273 Wh). Monte-Carlo draws (20,000) give a 95% interval of 249,303 to 5,534,141 J with median 1,497,751 J. Local compute added 700 J (method: cpu-time-estimate), which is negligible beside the model-side estimate.
 
 ![Energy by step. Left: central estimate stacked by token category. Right: the assumed band on a log axis, central as a dot.](../figures/step_energy.png){#fig:step_energy width=100%}
 
-![Cumulative output tokens and energy over the session. Grey bands alternate steps; the shaded region is the assumed band.](../figures/timeline.png){#fig:timeline width=90%}
+
+
+## Clock time and resources {#sec:res_clock}
+
+The session took **47.4 minutes** of wall-clock. At the default threshold 36.2 minutes (77%) were agent-active; the active fraction is 64% at the 60 s threshold and 77% at 300 s. Central energy over active time implies a mean power of 453 W, a model-implied figure.
+
+![Creation on the clock. Top: steps on UTC clock time coloured by kind, one tick per model request, with wall-clock, active share and request count. Bottom: cumulative central energy with the assumed band.](../figures/timeline.png){#fig:timeline width=100%}
+
+| step | kind | wall min | active min | active | req. |
+|----------------------------------|------------|---------:|-----------:|--------:|------:|
+| 01-explore-template | planning | 1.0 | 0.5 | 49% | 3 |
+| 02-create-private-repo | ops | 0.4 | 0.1 | 15% | 2 |
+| 03-implement-ledger-core | software | 1.9 | 1.4 | 74% | 5 |
+| 04-tests-lint-typecheck | software | 0.8 | 0.5 | 58% | 4 |
+| 05-cli-usage-export | software | 0.7 | 0.5 | 81% | 4 |
+| 06-docs-and-publish | ops | 3.2 | 1.9 | 59% | 14 |
+| 07-pr-ci-monitor-and-fix | ops | 3.8 | 1.9 | 51% | 17 |
+| 08-scope-standalone-rebuild | planning | 3.0 | 1.7 | 58% | 11 |
+| 09-restructure-and-library-extensions | software | 4.0 | 3.8 | 93% | 18 |
+| 10-tests-and-coverage | software | 3.0 | 2.4 | 82% | 16 |
+| 11-manuscript-and-metadata | manuscript | 1.8 | 0.8 | 44% | 8 |
+| 12-render-validate-debug | manuscript | 2.4 | 1.8 | 76% | 6 |
+| 13-trim-ci-docs-and-final-refresh | ops | 2.2 | 1.9 | 86% | 8 |
+| 14-visuals-authorship-cleanup | manuscript | 8.8 | 8.3 | 94% | 25 |
+| 15-clock-time-and-information-methods | software | 5.8 | 4.2 | 73% | 13 |
+| 16-manuscript-final-render | manuscript | 4.5 | 4.4 | 99% | 14 |
+
+: Clock time per step. Active time uses the default idle threshold; the remainder of each step is unobserved or waiting.
+
+| kind | wall min | active min | central kJ | share of kJ |
+|--------------|---------:|-----------:|------------:|------------:|
+| planning | 4.0 | 2.2 | 72 | 7% |
+| software | 16.3 | 12.9 | 441 | 45% |
+| ops | 9.6 | 5.8 | 161 | 16% |
+| manuscript | 17.5 | 15.3 | 310 | 31% |
+
+: Resources by kind of work.
+
+![Resources by kind of work: wall-clock and active minutes, central energy, and model-implied mean power.](../figures/resources.png){#fig:resources width=100%}
+
+**Cost of a manuscript.** Steps tagged manuscript took 17.5 minutes and 310 kJ (31% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 2,828 words of prose, so the whole project cost 348 kJ and 16.7 minutes per thousand words, or 14,184 tokens per word.
 
 ## Information {#sec:res_info}
 
-Binning the Monte-Carlo draws gives the posterior in the posterior figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.422 for 100 kJ to 1 MJ and 0.578 above 1 MJ. Entropy falls from 2.00 to 0.98 bits, a gain of **1.02 bits**. This gives **798,830 J per bit** (band 90,449 to 7,714,143), about 2.78e+26 times the Landauer floor.
+Binning the Monte-Carlo draws gives the posterior in the posterior figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.348 for 100 kJ to 1 MJ and 0.652 above 1 MJ. Entropy falls from 2.00 to 0.93 bits, a gain of **1.07 bits**. This gives **921,812 J per bit** (band 104,779 to 8,830,939), about 3.21e+26 times the Landauer floor.
 
 ![Left: Monte-Carlo distribution of total energy with decade edges, median and 95% interval. Right: prior and posterior belief over the energy decade.](../figures/posterior.png){#fig:posterior width=100%}
 
-A secondary question asks whether output tokens account for more than half of the joules. Given the bands the probability is 0.37: cache reads are so numerous that the answer depends on the ratio of cache-read to output coefficients, which the assumed bands do not pin down. Only measurement narrows it, as described in the local-LLM calibration section.
+A secondary question asks whether output tokens account for more than half of the joules. Given the bands the probability is 0.38: cache reads are so numerous that the answer depends on the ratio of cache-read to output coefficients, which the assumed bands do not pin down. Only measurement narrows it, as described in the local-LLM calibration section.
+
+## What the work is worth in bits {#sec:res_worth}
+
+| id | question | basis | bins | bits |
+|-----|--------------------------------------|------------------------|------:|-------:|
+| Q1 | Total energy decade (J) | assumption-conditional | 4 | 1.07 |
+| Q2 | Cache-read share of tokens | measured | 4 | 2.00 |
+| Q3 | Session wall-clock | measured | 4 | 2.00 |
+| Q4 | Agent-active fraction of wall-clock | assumption-conditional | 4 | 1.08 |
+
+: Questions scored in bits. Measured questions use the log score; conditional ones use entropy reduction.
+
+![Bits per question against each question's ceiling. Measured and assumption-conditional bits are separate classes.](../figures/portfolio.png){#fig:portfolio width=90%}
+
+The nominal total is 6.1 bits, 4.0 measured and 2.1 conditional, an upper bound. Against it the session cost 159,992 J per nominal bit, or 6.3 bits per megajoule, 0.13 bits per minute and 2.2 bits per thousand words. These rates compare designs of the same ledger, not research projects: the measured questions are near the ceiling by construction, so the informative number is the one about the physical quantity, 1.07 bits about energy.
+
+**Which measurement is worth most.** Learning `sonnet/cache_read` exactly adds an expected 0.27 bits about the energy decade, `sonnet/output` adds 0.15, and all other coefficients together 0.01. A local calibration should therefore target those two coefficients first.
+
+![Expected bits added by learning each coefficient exactly.](../figures/voi.png){#fig:voi width=75%}
 
 ## Reading the result {#sec:reading}
 

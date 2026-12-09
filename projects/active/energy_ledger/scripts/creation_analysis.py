@@ -2,7 +2,7 @@
 """Thin orchestrator: the first measurement and estimation is this repository's own creation.
 
 Reads committed prompt-free usage data (data/creation_*.json), runs ``energy_ledger.creation``, and writes the ledger,
-JSON/Markdown reports, four figures, and the figure registry under output/.
+JSON/Markdown reports, seven figures, and the figure registry under output/.
 """
 
 from __future__ import annotations
@@ -30,9 +30,27 @@ FIGURES = (
     ),
     (
         "timeline.png",
-        "Cumulative output tokens and energy over the session",
+        "Creation timeline on the clock",
         "fig:timeline",
-        "Top: cumulative output tokens over minutes. Bottom: cumulative central energy with the assumed band shaded.",
+        "Top: Gantt of steps on UTC clock time coloured by kind with one tick per model request. Bottom: cumulative central energy with the assumed band shaded.",
+    ),
+    (
+        "resources.png",
+        "Resources by kind of work",
+        "fig:resources",
+        "Three bar panels by step kind: wall-clock and active minutes, central energy, and implied mean power.",
+    ),
+    (
+        "voi.png",
+        "Value of information per coefficient",
+        "fig:voi",
+        "Horizontal bars of the expected bits gained by learning each energy coefficient exactly.",
+    ),
+    (
+        "portfolio.png",
+        "Information portfolio",
+        "fig:portfolio",
+        "Bits gained per question, measured versus assumption-conditional, against each question's log2 ceiling.",
     ),
     (
         "posterior.png",
@@ -68,7 +86,15 @@ def _register_figures(registry: Path) -> None:
 def main() -> int:
     from energy_ledger.accounting import render_markdown, report_json
     from energy_ledger.creation import analyse
-    from energy_ledger.figures import posterior_figure, step_energy_figure, timeline_figure, token_energy_share_figure
+    from energy_ledger.figures import (
+        portfolio_figure,
+        posterior_figure,
+        resources_figure,
+        step_energy_figure,
+        timeline_figure,
+        token_energy_share_figure,
+        voi_figure,
+    )
 
     out = ROOT / "output"
     (out / "data").mkdir(parents=True, exist_ok=True)
@@ -84,6 +110,12 @@ def main() -> int:
                 "bits_gained": result.bits_gained,
                 "p_output_dominated": result.p_output_dominated,
                 "percentiles_J": result.samples_percentiles,
+                "questions": {
+                    q.qid: {"basis": q.basis, "bits": q.bits, "posterior": q.posterior} for q in result.questions
+                },
+                "nominal": result.nominal,
+                "evpi_bits": result.evpi,
+                "timing_by_threshold": {str(k): v for k, v in result.thresholds.items()},
             },
             indent=2,
         )
@@ -93,6 +125,9 @@ def main() -> int:
     token_energy_share_figure(result, fig / "token_energy_share.png")
     timeline_figure(result, fig / "timeline.png")
     posterior_figure(result, fig / "posterior.png")
+    resources_figure(result, fig / "resources.png")
+    voi_figure(result, fig / "voi.png")
+    portfolio_figure(result, fig / "portfolio.png")
     _register_figures(fig / "figure_registry.json")
     print(f"bits gained: {result.bits_gained:.3f}; total central J: {result.report.totals.joules_central:,.0f}")
     return 0

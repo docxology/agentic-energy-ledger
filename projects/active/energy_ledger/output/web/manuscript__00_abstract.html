@@ -832,14 +832,21 @@ ratio to the Landauer limit <span class="math inline">\(k_B T \ln
 data-cites="landauer1961irreversibility">(<a
 href="manuscript__99_references.html#ref-landauer1961irreversibility" role="doc-biblioref">Landauer
 1961</a>)</span>.</p>
-<p>The first measurement is the ledger’s own creation. 141 model
-requests on <code>claude-sonnet-5-5</code> used 283 uncached input,
-299,893 cache-write, 33,979,548 cache-read and 153,575 output tokens.
-Under assumed per-token energy bands this is 812,356 J (226 Wh) central,
-with a band of 91,359 to 7,850,821 J. Asked “what was the total energy
+<p>The first measurement is the ledger’s own creation. 168 model
+requests on <code>claude-sonnet-5-5</code> used 338 uncached input,
+426,923 cache-write, 39,493,394 cache-read and 191,138 output tokens.
+Under assumed per-token energy bands this is 983,923 J (273 Wh) central,
+with a band of 111,218 to 9,431,971 J. Asked “what was the total energy
 of creating this repository?” over four decade-wide bins (prior 2.00
-bits), the propagated belief has entropy 0.98 bits, a gain of 1.02 bits,
-or about 798,830 J per bit.</p>
+bits), the propagated belief has entropy 0.93 bits, a gain of 1.07 bits,
+or about 921,812 J per bit.</p>
+<p>Clock time is recorded alongside order and progress: the session took
+47.4 minutes of wall-clock, 36.2 of them agent-active (77%), for 168
+requests, about 348 kJ and 16.7 minutes per thousand words of manuscript
+prose. Scoring four questions the work answered gives a nominal 6.1 bits
+(4.0 from measured quantities, 2.1 conditional on assumptions), an upper
+bound because the questions are correlated and their priors were set
+after the fact.</p>
 <p>Because providers publish no per-token energy, the ledger also
 measures local open-weights inference through the Ollama API with
 idle-baseline subtraction and a regression for prefill and decode joules
