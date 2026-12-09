@@ -1,5 +1,5 @@
-# Code Project Configuration
-# Inherits workspace settings from root pyproject.toml
+# energy_ledger project configuration
+# Rendering/validation use the vendored template platform (see STANDALONE.md)
 
 [build-system]
 requires = ["setuptools>=61.0"]
@@ -11,7 +11,7 @@ version = "0.1.0"
 license = {text = "Apache-2.0"}
 description = "Per-step agentic token, model, energy (J) and information (bits) accounting, with local-LLM energy calibration"
 authors = [
-    {name = "Daniel Ari Friedman", email = "daniel@activeinference.institute"}
+    {name = "Daniel Friedman"}
 ]
 requires-python = ">=3.14"
 classifiers = [
@@ -23,10 +23,6 @@ dependencies = [
     "research-project-template==5.2.0",
     "numpy>=1.24.0",
     "matplotlib>=3.7.0",
-    # 13.0.0 is the first Pillow release with no open advisory: 12.3.0 carries 130 critical and 598 high alerts in this repository. Do not lower this floor.
-    "pillow>=13.0.0",
-    "pyyaml>=6.0",
-    "defusedxml>=0.7.1",
 ]
 
 [project.optional-dependencies]
@@ -83,7 +79,7 @@ exclude_lines = [
 [tool.uv]
 # Inherits workspace settings from root pyproject.toml
 
-# Compatibility contract for this independent exemplar release.
+# Compatibility contract with the vendored template platform used for rendering.
 [tool.template]
 platform_version = "5.2.0"
 tested_python_versions = ["3.14", "3.15"]

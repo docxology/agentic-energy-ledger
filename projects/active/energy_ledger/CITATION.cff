@@ -6,7 +6,8 @@ version: 0.1.0
 date-released: '2026-12-09'
 license: Apache-2.0
 authors:
-  - name: docxology
+  - family-names: Friedman
+    given-names: Daniel
 repository-code: https://github.com/docxology/agentic-energy-ledger
 keywords:
   - energy accounting

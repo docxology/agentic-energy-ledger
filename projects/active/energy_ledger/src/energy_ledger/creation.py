@@ -40,6 +40,10 @@ class CreationResult:
     n_samples: int
     samples_percentiles: dict[str, float]
     local: dict[str, Any]
+    usages: list[UsageRecord]
+    samples: list[float]
+    model: EnergyModel
+    steps: list[dict[str, Any]]
 
 
 def load_inputs(data_dir: Path) -> tuple[list[UsageRecord], dict[str, Any], dict[str, Any]]:
@@ -100,4 +104,8 @@ def analyse(
         n,
         pct,
         local,
+        usages,
+        samples,
+        model,
+        spec["steps"],
     )

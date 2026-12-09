@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="author" content="docxology" />
+  <meta name="author" content="Daniel Friedman" />
   <meta name="description" content="Per-step tokens, joules and bits of uncertainty reduced, applied first to its own creation" />
   <title>An Agentic Energy and Information Ledger</title>
   <style>
@@ -817,7 +817,7 @@ mjx-container[display="true"] {
 <h1 class="title">An Agentic Energy and Information Ledger</h1>
 <p class="subtitle">Per-step tokens, joules and bits of uncertainty
 reduced, applied first to its own creation</p>
-<p class="author">docxology</p>
+<p class="author">Daniel Friedman</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -898,14 +898,14 @@ ratio to the Landauer limit <span class="math inline">\(k_B T \ln
 data-cites="landauer1961irreversibility">(<a
 href="#ref-landauer1961irreversibility" role="doc-biblioref">Landauer
 1961</a>)</span>.</p>
-<p>The first measurement is the ledger’s own creation. 116 model
-requests on <code>claude-sonnet-5-5</code> used 231 uncached input,
-255,585 cache-write, 25,665,585 cache-read and 126,140 output tokens.
-Under assumed per-token energy bands this is 641,421 J (178 Wh) central,
-with a band of 72,672 to 6,125,662 J. Asked “what was the total energy
+<p>The first measurement is the ledger’s own creation. 141 model
+requests on <code>claude-sonnet-5-5</code> used 283 uncached input,
+299,893 cache-write, 33,979,548 cache-read and 153,575 output tokens.
+Under assumed per-token energy bands this is 812,356 J (226 Wh) central,
+with a band of 91,359 to 7,850,821 J. Asked “what was the total energy
 of creating this repository?” over four decade-wide bins (prior 2.00
-bits), the propagated belief has entropy 1.01 bits, a gain of 0.99 bits,
-or about 649,624 J per bit.</p>
+bits), the propagated belief has entropy 0.98 bits, a gain of 1.02 bits,
+or about 798,830 J per bit.</p>
 <p>Because providers publish no per-token energy, the ledger also
 measures local open-weights inference through the Ollama API with
 idle-baseline subtraction and a regression for prefill and decode joules
@@ -1069,80 +1069,280 @@ the agentic work that created this repository?
 is uniform (2.00 bits).</p>
 <h2 data-number="4.1" id="sec:res_tokens"><span
 class="header-section-number">4.1</span> Tokens</h2>
-<p>The creation session made 116 deduplicated requests across 13
-attributed steps on <code>claude-sonnet-5-5</code>. Advisor models
-configured for the session: <code>claude-opus-5-5</code>; their tokens
-are not reported in the transcript usage and are <strong>not
-counted</strong>, so all totals are lower bounds.</p>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Provider-reported tokens for the creation session"><table data-responsive-table="true">
-<caption>Provider-reported tokens for the creation session</caption>
+<p>The creation session spanned 37 minutes and made 141 deduplicated
+requests across 14 attributed steps on <code>claude-sonnet-5-5</code>.
+Advisor models configured for the session: <code>claude-opus-5-5</code>;
+their tokens are not reported in the transcript usage and are
+<strong>not counted</strong>, so all totals are lower bounds.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Provider-reported tokens for the creation session, and each category’s share of tokens and of central energy."><table data-responsive-table="true">
+<caption>Provider-reported tokens for the creation session, and each
+category’s share of tokens and of central energy.</caption>
 <thead>
 <tr class="header">
 <th>category</th>
 <th style="text-align: right;">tokens</th>
+<th style="text-align: right;">share of tokens</th>
+<th style="text-align: right;">share of central energy</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>uncached input</td>
-<td style="text-align: right;">231</td>
+<td style="text-align: right;">283</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
 </tr>
 <tr class="even">
 <td>cache write</td>
-<td style="text-align: right;">255,585</td>
+<td style="text-align: right;">299,893</td>
+<td style="text-align: right;">0.9%</td>
+<td style="text-align: right;">4.4%</td>
 </tr>
 <tr class="odd">
 <td>cache read</td>
-<td style="text-align: right;">25,665,585</td>
+<td style="text-align: right;">33,979,548</td>
+<td style="text-align: right;">98.7%</td>
+<td style="text-align: right;">50.2%</td>
 </tr>
 <tr class="even">
-<td>output (of which thinking: 35,524)</td>
-<td style="text-align: right;">126,140</td>
+<td>output (of which thinking: 41,006)</td>
+<td style="text-align: right;">153,575</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;">45.4%</td>
 </tr>
 <tr class="odd">
 <td><strong>all categories</strong></td>
-<td style="text-align: right;"><strong>26,047,541</strong></td>
+<td style="text-align: right;"><strong>34,433,299</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+<figure id="fig:token_energy_share">
+<a class="figure-full-size-link" href="../figures/token_energy_share.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Token share versus central-energy share by category."><img src="../figures/token_energy_share.png" style="width:95.0%"
+alt="Two 100 percent stacked bars comparing each token category&#x27;s share of tokens with its share of central energy." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Token share versus central-energy share
+by category. Cache reads dominate the token count; how much they matter
+for energy is set by the assumed coefficients.</figcaption>
+</figure>
+<p>Per step, the same counts are:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Tokens and energy by step. Step windows are assigned after the fact and are judgment calls."><table data-responsive-table="true">
+<caption>Tokens and energy by step. Step windows are assigned after the
+fact and are judgment calls.</caption>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 5%" />
+<col style="width: 7%" />
+<col style="width: 10%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 9%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>step</th>
+<th style="text-align: right;">req.</th>
+<th style="text-align: right;">input</th>
+<th style="text-align: right;">cache wr.</th>
+<th style="text-align: right;">cache rd.</th>
+<th style="text-align: right;">output</th>
+<th style="text-align: right;">central J</th>
+<th>band J</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01-explore-template</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">67,072</td>
+<td style="text-align: right;">291,820</td>
+<td style="text-align: right;">3,632</td>
+<td style="text-align: right;">20,268</td>
+<td>2,257 to 198,870</td>
+</tr>
+<tr class="even">
+<td>02-create-private-repo</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6,456</td>
+<td style="text-align: right;">249,125</td>
+<td style="text-align: right;">3,603</td>
+<td style="text-align: right;">12,412</td>
+<td>1,534 to 101,104</td>
+</tr>
+<tr class="odd">
+<td>03-implement-ledger-core</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">18,205</td>
+<td style="text-align: right;">685,876</td>
+<td style="text-align: right;">19,442</td>
+<td style="text-align: right;">57,077</td>
+<td>7,371 to 421,832</td>
+</tr>
+<tr class="even">
+<td>04-tests-lint-typecheck</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9,268</td>
+<td style="text-align: right;">612,710</td>
+<td style="text-align: right;">2,802</td>
+<td style="text-align: right;">15,190</td>
+<td>1,701 to 147,850</td>
+</tr>
+<tr class="odd">
+<td>05-cli-usage-export</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8,225</td>
+<td style="text-align: right;">645,891</td>
+<td style="text-align: right;">10,191</td>
+<td style="text-align: right;">33,197</td>
+<td>4,164 to 262,097</td>
+</tr>
+<tr class="even">
+<td>06-docs-and-publish</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">18,855</td>
+<td style="text-align: right;">2,444,982</td>
+<td style="text-align: right;">7,522</td>
+<td style="text-align: right;">49,659</td>
+<td>5,379 to 507,903</td>
+</tr>
+<tr class="odd">
+<td>07-pr-ci-monitor-and-fix</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">10,970</td>
+<td style="text-align: right;">3,241,881</td>
+<td style="text-align: right;">3,299</td>
+<td style="text-align: right;">48,141</td>
+<td>4,776 to 552,279</td>
+</tr>
+<tr class="even">
+<td>08-scope-standalone-rebuild</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">20,061</td>
+<td style="text-align: right;">2,259,054</td>
+<td style="text-align: right;">9,264</td>
+<td style="text-align: right;">51,752</td>
+<td>5,763 to 507,943</td>
+</tr>
+<tr class="odd">
+<td>09-restructure-and-library-extensions</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">43,513</td>
+<td style="text-align: right;">4,338,046</td>
+<td style="text-align: right;">39,158</td>
+<td style="text-align: right;">151,262</td>
+<td>18,173 to 1,303,399</td>
+</tr>
+<tr class="even">
+<td>10-tests-and-coverage</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">21,929</td>
+<td style="text-align: right;">4,382,290</td>
+<td style="text-align: right;">8,076</td>
+<td style="text-align: right;">74,605</td>
+<td>7,727 to 811,424</td>
+</tr>
+<tr class="odd">
+<td>11-manuscript-and-metadata</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8,406</td>
+<td style="text-align: right;">2,288,586</td>
+<td style="text-align: right;">5,855</td>
+<td style="text-align: right;">42,526</td>
+<td>4,542 to 443,746</td>
+</tr>
+<tr class="even">
+<td>12-render-validate-debug</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">9,677</td>
+<td style="text-align: right;">1,770,348</td>
+<td style="text-align: right;">4,982</td>
+<td style="text-align: right;">34,364</td>
+<td>3,698 to 354,814</td>
+</tr>
+<tr class="odd">
+<td>13-trim-ci-docs-and-final-refresh</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">12,948</td>
+<td style="text-align: right;">2,454,976</td>
+<td style="text-align: right;">8,314</td>
+<td style="text-align: right;">50,969</td>
+<td>5,587 to 512,401</td>
+</tr>
+<tr class="even">
+<td>14-visuals-authorship-cleanup</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">44,308</td>
+<td style="text-align: right;">8,313,963</td>
+<td style="text-align: right;">27,435</td>
+<td style="text-align: right;">170,935</td>
+<td>18,687 to 1,725,159</td>
 </tr>
 </tbody>
 </table></div>
 <h2 data-number="4.2" id="sec:res_energy"><span
 class="header-section-number">4.2</span> Energy</h2>
-<p>Under the assumed bands the interval total is 72,672 to 6,125,662 J,
-central 641,421 J (20.2 to 1,702 Wh, central 178 Wh). Monte-Carlo draws
-(20,000) give a 95% interval of 167,318 to 3,581,589 J with median
-965,433 J. Local compute added 700 J (method: cpu-time-estimate).</p>
+<p>Under the assumed bands the interval total is 91,359 to 7,850,821 J,
+central 812,356 J (25.4 to 2,181 Wh, central 226 Wh). Monte-Carlo draws
+(20,000) give a 95% interval of 210,750 to 4,653,605 J with median
+1,217,396 J. Local compute added 700 J (method: cpu-time-estimate),
+which is negligible beside the model-side estimate.</p>
 <figure id="fig:step_energy">
-<a class="figure-full-size-link" href="../figures/step_energy.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Energy per step: grey line is the assumed band, dot the central estimate."><img src="../figures/step_energy.png" style="width:85.0%"
-alt="Horizontal ranges show the low-to-high assumed energy band per step on a log axis; dots mark the central estimate." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Energy per step: grey line is the assumed
-band, dot the central estimate.</figcaption>
+<a class="figure-full-size-link" href="../figures/step_energy.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Energy by step."><img src="../figures/step_energy.png" style="width:100.0%"
+alt="Left: stacked horizontal bars of central energy per step split by token category. Right: the assumed low-to-high band per step on a log axis." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Energy by step. Left: central estimate
+stacked by token category. Right: the assumed band on a log axis,
+central as a dot.</figcaption>
+</figure>
+<figure id="fig:timeline">
+<a class="figure-full-size-link" href="../figures/timeline.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Cumulative output tokens and energy over the session."><img src="../figures/timeline.png" style="width:90.0%"
+alt="Top: cumulative output tokens over minutes. Bottom: cumulative central energy with the assumed band shaded." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Cumulative output tokens and energy over
+the session. Grey bands alternate steps; the shaded region is the
+assumed band.</figcaption>
 </figure>
 <h2 data-number="4.3" id="sec:res_info"><span
 class="header-section-number">4.3</span> Information</h2>
 <p>Binning the Monte-Carlo draws gives the posterior in the posterior
-figure: 0.000 below 10 kJ, 0.001 for 10 to 100 kJ, 0.514 for 100 kJ to 1
-MJ and 0.485 above 1 MJ. Entropy falls from 2.00 to 1.01 bits, a gain of
-<strong>0.99 bits</strong>. This gives <strong>649,624 J per
-bit</strong> (band 74,230 to 6,197,943), about 2.26e+26 times the
+figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.422 for 100 kJ to 1
+MJ and 0.578 above 1 MJ. Entropy falls from 2.00 to 0.98 bits, a gain of
+<strong>1.02 bits</strong>. This gives <strong>798,830 J per
+bit</strong> (band 90,449 to 7,714,143), about 2.78e+26 times the
 Landauer floor.</p>
 <figure id="fig:posterior">
-<a class="figure-full-size-link" href="../figures/posterior.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Prior and posterior belief over the energy decade of the creation."><img src="../figures/posterior.png" style="width:70.0%"
-alt="Paired bars compare a uniform prior with the Monte-Carlo posterior over four energy decades." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Prior and posterior belief over the
-energy decade of the creation.</figcaption>
+<a class="figure-full-size-link" href="../figures/posterior.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Left: Monte-Carlo distribution of total energy with decade edges, median"><img src="../figures/posterior.png" style="width:100.0%"
+alt="Left: histogram of log10 total joules with decade edges, median and 95 percent interval. Right: prior versus posterior bars over four energy decades." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Left: Monte-Carlo distribution of total
+energy with decade edges, median and 95% interval. Right: prior and
+posterior belief over the energy decade.</figcaption>
 </figure>
 <p>A secondary question asks whether output tokens account for more than
-half of the joules. Given the bands the probability is 0.39: cache reads
+half of the joules. Given the bands the probability is 0.37: cache reads
 are so numerous that the answer depends on the ratio of cache-read to
 output coefficients, which the assumed bands do not pin down. Only
-measurement narrows it (the local-LLM calibration section).</p>
+measurement narrows it, as described in the local-LLM calibration
+section.</p>
 <h2 data-number="4.4" id="sec:reading"><span
 class="header-section-number">4.4</span> Reading the result</h2>
 <p>The posterior mass is a statement about our <em>assumptions</em>.
 Narrowing the coefficient bands, not collecting more tokens, is what
 would add bits. The ledger therefore reports a large joules-per-bit
 figure without apology: energy was spent and the declared model leaves
-most of the decade question open.</p>
+part of the decade question open.</p>
 
 <hr />
 
@@ -1266,18 +1466,6 @@ not be committed.</p>
 
 <h1 data-number="8" id="sec:references"><span
 class="header-section-number">8</span> References</h1>
-<p>Bibliography lives in <code>manuscript/references.bib</code> and is
-read by Pandoc during PDF render. The build pipeline invokes Pandoc with
-<code>--natbib</code>, so every <code>[@key]</code> citation in the
-manuscript is rewritten to the appropriate
-<code>\cite{}</code>/<code>\citep{}</code>/<code>\citet{}</code> LaTeX
-command and resolved against the bib file.</p>
-<p>To validate that <code>references.bib</code> is syntactically clean
-and contains the required fields per entry type:</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> infrastructure.reference.citation.cli validate <span class="dt">\</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    projects/templates/template_code_project/manuscript/references.bib <span class="at">--strict</span></span></code></pre></div>
-
 <div id="refs" class="references csl-bib-body hanging-indent"
 role="list">
 <div id="ref-berut2012experimental" class="csl-entry" role="listitem">
@@ -1345,6 +1533,7 @@ Computational Linguistics</em>, 3645–50. <a
 href="https://doi.org/10.18653/v1/P19-1355">https://doi.org/10.18653/v1/P19-1355</a>.
 </div>
 </div>
+
 </main>
 </body>
 </html>

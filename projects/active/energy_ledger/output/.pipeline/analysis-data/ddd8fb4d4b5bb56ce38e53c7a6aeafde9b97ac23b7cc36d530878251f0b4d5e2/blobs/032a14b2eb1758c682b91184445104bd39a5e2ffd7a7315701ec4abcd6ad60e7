@@ -1,0 +1,9 @@
+# Abstract {#sec:abstract}
+
+Agentic research consumes tokens, tokens consume electricity, and the point of research is to remove uncertainty about a question. We describe a ledger that joins these three quantities per step: provider-reported tokens by model (input, cache-write, cache-read, output), energy in joules with explicit low/central/high uncertainty bands, and bits of uncertainty reduced about a stated question, scored both by entropy reduction and, when ground truth exists, by a proper log score [@good1952rational; @gneiting2007strictly]. The ledger reports joules per bit and its ratio to the Landauer limit $k_B T \ln 2$ [@landauer1961irreversibility].
+
+The first measurement is the ledger's own creation. 137 model requests on `claude-sonnet-5-5` used 276 uncached input, 295,753 cache-write, 32,559,768 cache-read and 151,558 output tokens. Under assumed per-token energy bands this is 789,980 J (219 Wh) central, with a band of 89,086 to 7,601,379 J. Asked "what was the total energy of creating this repository?" over four decade-wide bins (prior 2.00 bits), the propagated belief has entropy 0.99 bits, a gain of 1.01 bits, or about 780,359 J per bit.
+
+Because providers publish no per-token energy, the ledger also measures local open-weights inference through the Ollama API with idle-baseline subtraction and a regression for prefill and decode joules per token. That calibration protocol is implemented and tested against a real loopback server but **has not yet been run on physical hardware**; every energy figure here is therefore conditional on assumed coefficients.
+
+**Keywords:** energy accounting; large language models; agentic workflows; information gain; Landauer limit

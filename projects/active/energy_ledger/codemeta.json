@@ -7,5 +7,5 @@
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/agentic-energy-ledger",
   "programmingLanguage": "Python",
-  "author": [{"@type": "Organization", "name": "docxology"}]
+  "author": [{"@type": "Person", "givenName": "Daniel", "familyName": "Friedman"}]
 }

@@ -43,7 +43,7 @@
       "bits_gained": null
     },
     {
-      "name": "03-implement-ledger-core-v1",
+      "name": "03-implement-ledger-core",
       "seconds": 115.0,
       "requests": 5,
       "tokens": {
@@ -64,7 +64,7 @@
       "bits_gained": null
     },
     {
-      "name": "04-tests-lint-typecheck-v1",
+      "name": "04-tests-lint-typecheck",
       "seconds": 50.0,
       "requests": 4,
       "tokens": {
@@ -85,7 +85,7 @@
       "bits_gained": null
     },
     {
-      "name": "05-cli-usage-export-v1",
+      "name": "05-cli-usage-export",
       "seconds": 40.0,
       "requests": 4,
       "tokens": {
@@ -106,7 +106,7 @@
       "bits_gained": null
     },
     {
-      "name": "06-docs-and-publish-v1",
+      "name": "06-docs-and-publish",
       "seconds": 195.0,
       "requests": 14,
       "tokens": {
@@ -271,26 +271,47 @@
         "high": 512400.9
       },
       "local_joules": 0.0,
-      "bits_gained": 0.988450848476313
+      "bits_gained": null
+    },
+    {
+      "name": "14-visuals-authorship-cleanup",
+      "seconds": 530.7866146564484,
+      "requests": 25,
+      "tokens": {
+        "claude-sonnet-5-5": {
+          "input": 52,
+          "cache_write": 44308,
+          "cache_read": 8313963,
+          "output": 27435,
+          "thinking": 5482
+        }
+      },
+      "joules": {
+        "low": 18686.869300000002,
+        "central": 170934.75600000002,
+        "high": 1725159.45
+      },
+      "local_joules": 0.0,
+      "bits_gained": 1.0178086212733268
     }
   ],
   "total": {
     "name": "TOTAL",
-    "seconds": 1693.7533853054047,
-    "requests": 116,
+    "seconds": 2224.539999961853,
+    "requests": 141,
     "tokens": {
       "claude-sonnet-5-5": {
-        "input": 231,
-        "cache_write": 255585,
-        "cache_read": 25665585,
-        "output": 126140,
-        "thinking": 35524
+        "input": 283,
+        "cache_write": 299893,
+        "cache_read": 33979548,
+        "output": 153575,
+        "thinking": 41006
       }
     },
     "joules": {
-      "low": 72672.31950000001,
-      "central": 641420.94,
-      "high": 6125661.750000001
+      "low": 91359.18880000002,
+      "central": 812355.696,
+      "high": 7850821.200000001
     },
     "local_joules": 700.35,
     "bits_gained": null
@@ -310,13 +331,13 @@
     },
     "text": "What was the total energy (J) of the agentic work that created this repository?"
   },
-  "bits_entropy": 0.988450848476313,
+  "bits_entropy": 1.0178086212733268,
   "bits_log_score": null,
   "joules_per_bit": {
-    "low": 74229.96258549755,
-    "central": 649623.894794388,
-    "high": 6197943.0838101115,
-    "x_landauer_central": 2.2627261320891774e+26
+    "low": 90448.77089450193,
+    "central": 798829.9853294898,
+    "high": 7714143.293635473,
+    "x_landauer_central": 2.782430722431403e+26
   },
   "landauer_j_per_bit": 2.870978885078724e-21,
   "unknown_models": [],

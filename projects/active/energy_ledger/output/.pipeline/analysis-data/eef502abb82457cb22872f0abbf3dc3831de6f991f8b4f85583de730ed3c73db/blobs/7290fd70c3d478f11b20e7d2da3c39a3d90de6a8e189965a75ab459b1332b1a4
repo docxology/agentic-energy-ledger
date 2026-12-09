@@ -1,0 +1,89 @@
+# energy_ledger project configuration
+# Rendering/validation use the vendored template platform (see STANDALONE.md)
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "energy_ledger"
+version = "0.1.0"
+license = {text = "Apache-2.0"}
+description = "Per-step agentic token, model, energy (J) and information (bits) accounting, with local-LLM energy calibration"
+authors = [
+    {name = "Daniel Friedman"}
+]
+requires-python = ">=3.14"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+    "research-project-template==5.2.0",
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-cov>=4.1.0",
+    "pygments>=2.20.0",
+]
+
+[tool.pytest.ini_options]
+# RASP Strict Assertion: Tests must be clearly separated and structurally identifiable
+pythonpath = [".", "src"]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+# `--strict-markers` prevents typos in marker definitions
+addopts = "-v --tb=short --strict-markers"
+markers = [
+    "slow: subprocess and full-pipeline integration checks kept for release profiles",
+    "requires_ollama: requires a live Ollama server and model; excluded by default and explicitly opt in with -m requires_ollama. See docs/development/optional-dependencies.md",
+    "requires_docker: requires an explicitly prepared Docker daemon; excluded by default",
+    "network: requires explicitly enabled live network access; provider eligibility and credentials must be verified before execution",
+    "bench: performance benchmark tests",
+    "benchmark: opt-in benchmark tests, including pytest-benchmark settings",
+    "performance: opt-in performance suite alias; excluded by default",
+    "long_running: heavy end-to-end test families; excluded by quick and release profiles",
+    "private_project: tests for private sidecar project tooling",
+    "external_fixture: tests requiring downloaded external fixture trees",
+]
+
+[tool.coverage.run]
+# Core Template Rule: We only calculate coverage for primary source code (`src/`),
+# ensuring test code itself does not artificially inflate metric scores.
+source = ["src"]
+branch = true
+omit = [
+    "tests/*",
+    "*/__init__.py",
+    "*/test_*.py",
+]
+
+[tool.coverage.report]
+# ≥90% on src/ is the enforced gate; live coverage % is tracked in
+# docs/_generated/COUNTS.md (do not hardcode it here — it drifts).
+fail_under = 90
+show_missing = true
+precision = 2
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+
+[tool.uv]
+# Inherits workspace settings from root pyproject.toml
+
+# Compatibility contract with the vendored template platform used for rendering.
+[tool.template]
+platform_version = "5.2.0"
+tested_python_versions = ["3.14", "3.15"]
+required_unpaid_capabilities = ["local-review", "translation"]
+
+[tool.uv.sources]
+research-project-template = { path = "../../..", editable = true }
