@@ -48,6 +48,126 @@ def _step_table(r: CreationResult) -> str:
     return "\n".join([head, *rows])
 
 
+def _clock_table(r: CreationResult) -> str:
+    head = (
+        "| step | kind | wall min | active min | active | req. |\n|"
+        + "-" * 34
+        + "|"
+        + "-" * 12
+        + "|"
+        + "-" * 9
+        + ":|"
+        + "-" * 11
+        + ":|"
+        + "-" * 8
+        + ":|"
+        + "-" * 6
+        + ":|"
+    )
+    rows = [
+        f"| {t.name} | {t.kind} | {t.wall_s / 60:.1f} | {t.active_s / 60:.1f} | {t.utilisation:.0%} | {t.requests} |"
+        for t in r.timings
+        if t.requests
+    ]
+    return "\n".join([head, *rows])
+
+
+def _kind_table(r: CreationResult) -> str:
+    head = (
+        "| kind | wall min | active min | central kJ | share of kJ |\n|"
+        + "-" * 14
+        + "|"
+        + "-" * 9
+        + ":|"
+        + "-" * 11
+        + ":|"
+        + "-" * 12
+        + ":|"
+        + "-" * 12
+        + ":|"
+    )
+    tot = sum(r.kind_joules.values()) or 1.0
+    rows = []
+    for k in ("planning", "software", "ops", "manuscript"):
+        ts = [t for t in r.timings if t.kind == k]
+        rows.append(
+            f"| {k} | {sum(t.wall_s for t in ts) / 60:.1f} | {sum(t.active_s for t in ts) / 60:.1f} | "
+            f"{r.kind_joules.get(k, 0.0) / 1e3:,.0f} | {r.kind_joules.get(k, 0.0) / tot:.0%} |"
+        )
+    return "\n".join([head, *rows])
+
+
+def _question_table(r: CreationResult) -> str:
+    head = (
+        "| id | question | basis | bins | bits |\n|"
+        + "-" * 5
+        + "|"
+        + "-" * 38
+        + "|"
+        + "-" * 24
+        + "|"
+        + "-" * 6
+        + ":|"
+        + "-" * 7
+        + ":|"
+    )
+    rows = [f"| {q.qid} | {q.text} | {q.basis} | {len(q.hypotheses)} | {q.bits:.2f} |" for q in r.questions]
+    return "\n".join([head, *rows])
+
+
+def _timing_vars(r: CreationResult) -> dict[str, str]:
+    d = r.default_timing
+    wall_m, act_m = d["wall_s"] / 60, d["active_s"] / 60
+    kj = r.report.totals.joules_central / 1e3
+    man = [t for t in r.timings if t.kind == "manuscript"]
+    man_wall = sum(t.wall_s for t in man) / 60
+    man_kj = r.kind_joules.get("manuscript", 0.0) / 1e3
+    kw = max(r.words, 1) / 1000
+    tokens = sum(u.usage.total for u in r.usages)
+    nom, ms = r.nominal, [q for q in r.questions if q.basis == "measured"]
+    v = {
+        "WALL_MIN": f"{wall_m:.1f}",
+        "ACTIVE_MIN": f"{act_m:.1f}",
+        "ACTIVE_PCT": f"{d['active_fraction']:.0%}",
+        "ACTIVE_PCT_60": f"{r.thresholds[60.0]['active_fraction']:.0%}",
+        "ACTIVE_PCT_300": f"{r.thresholds[300.0]['active_fraction']:.0%}",
+        "MEAN_POWER_W": f"{r.report.totals.joules_central / max(d['active_s'], 1):.0f}",
+        "MANUSCRIPT_WORDS": f"{r.words:,}",
+        "KJ_PER_KWORD": f"{kj / kw:,.0f}",
+        "MIN_PER_KWORD": f"{wall_m / kw:.1f}",
+        "TOK_PER_WORD": f"{tokens / max(r.words, 1):,.0f}",
+        "MAN_ONLY_KJ": f"{man_kj:,.0f}",
+        "MAN_ONLY_MIN": f"{man_wall:.1f}",
+        "MAN_ONLY_PCT": f"{man_kj / max(kj, 1e-9):.0%}",
+        "CLOCK_TABLE": _clock_table(r),
+        "KIND_TABLE": _kind_table(r),
+        "QUESTION_TABLE": _question_table(r),
+        "BITS_MEASURED": f"{nom['measured_bits']:.1f}",
+        "BITS_CONDITIONAL": f"{nom['conditional_bits']:.1f}",
+        "BITS_NOMINAL": f"{nom['nominal_total_bits']:.1f}",
+        "BITS_PER_MJ": f"{nom['nominal_total_bits'] / max(kj, 1e-9) * 1e3:.1f}",
+        "BITS_PER_MIN": f"{nom['nominal_total_bits'] / max(wall_m, 1e-9):.2f}",
+        "BITS_PER_KWORD": f"{nom['nominal_total_bits'] / kw:.1f}",
+        "J_PER_NOMINAL_BIT": _num(r.report.totals.joules_central / max(nom["nominal_total_bits"], 1e-9)),
+        "N_MEASURED_Q": str(len(ms)),
+        "Q2_BITS": f"{r.questions[1].bits:.2f}",
+        "Q3_BITS": f"{r.questions[2].bits:.2f}",
+        "Q4_BITS": f"{r.questions[3].bits:.2f}",
+    }
+    ev = list(r.evpi.items())
+    top, second = ev[0], ev[1]
+    v.update(
+        {
+            "VOI_TOP": f"`{top[0]}`",
+            "VOI_TOP_BITS": f"{top[1]:.2f}",
+            "VOI_SECOND": f"`{second[0]}`",
+            "VOI_SECOND_BITS": f"{second[1]:.2f}",
+            "VOI_REST_BITS": f"{sum(b for _, b in ev[2:]):.2f}",
+        }
+    )
+    return v
+
+
 def build_variables(r: CreationResult) -> dict[str, str]:
     t = r.report.totals
     toks = {m: u for m, u in t.tokens.items()}
@@ -98,6 +218,7 @@ def build_variables(r: CreationResult) -> dict[str, str]:
         v[f"SHARE_J_{c.upper()}"] = f"{en[c] / max(1e-9, sum(en.values())):.1%}"
     v["DURATION_MIN"] = f"{(r.usages[-1].timestamp - r.steps[0]['start']) / 60:.0f}"
     v["STEP_TABLE"] = _step_table(r)
+    v.update(_timing_vars(r))
     for label, key in zip(BIN_LABELS, ("B1", "B2", "B3", "B4"), strict=True):
         v[f"POST_{key}"] = f"{r.posterior[label]:.3f}"
     return {k: str(x) for k, x in v.items()}  # injection requires strings

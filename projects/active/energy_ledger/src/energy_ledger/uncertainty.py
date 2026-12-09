@@ -23,16 +23,19 @@ def _draw(rng: random.Random, b: Band) -> float:
 
 
 def _draw_total(rng: random.Random, usages: list[UsageRecord], model: EnergyModel) -> dict[str, float]:
-    shared: dict[tuple[int, str], float] = {}
+    """One correlated draw: a single coefficient per (tier, category), shared by every request of that tier."""
     pue = _draw(rng, model.pue)
-    parts = dict.fromkeys(TOKEN_CATEGORIES, 0.0)
+    counts: dict[tuple[int, str], int] = {}
+    bands: dict[tuple[int, str], Band] = {}
     for u in usages:
         co = model.coefficients_for(u.model)
         for cat in TOKEN_CATEGORIES:
-            key = (id(co), cat)  # one shared draw per (tier, category): errors are correlated, not independent
-            if key not in shared:
-                shared[key] = _draw(rng, co.per_token[cat])
-            parts[cat] += getattr(u.usage, cat) * shared[key] * pue
+            key = (id(co), cat)
+            counts[key] = counts.get(key, 0) + getattr(u.usage, cat)
+            bands[key] = co.per_token[cat]
+    parts = dict.fromkeys(TOKEN_CATEGORIES, 0.0)
+    for key in sorted(counts, key=lambda k: (k[1], k[0])):
+        parts[key[1]] += counts[key] * _draw(rng, bands[key]) * pue
     return parts
 
 

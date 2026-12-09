@@ -1,0 +1,66 @@
+# energy_ledger — project configuration.
+# Consumed by infrastructure/rendering (title page, formats), infrastructure/reporting, and the analysis stage.
+paper:
+  title: "An Agentic Energy and Information Ledger"
+  subtitle: "Per-step tokens, joules and bits of uncertainty reduced, applied first to its own creation"
+  version: "0.1.0"
+  date: "2026-12-09"
+
+authors:
+  - name: "Daniel Friedman"
+    corresponding: true
+
+publication:
+  release_status: "unreleased"
+  intended_version: "0.1.0"
+  platform_version: "5.2.0"
+  github_repository: "docxology/agentic-energy-ledger"
+  repository_url: "https://github.com/docxology/agentic-energy-ledger"
+  repository_label: "docxology/agentic-energy-ledger (private)"
+  journal: ""
+  year: "2026"
+
+keywords:
+  - "energy accounting"
+  - "large language models"
+  - "agentic workflows"
+  - "information gain"
+  - "Landauer limit"
+  - "reproducible research"
+
+metadata:
+  license: "Apache-2.0"
+  language: "en"
+
+steganography:
+  enabled: false
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
+
+llm:
+  reviews:
+    enabled: false
+  translations:
+    enabled: false
+
+analysis:
+  scripts:
+    - creation_analysis.py
+    - z_generate_manuscript_variables.py
+
+testing:
+  max_test_failures: 0
+  max_infra_test_failures: 0
+  max_project_test_failures: 0
+
+experiment:
+  question: "What was the total energy (J) of the agentic work that created this repository?"
+  decade_edges_joules: [1.0e4, 1.0e5, 1.0e6]
+  monte_carlo_samples: 20000
+  seed: 20261209

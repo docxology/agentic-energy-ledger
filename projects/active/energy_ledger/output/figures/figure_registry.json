@@ -30,19 +30,61 @@
   "fig:timeline": {
     "figure_id": "figure_002",
     "filename": "timeline.png",
-    "caption": "Cumulative output tokens and energy over the session",
+    "caption": "Creation timeline on the clock",
     "label": "fig:timeline",
     "section": "Results",
     "width": "0.8\\textwidth",
     "placement": "h",
     "generated_by": "creation_analysis.py",
     "metadata": {
-      "alt_text": "Top: cumulative output tokens over minutes. Bottom: cumulative central energy with the assumed band shaded.",
+      "alt_text": "Top: Gantt of steps on UTC clock time coloured by kind with one tick per model request. Bottom: cumulative central energy with the assumed band shaded.",
+      "source": "energy_ledger"
+    }
+  },
+  "fig:resources": {
+    "figure_id": "figure_003",
+    "filename": "resources.png",
+    "caption": "Resources by kind of work",
+    "label": "fig:resources",
+    "section": "Results",
+    "width": "0.8\\textwidth",
+    "placement": "h",
+    "generated_by": "creation_analysis.py",
+    "metadata": {
+      "alt_text": "Three bar panels by step kind: wall-clock and active minutes, central energy, and implied mean power.",
+      "source": "energy_ledger"
+    }
+  },
+  "fig:voi": {
+    "figure_id": "figure_004",
+    "filename": "voi.png",
+    "caption": "Value of information per coefficient",
+    "label": "fig:voi",
+    "section": "Results",
+    "width": "0.8\\textwidth",
+    "placement": "h",
+    "generated_by": "creation_analysis.py",
+    "metadata": {
+      "alt_text": "Horizontal bars of the expected bits gained by learning each energy coefficient exactly.",
+      "source": "energy_ledger"
+    }
+  },
+  "fig:portfolio": {
+    "figure_id": "figure_005",
+    "filename": "portfolio.png",
+    "caption": "Information portfolio",
+    "label": "fig:portfolio",
+    "section": "Results",
+    "width": "0.8\\textwidth",
+    "placement": "h",
+    "generated_by": "creation_analysis.py",
+    "metadata": {
+      "alt_text": "Bits gained per question, measured versus assumption-conditional, against each question's log2 ceiling.",
       "source": "energy_ledger"
     }
   },
   "fig:posterior": {
-    "figure_id": "figure_003",
+    "figure_id": "figure_006",
     "filename": "posterior.png",
     "caption": "Monte-Carlo distribution of total energy and the belief update",
     "label": "fig:posterior",

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import matplotlib
@@ -10,6 +11,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.axes import Axes  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
 
 from energy_ledger.creation import BIN_LABELS, EDGES, CreationResult  # noqa: E402
 from energy_ledger.models import TOKEN_CATEGORIES, TokenUsage  # noqa: E402
@@ -147,35 +150,142 @@ def token_energy_share_figure(r: CreationResult, out: Path) -> Path:
     return _save(fig, out)
 
 
+KIND_COLOURS = {"planning": "#56B4E9", "software": "#0072B2", "ops": "#999999", "manuscript": "#D55E00"}
+
+
+def _clock(t0: float):
+    """Formatter: minutes since t0 -> UTC HH:MM."""
+    base = datetime.fromtimestamp(t0, tz=UTC)
+    return lambda m, _=None: (base + timedelta(minutes=float(m))).strftime("%H:%M")
+
+
 def timeline_figure(r: CreationResult, out: Path) -> Path:
-    """Cumulative output tokens and cumulative energy (central, with band) over the session, steps shaded."""
-    us = sorted(r.usages, key=lambda u: u.timestamp)
+    """Gantt of steps on the real (UTC) clock with request ticks, plus cumulative energy on the same axis."""
     t0 = r.steps[0]["start"]
-    xs, outtok, cen, lo, hi = [0.0], [0], [0.0], [0.0], [0.0]
+    tm = {t.name: t for t in r.timings}
+    n = len(r.steps)
+    fig, (a, b) = plt.subplots(
+        2, 1, figsize=(10.5, 0.36 * n + 4.4), sharex=True, gridspec_kw={"height_ratios": [max(2.0, 0.36 * n), 2.0]}
+    )
+    for i, s in enumerate(r.steps):
+        t = tm[s["name"]]
+        x0, w = (s["start"] - t0) / 60, (s["end"] - s["start"]) / 60
+        col = KIND_COLOURS.get(t.kind, GREY)
+        a.barh(i, w, left=x0, color=col, alpha=0.28, edgecolor=col, lw=0.8)
+        for u in r.usages:
+            if s["start"] <= u.timestamp < s["end"]:
+                a.plot([(u.timestamp - t0) / 60] * 2, [i - 0.3, i + 0.3], color=col, lw=0.7)
+        a.text(
+            x0 + w + 0.3,
+            i,
+            f"{t.wall_s / 60:.1f} min, {t.utilisation:.0%} active, {t.requests} req.",
+            va="center",
+            fontsize=7.5,
+            color=INK,
+        )
+    a.set_yticks(range(n), [s["name"] for s in r.steps], fontsize=8)
+    a.invert_yaxis()
+    a.legend(
+        handles=[Patch(color=c, alpha=0.5, label=k) for k, c in KIND_COLOURS.items()],
+        frameon=False,
+        ncol=4,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.01),
+        fontsize=8,
+        title="step kind",
+        title_fontsize=8,
+    )
+    a.set_title("Creation on the clock: each tick is one model request (active = gaps <= 120 s)")
+    us = sorted(r.usages, key=lambda u: u.timestamp)
+    xs, cen, lo, hi = [0.0], [0.0], [0.0], [0.0]
     for u in us:
-        b = r.model.joules(u.model, u.usage)
+        j = r.model.joules(u.model, u.usage)
         xs.append((u.timestamp - t0) / 60)
-        outtok.append(outtok[-1] + u.usage.output)
-        cen.append(cen[-1] + b.central)
-        lo.append(lo[-1] + b.low)
-        hi.append(hi[-1] + b.high)
-    fig, (a, b) = plt.subplots(2, 1, figsize=(10, 5.2), sharex=True, gridspec_kw={"height_ratios": [1, 1.2]})
-    for ax in (a, b):
-        for i, s in enumerate(r.steps):
-            if i % 2 == 0:
-                ax.axvspan((s["start"] - t0) / 60, (s["end"] - t0) / 60, color="#F0F0F0", lw=0)
-    a.step(xs, [o / 1e3 for o in outtok], where="post", color=ORANGE, lw=2)
-    a.set_ylabel("cumulative output\ntokens (thousands)")
-    a.set_title("Cumulative work over the creation session (grey bands alternate steps)")
+        cen.append(cen[-1] + j.central)
+        lo.append(lo[-1] + j.low)
+        hi.append(hi[-1] + j.high)
     b.fill_between(
         xs, [x / 1e3 for x in lo], [x / 1e3 for x in hi], step="post", color=GREY, alpha=0.35, label="assumed band"
     )
     b.step(xs, [x / 1e3 for x in cen], where="post", color=BLUE, lw=2, label="central")
     b.set_ylabel("cumulative energy (kJ)")
-    b.set_xlabel("minutes since first step")
+    b.set_xlabel("clock time (UTC)")
+    b.xaxis.set_major_formatter(_clock(t0))
     b.legend(frameon=False, loc="upper left")
-    for ax in (a, b):
-        ax.grid(alpha=0.2)
+    b.grid(alpha=0.2)
+    fig.tight_layout()
+    return _save(fig, out)
+
+
+def resources_figure(r: CreationResult, out: Path) -> Path:
+    """What each kind of work cost: wall-clock, active time, energy, and share of requests."""
+    kinds = [k for k in KIND_COLOURS if any(t.kind == k for t in r.timings)]
+    wall = [sum(t.wall_s for t in r.timings if t.kind == k) / 60 for k in kinds]
+    act = [sum(t.active_s for t in r.timings if t.kind == k) / 60 for k in kinds]
+    kj = [r.kind_joules.get(k, 0.0) / 1e3 for k in kinds]
+    fig, axs = plt.subplots(1, 3, figsize=(10.5, 2.9), sharey=True)
+    cols = [KIND_COLOURS[k] for k in kinds]
+    axs[0].barh(kinds, wall, color=cols, alpha=0.35)
+    axs[0].barh(kinds, act, color=cols)
+    axs[0].set_xlabel("minutes")
+    axs[0].set_title("light = wall-clock, solid = agent-active", fontsize=8.5, fontweight="normal")
+    axs[1].barh(kinds, kj, color=cols)
+    axs[1].set_xlabel("central energy (kJ)")
+    mw = [k / (a_ * 60) * 1e3 if a_ else 0.0 for k, a_ in zip(kj, act, strict=True)]
+    axs[2].barh(kinds, mw, color=cols)
+    axs[2].set_xlabel("central energy / active time (W, model-implied)")
+    for ax, vals in zip(axs, (wall, kj, mw), strict=True):
+        for y, v in enumerate(vals):
+            ax.text(v, y, f" {v:,.0f}", va="center", fontsize=8)
+        ax.margins(x=0.18)
+    axs[0].invert_yaxis()
+    fig.suptitle("Resources by kind of work", fontweight="bold")
+    fig.tight_layout()
+    return _save(fig, out)
+
+
+def voi_figure(r: CreationResult, out: Path) -> Path:
+    """Expected bits added by learning each coefficient exactly: what a local calibration should measure first."""
+    items = list(r.evpi.items())
+    fig, ax = plt.subplots(figsize=(7.5, 0.5 * len(items) + 1.2))
+    ax.barh([k for k, _ in items], [v for _, v in items], color=ORANGE)
+    for y, (_, v) in enumerate(items):
+        ax.text(v, y, f" {v:.3f}", va="center", fontsize=8.5)
+    ax.invert_yaxis()
+    ax.margins(x=0.15)
+    ax.set_xlabel("expected bits gained by learning this coefficient exactly (EVPI)")
+    ax.set_title("Which measurement is worth most?")
+    fig.tight_layout()
+    return _save(fig, out)
+
+
+def portfolio_figure(r: CreationResult, out: Path) -> Path:
+    """Bits per question against the log2(K) ceiling; measured and assumption-conditional questions kept apart."""
+    qs = r.questions
+    fig, ax = plt.subplots(figsize=(8.5, 0.55 * len(qs) + 1.4))
+    for y, q in enumerate(qs):
+        col = BLUE if q.basis == "measured" else ORANGE
+        ax.barh(y, q.bits, color=col)
+        ceil = math.log2(len(q.hypotheses))
+        ax.plot([ceil, ceil], [y - 0.4, y + 0.4], color=INK, lw=1.5)
+        ax.text(q.bits, y, f" {q.bits:.2f}", va="center", fontsize=8.5)
+    ax.set_yticks(range(len(qs)), [f"{q.qid} {q.text}" for q in qs])
+    ax.invert_yaxis()
+    ax.legend(
+        handles=[
+            Patch(color=BLUE, label="measured (log score)"),
+            Patch(color=ORANGE, label="assumption-conditional (entropy)"),
+            Line2D([], [], color=INK, lw=1.5, label="ceiling log2(bins)"),
+        ],
+        frameon=False,
+        fontsize=8,
+        ncol=3,
+        loc="upper center",
+        bbox_to_anchor=(0.45, -0.18),
+    )
+    ax.set_xlim(0, 2.3)
+    ax.set_xlabel("bits")
+    ax.set_title(f"Information portfolio: nominal sum {r.nominal['nominal_total_bits']:.1f} bits (upper bound)")
     fig.tight_layout()
     return _save(fig, out)
 

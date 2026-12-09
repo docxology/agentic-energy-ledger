@@ -824,8 +824,8 @@ the agentic work that created this repository?
 is uniform (2.00 bits).</p>
 <h2 data-number="4.1" id="sec:res_tokens"><span
 class="header-section-number">4.1</span> Tokens</h2>
-<p>The creation session spanned 37 minutes and made 141 deduplicated
-requests across 14 attributed steps on <code>claude-sonnet-5-5</code>.
+<p>The creation session spanned 47 minutes and made 168 deduplicated
+requests across 16 attributed steps on <code>claude-sonnet-5-5</code>.
 Advisor models configured for the session: <code>claude-opus-5-5</code>;
 their tokens are not reported in the transcript usage and are
 <strong>not counted</strong>, so all totals are lower bounds.</p>
@@ -843,31 +843,31 @@ category’s share of tokens and of central energy.</caption>
 <tbody>
 <tr class="odd">
 <td>uncached input</td>
-<td style="text-align: right;">283</td>
+<td style="text-align: right;">338</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 </tr>
 <tr class="even">
 <td>cache write</td>
-<td style="text-align: right;">299,893</td>
-<td style="text-align: right;">0.9%</td>
-<td style="text-align: right;">4.4%</td>
+<td style="text-align: right;">426,923</td>
+<td style="text-align: right;">1.1%</td>
+<td style="text-align: right;">5.2%</td>
 </tr>
 <tr class="odd">
 <td>cache read</td>
-<td style="text-align: right;">33,979,548</td>
-<td style="text-align: right;">98.7%</td>
-<td style="text-align: right;">50.2%</td>
+<td style="text-align: right;">39,493,394</td>
+<td style="text-align: right;">98.5%</td>
+<td style="text-align: right;">48.2%</td>
 </tr>
 <tr class="even">
-<td>output (of which thinking: 41,006)</td>
-<td style="text-align: right;">153,575</td>
-<td style="text-align: right;">0.4%</td>
-<td style="text-align: right;">45.4%</td>
+<td>output (of which thinking: 52,441)</td>
+<td style="text-align: right;">191,138</td>
+<td style="text-align: right;">0.5%</td>
+<td style="text-align: right;">46.6%</td>
 </tr>
 <tr class="odd">
 <td><strong>all categories</strong></td>
-<td style="text-align: right;"><strong>34,433,299</strong></td>
+<td style="text-align: right;"><strong>40,111,793</strong></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 </tr>
@@ -1047,14 +1047,34 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">170,935</td>
 <td>18,687 to 1,725,159</td>
 </tr>
+<tr class="odd">
+<td>15-clock-time-and-information-methods</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">104,542</td>
+<td style="text-align: right;">3,075,050</td>
+<td style="text-align: right;">25,173</td>
+<td style="text-align: right;">109,864</td>
+<td>12,840 to 995,707</td>
+</tr>
+<tr class="even">
+<td>16-manuscript-final-render</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">22,488</td>
+<td style="text-align: right;">2,438,796</td>
+<td style="text-align: right;">12,390</td>
+<td style="text-align: right;">61,703</td>
+<td>7,019 to 585,442</td>
+</tr>
 </tbody>
 </table></div>
 <h2 data-number="4.2" id="sec:res_energy"><span
 class="header-section-number">4.2</span> Energy</h2>
-<p>Under the assumed bands the interval total is 91,359 to 7,850,821 J,
-central 812,356 J (25.4 to 2,181 Wh, central 226 Wh). Monte-Carlo draws
-(20,000) give a 95% interval of 210,750 to 4,653,605 J with median
-1,217,396 J. Local compute added 700 J (method: cpu-time-estimate),
+<p>Under the assumed bands the interval total is 111,218 to 9,431,971 J,
+central 983,923 J (30.9 to 2,620 Wh, central 273 Wh). Monte-Carlo draws
+(20,000) give a 95% interval of 249,303 to 5,534,141 J with median
+1,497,751 J. Local compute added 700 J (method: cpu-time-estimate),
 which is negligible beside the model-side estimate.</p>
 <figure id="fig:step_energy">
 <a class="figure-full-size-link" href="../figures/step_energy.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Energy by step."><img src="../figures/step_energy.png" style="width:100.0%"
@@ -1063,20 +1083,237 @@ alt="Left: stacked horizontal bars of central energy per step split by token cat
 stacked by token category. Right: the assumed band on a log axis,
 central as a dot.</figcaption>
 </figure>
+<h2 data-number="4.3" id="sec:res_clock"><span
+class="header-section-number">4.3</span> Clock time and resources</h2>
+<p>The session took <strong>47.4 minutes</strong> of wall-clock. At the
+default threshold 36.2 minutes (77%) were agent-active; the active
+fraction is 64% at the 60 s threshold and 77% at 300 s. Central energy
+over active time implies a mean power of 453 W, a model-implied
+figure.</p>
 <figure id="fig:timeline">
-<a class="figure-full-size-link" href="../figures/timeline.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Cumulative output tokens and energy over the session."><img src="../figures/timeline.png" style="width:90.0%"
-alt="Top: cumulative output tokens over minutes. Bottom: cumulative central energy with the assumed band shaded." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Cumulative output tokens and energy over
-the session. Grey bands alternate steps; the shaded region is the
-assumed band.</figcaption>
+<a class="figure-full-size-link" href="../figures/timeline.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Creation on the clock."><img src="../figures/timeline.png" style="width:100.0%"
+alt="Top: Gantt of steps on UTC clock time coloured by kind with one tick per model request. Bottom: cumulative central energy with the assumed band shaded." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Creation on the clock. Top: steps on UTC
+clock time coloured by kind, one tick per model request, with
+wall-clock, active share and request count. Bottom: cumulative central
+energy with the assumed band.</figcaption>
 </figure>
-<h2 data-number="4.3" id="sec:res_info"><span
-class="header-section-number">4.3</span> Information</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Clock time per step. Active time uses the default idle threshold; the remainder of each step is unobserved or waiting."><table data-responsive-table="true">
+<caption>Clock time per step. Active time uses the default idle
+threshold; the remainder of each step is unobserved or
+waiting.</caption>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 14%" />
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 10%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>step</th>
+<th>kind</th>
+<th style="text-align: right;">wall min</th>
+<th style="text-align: right;">active min</th>
+<th style="text-align: right;">active</th>
+<th style="text-align: right;">req.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01-explore-template</td>
+<td>planning</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">49%</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>02-create-private-repo</td>
+<td>ops</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>03-implement-ledger-core</td>
+<td>software</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">74%</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td>04-tests-lint-typecheck</td>
+<td>software</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">58%</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>05-cli-usage-export</td>
+<td>software</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">81%</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>06-docs-and-publish</td>
+<td>ops</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">59%</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td>07-pr-ci-monitor-and-fix</td>
+<td>ops</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">51%</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td>08-scope-standalone-rebuild</td>
+<td>planning</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">58%</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td>09-restructure-and-library-extensions</td>
+<td>software</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">93%</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td>10-tests-and-coverage</td>
+<td>software</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">82%</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td>11-manuscript-and-metadata</td>
+<td>manuscript</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">44%</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td>12-render-validate-debug</td>
+<td>manuscript</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">76%</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td>13-trim-ci-docs-and-final-refresh</td>
+<td>ops</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">86%</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td>14-visuals-authorship-cleanup</td>
+<td>manuscript</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">8.3</td>
+<td style="text-align: right;">94%</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="odd">
+<td>15-clock-time-and-information-methods</td>
+<td>software</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">4.2</td>
+<td style="text-align: right;">73%</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td>16-manuscript-final-render</td>
+<td>manuscript</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">99%</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Resources by kind of work."><table data-responsive-table="true">
+<caption>Resources by kind of work.</caption>
+<thead>
+<tr class="header">
+<th>kind</th>
+<th style="text-align: right;">wall min</th>
+<th style="text-align: right;">active min</th>
+<th style="text-align: right;">central kJ</th>
+<th style="text-align: right;">share of kJ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>planning</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">7%</td>
+</tr>
+<tr class="even">
+<td>software</td>
+<td style="text-align: right;">16.3</td>
+<td style="text-align: right;">12.9</td>
+<td style="text-align: right;">441</td>
+<td style="text-align: right;">45%</td>
+</tr>
+<tr class="odd">
+<td>ops</td>
+<td style="text-align: right;">9.6</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">16%</td>
+</tr>
+<tr class="even">
+<td>manuscript</td>
+<td style="text-align: right;">17.5</td>
+<td style="text-align: right;">15.3</td>
+<td style="text-align: right;">310</td>
+<td style="text-align: right;">31%</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="fig:resources">
+<a class="figure-full-size-link" href="../figures/resources.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Resources by kind of work: wall-clock"><img src="../figures/resources.png" style="width:100.0%"
+alt="Three bar panels by step kind: wall-clock and active minutes, central energy, and implied mean power." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Resources by kind of work: wall-clock and
+active minutes, central energy, and model-implied mean
+power.</figcaption>
+</figure>
+<p><strong>Cost of a manuscript.</strong> Steps tagged manuscript took
+17.5 minutes and 310 kJ (31% of the total). That is a lower bound for
+producing the manuscript, since it depends on the software, analysis and
+operations around it; the whole-project figures are the upper bound. The
+numbered sections hold 2,828 words of prose, so the whole project cost
+348 kJ and 16.7 minutes per thousand words, or 14,184 tokens per
+word.</p>
+<h2 data-number="4.4" id="sec:res_info"><span
+class="header-section-number">4.4</span> Information</h2>
 <p>Binning the Monte-Carlo draws gives the posterior in the posterior
-figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.422 for 100 kJ to 1
-MJ and 0.578 above 1 MJ. Entropy falls from 2.00 to 0.98 bits, a gain of
-<strong>1.02 bits</strong>. This gives <strong>798,830 J per
-bit</strong> (band 90,449 to 7,714,143), about 2.78e+26 times the
+figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.348 for 100 kJ to 1
+MJ and 0.652 above 1 MJ. Entropy falls from 2.00 to 0.93 bits, a gain of
+<strong>1.07 bits</strong>. This gives <strong>921,812 J per
+bit</strong> (band 104,779 to 8,830,939), about 3.21e+26 times the
 Landauer floor.</p>
 <figure id="fig:posterior">
 <a class="figure-full-size-link" href="../figures/posterior.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Left: Monte-Carlo distribution of total energy with decade edges, median"><img src="../figures/posterior.png" style="width:100.0%"
@@ -1086,13 +1323,91 @@ energy with decade edges, median and 95% interval. Right: prior and
 posterior belief over the energy decade.</figcaption>
 </figure>
 <p>A secondary question asks whether output tokens account for more than
-half of the joules. Given the bands the probability is 0.37: cache reads
+half of the joules. Given the bands the probability is 0.38: cache reads
 are so numerous that the answer depends on the ratio of cache-read to
 output coefficients, which the assumed bands do not pin down. Only
 measurement narrows it, as described in the local-LLM calibration
 section.</p>
-<h2 data-number="4.4" id="sec:reading"><span
-class="header-section-number">4.4</span> Reading the result</h2>
+<h2 data-number="4.5" id="sec:res_worth"><span
+class="header-section-number">4.5</span> What the work is worth in
+bits</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Questions scored in bits. Measured questions use the log score; conditional ones use entropy reduction."><table data-responsive-table="true">
+<caption>Questions scored in bits. Measured questions use the log score;
+conditional ones use entropy reduction.</caption>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 46%" />
+<col style="width: 29%" />
+<col style="width: 8%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>id</th>
+<th>question</th>
+<th>basis</th>
+<th style="text-align: right;">bins</th>
+<th style="text-align: right;">bits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1</td>
+<td>Total energy decade (J)</td>
+<td>assumption-conditional</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.07</td>
+</tr>
+<tr class="even">
+<td>Q2</td>
+<td>Cache-read share of tokens</td>
+<td>measured</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.00</td>
+</tr>
+<tr class="odd">
+<td>Q3</td>
+<td>Session wall-clock</td>
+<td>measured</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.00</td>
+</tr>
+<tr class="even">
+<td>Q4</td>
+<td>Agent-active fraction of wall-clock</td>
+<td>assumption-conditional</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.08</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="fig:portfolio">
+<a class="figure-full-size-link" href="../figures/portfolio.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Bits per question against each question’s ceiling."><img src="../figures/portfolio.png" style="width:90.0%"
+alt="Bits gained per question, measured versus assumption-conditional, against each question&#x27;s log2 ceiling." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Bits per question against each question’s
+ceiling. Measured and assumption-conditional bits are separate
+classes.</figcaption>
+</figure>
+<p>The nominal total is 6.1 bits, 4.0 measured and 2.1 conditional, an
+upper bound. Against it the session cost 159,992 J per nominal bit, or
+6.3 bits per megajoule, 0.13 bits per minute and 2.2 bits per thousand
+words. These rates compare designs of the same ledger, not research
+projects: the measured questions are near the ceiling by construction,
+so the informative number is the one about the physical quantity, 1.07
+bits about energy.</p>
+<p><strong>Which measurement is worth most.</strong> Learning
+<code>sonnet/cache_read</code> exactly adds an expected 0.27 bits about
+the energy decade, <code>sonnet/output</code> adds 0.15, and all other
+coefficients together 0.01. A local calibration should therefore target
+those two coefficients first.</p>
+<figure id="fig:voi">
+<a class="figure-full-size-link" href="../figures/voi.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Expected bits added by learning each coefficient exactly."><img src="../figures/voi.png" style="width:75.0%"
+alt="Horizontal bars of the expected bits gained by learning each energy coefficient exactly." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Expected bits added by learning each
+coefficient exactly.</figcaption>
+</figure>
+<h2 data-number="4.6" id="sec:reading"><span
+class="header-section-number">4.6</span> Reading the result</h2>
 <p>The posterior mass is a statement about our <em>assumptions</em>.
 Narrowing the coefficient bands, not collecting more tokens, is what
 would add bits. The ledger therefore reports a large joules-per-bit
