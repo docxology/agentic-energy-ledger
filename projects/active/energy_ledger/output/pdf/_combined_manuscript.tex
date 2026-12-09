@@ -1,0 +1,662 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% \usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{english}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage[]{natbib}
+\bibliographystyle{plainnat}
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={An Agentic Energy and Information Ledger},
+  pdfauthor={docxology},
+  pdflang={en},
+  colorlinks=true,linkcolor=red,urlcolor=red,citecolor=red,anchorcolor=red,filecolor=red,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{An Agentic Energy and Information Ledger}
+\author{docxology}
+\date{}
+
+\IfFileExists{seqsplit.sty}{\usepackage{seqsplit}}{}
+\providecommand{\seqsplit}[1]{#1}
+\ExplSyntaxOn
+\tl_new:N \l_tpl_brk_tl
+\cs_new_protected:Npn \tpl_break_punct:n #1
+  {
+    \tl_set:Nn \l_tpl_brk_tl {#1}
+    \regex_replace_all:nnN { ([A-Za-z0-9]{27,}) } { \c{seqsplit}\cB\{\1\cE\} } \l_tpl_brk_tl
+    \tl_replace_all:Nnn \l_tpl_brk_tl { / } { / \allowbreak }
+    \tl_replace_all:Nnn \l_tpl_brk_tl { \_ } { \_ \allowbreak }
+    \tl_replace_all:Nnn \l_tpl_brk_tl { . } { . \allowbreak }
+    \tl_replace_all:Nnn \l_tpl_brk_tl { - } { - \allowbreak }
+    \tl_replace_all:Nnn \l_tpl_brk_tl { : } { : \allowbreak }
+    \tl_use:N \l_tpl_brk_tl
+  }
+\protected\def\breakseq#1{\tpl_break_punct:n {#1}}
+\protected\def\breaktt#1{\begingroup\ttfamily\tpl_break_punct:n {#1}\endgroup}
+\ExplSyntaxOff
+\title{An Agentic Energy and Information Ledger}
+\author{docxology\\\footnotesize{Independent}}
+\date{2026-12-09}
+
+% Core mathematics
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+
+% Document layout
+\usepackage{geometry}
+% Include the page-number footer inside the declared physical page margins.
+\geometry{margin=0.25in,includefoot}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{graphicx}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+
+% Algorithm typesetting (for pseudocode in §2 Methodology)
+\IfFileExists{algorithm2e.sty}{\usepackage[ruled,vlined,linesnumbered]{algorithm2e}}{}
+
+% Code listings
+\usepackage{listings}
+
+% Typography and formatting
+\usepackage{microtype}
+\usepackage{xcolor}
+\IfFileExists{siunitx.sty}{\usepackage[binary-units]{siunitx}}{}
+
+% Cross-references and citations
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    allcolors=red
+}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{natbib}
+
+% ── Unicode-capable mono font for code listings ──────────────────────
+% DejaVu Sans Mono (TeX Live fonts-dejavu / system fonts) covers Greek and the math glyphs used in code blocks.
+% This project deliberately does not require JuliaMono so it renders on a stock Debian/Ubuntu TeX install.
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.88]
+
+% Math font for unicode-math: Latin Modern Math (TeX Live) has full BMP
+% coverage including U+2223 (\mid), U+226A/226B (\ll/\gg), and the Greek/
+% blackboard letters used in equations. Without an explicit \setmathfont,
+% unicode-math falls back to lmroman text font which lacks several glyphs
+% and emits "Missing character" warnings on every \mid in math mode.
+\setmathfont{latinmodern-math.otf}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\usepackage{fvextra}
+\fvset{breaklines=true,breakanywhere=true,breaknonspaceingroup=true,breaksymbolleft={},breaksymbolright={},breakanywheresymbolpre={},breakanywheresymbolpost={}}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\LARGE\bfseries An Agentic Energy and Information Ledger\par}
+\vspace{0.75em}
+{\large Per-step tokens, joules and bits of uncertainty reduced, applied first to its own creation\par}
+\vfill
+\makeatletter
+{\@author\par}
+\vspace{1em}
+{\@date\par}
+\makeatother
+\vfill
+\end{titlepage}
+\thispagestyle{empty}
+\tableofcontents
+\newpage
+
+\hypertarget{sec:abstract}{%
+\section{Abstract}\label{sec:abstract}}
+
+Agentic research consumes tokens, tokens consume electricity, and the
+point of research is to remove uncertainty about a question. We describe
+a ledger that joins these three quantities per step: provider-reported
+tokens by model (input, cache-write, cache-read, output), energy in
+joules with explicit low/central/high uncertainty bands, and bits of
+uncertainty reduced about a stated question, scored both by entropy
+reduction and, when ground truth exists, by a proper log score
+\citep{good1952rational, gneiting2007strictly}. The ledger reports
+joules per bit and its ratio to the Landauer limit \(k_B T \ln 2\)
+\citep{landauer1961irreversibility}.
+
+The first measurement is the ledger's own creation. 116 model requests
+on \breaktt{claude-sonnet-5-5} used 231 uncached input, 255,585
+cache-write, 25,665,585 cache-read and 126,140 output tokens. Under
+assumed per-token energy bands this is 641,421 J (178 Wh) central, with
+a band of 72,672 to 6,125,662 J. Asked ``what was the total energy of
+creating this repository?'' over four decade-wide bins (prior 2.00
+bits), the propagated belief has entropy 1.01 bits, a gain of 0.99 bits,
+or about 649,624 J per bit.
+
+Because providers publish no per-token energy, the ledger also measures
+local open-weights inference through the Ollama API with idle-baseline
+subtraction and a regression for prefill and decode joules per token.
+That calibration protocol is implemented and tested against a real
+loopback server but \textbf{has not yet been run on physical hardware};
+every energy figure here is therefore conditional on assumed
+coefficients.
+
+\textbf{Keywords:} energy accounting; large language models; agentic
+workflows; information gain; Landauer limit
+
+\newpage
+
+\hypertarget{sec:introduction}{%
+\section{Introduction}\label{sec:introduction}}
+
+Two bodies of work rarely meet. Energy studies of machine learning
+estimate the cost of training and serving models
+\citep{strubell2019energy, patterson2021carbon, luccioni2023estimating}.
+Research methodology asks how much a piece of work taught us. An agentic
+research project spends both: tokens and watts on one side, answers on
+the other. We ask a single accounting question of any such project:
+\emph{how many joules did it take to remove how many bits of uncertainty
+about what?}
+
+\hypertarget{sec:contributions}{%
+\subsection{Contributions}\label{sec:contributions}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A per-step ledger} of exact provider-reported tokens by model,
+  attributed to named time windows, stored as an append-only
+  hash-chained file.
+\item
+  \textbf{An energy model with honest uncertainty}: joules per token as
+  low/central/high bands with correlated Monte-Carlo propagation, plus a
+  datacenter overhead (PUE) band. All defaults are labelled assumptions.
+\item
+  \textbf{An information measure} tied to a stated question: entropy
+  reduction as a running estimate and a proper log score on resolution.
+\item
+  \textbf{A local-LLM calibration path} that turns a local model's
+  wall-measured energy into measured prefill and decode joules per token
+  with bootstrap intervals.
+\item
+  \textbf{A first measurement}: the ledger accounts for its own creation
+  (the Results section).
+\end{enumerate}
+
+\hypertarget{sec:noclaims}{%
+\subsection{What this paper does not claim}\label{sec:noclaims}}
+
+It does not claim to know the energy per token of any hosted model. It
+does not claim that the bits gained about the creation-energy question
+mean the underlying energy is now known; they measure how far the
+\emph{declared assumptions} concentrate belief. It does not claim the
+local calibration has been executed on hardware (the local-LLM
+calibration section).
+
+The software lives in this repository's \breaktt{src/energy\_ledger/}. It
+is built and rendered with the conventions of the research-project
+template \citep{friedman2026template}; no part of the method was added
+to that template.
+
+\newpage
+
+\hypertarget{sec:methodology}{%
+\section{Methodology}\label{sec:methodology}}
+
+\hypertarget{sec:tokens}{%
+\subsection{Tokens}\label{sec:tokens}}
+
+For each model request the ledger records the provider's own usage
+fields: uncached input \(n_{\mathrm{in}}\), cache-write
+\(n_{\mathrm{cw}}\), cache-read \(n_{\mathrm{cr}}\) and output
+\(n_{\mathrm{out}}\) tokens (thinking tokens are a subset of output).
+Transcripts stream a request as several lines sharing one message
+identifier; the parser keeps one record per identifier with the
+field-wise maximum, because summing lines would over-count. Requests are
+attributed to a step when their timestamp falls in the step's half-open
+window \([t_{\mathrm{start}}, t_{\mathrm{end}})\); others are reported
+as unattributed rather than guessed. Committed usage data contains
+identifiers, models, times and counts only, never prompt text.
+
+\hypertarget{sec:energy}{%
+\subsection{Energy}\label{sec:energy}}
+
+Energy of a request on model \(m\) is
+
+\[
+E = \mathrm{PUE}\sum_{c\in\{\mathrm{in},\mathrm{cw},\mathrm{cr},\mathrm{out}\}} n_c\, \epsilon_{m,c}
+\]
+
+where \(\epsilon_{m,c}\) is joules per token for category \(c\). Each
+\(\epsilon_{m,c}\) and PUE is a band \([\ell, \bar{x}, h]\). Bands
+combine in two ways. \emph{Interval} totals use all lows, all centrals
+and all highs. \emph{Monte-Carlo} totals draw each coefficient
+log-uniformly in its band, sharing one draw per (model tier, category)
+across all requests so that coefficient error is correlated rather than
+averaged away, and report percentiles of total joules. Defaults put
+decode above prefill by roughly an order of magnitude and cache reads
+another order lower; they are assumptions, not vendor measurements, and
+are tagged \texttt{assumption} in the code. Local compute is added from
+the best available meter: an external wall meter, GPU board power, RAPL,
+or, weakest, CPU-seconds times an assumed wattage; the method is
+recorded per step.
+
+\hypertarget{sec:information}{%
+\subsection{Information}\label{sec:information}}
+
+A question has mutually exclusive hypotheses and a prior \(p_0\). A
+belief \(p\) has entropy \(H(p) = -\sum_h p_h \log_2 p_h\)
+\citep{shannon1948mathematical}. Entropy reduction is \(H(p_0) - H(p)\).
+It is cheap but gameable: moving belief to near-certainty lowers entropy
+whether or not the belief is right. When the question resolves to truth
+\(h^\ast\) we use the log score gain
+
+\[
+\Delta_{\log} = \log_2 \frac{p(h^\ast)}{p_0(h^\ast)}
+\]
+
+a strictly proper rule \citep{good1952rational, gneiting2007strictly}:
+confident wrong beliefs lose bits. For the creation-energy question no
+ground truth for hosted-model energy exists, so only entropy reduction
+is available and is conditional on the declared bands.
+
+\hypertarget{sec:landauer}{%
+\subsection{Joules per bit and the physical floor}\label{sec:landauer}}
+
+Total joules (model plus local) divided by bits gained gives joules per
+bit. Erasing one bit at temperature \(T\) costs at least \(k_B T \ln 2\)
+\citep{landauer1961irreversibility, berut2012experimental}, 2.871e-21 J
+at 300 K. We report the ratio of observed joules per bit to that floor
+to make the gap visible; it is a scale reference, not a claim that
+inference operates near it.
+
+\hypertarget{sec:integrity}{%
+\subsection{Integrity}\label{sec:integrity}}
+
+Ledger events are JSON lines, each carrying the SHA-256 of its
+predecessor and its own body. Verification and reporting refuse an
+edited, reordered or inserted event. This is tamper-evidence, not proof
+that what was logged is true.
+
+\newpage
+
+\hypertarget{sec:results}{%
+\section{Results: the ledger accounts for its own
+creation}\label{sec:results}}
+
+\textbf{Question.} What was the total energy, in joules, of the agentic
+work that created this repository? \textbf{Hypotheses} are four decade
+bins of total joules (below 10 kJ, 10 to 100 kJ, 100 kJ to 1 MJ, above 1
+MJ). \textbf{Prior} is uniform (2.00 bits).
+
+\hypertarget{sec:res_tokens}{%
+\subsection{Tokens}\label{sec:res_tokens}}
+
+The creation session made 116 deduplicated requests across 13 attributed
+steps on \breaktt{claude-sonnet-5-5}. Advisor models configured for the
+session: \texttt{claude-opus-5-5}; their tokens are not reported in the
+transcript usage and are \textbf{not counted}, so all totals are lower
+bounds.
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Provider-reported tokens for the creation
+session}\tabularnewline
+\toprule\noalign{}
+c\allowbreak{}a\allowbreak{}t\allowbreak{}e\allowbreak{}g\allowbreak{}o\allowbreak{}r\allowbreak{}y
+&
+t\allowbreak{}o\allowbreak{}k\allowbreak{}e\allowbreak{}n\allowbreak{}s \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+c\allowbreak{}a\allowbreak{}t\allowbreak{}e\allowbreak{}g\allowbreak{}o\allowbreak{}r\allowbreak{}y
+&
+t\allowbreak{}o\allowbreak{}k\allowbreak{}e\allowbreak{}n\allowbreak{}s \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+uncached input & 231 \\
+cache write & 255,585 \\
+cache read & 25,665,585 \\
+output (of which thinking: 35,524) & 126,140 \\
+\textbf{all categories} & \textbf{26,047,541} \\
+\end{longtable}
+
+\hypertarget{sec:res_energy}{%
+\subsection{Energy}\label{sec:res_energy}}
+
+Under the assumed bands the interval total is 72,672 to 6,125,662 J,
+central 641,421 J (20.2 to 1,702 Wh, central 178 Wh). Monte-Carlo draws
+(20,000) give a 95\% interval of 167,318 to 3,581,589 J with median
+965,433 J. Local compute added 700 J (method: cpu-time-estimate).
+
+\begin{figure}
+\hypertarget{fig:step_energy}{%
+\centering
+\includegraphics[width=0.85\textwidth,height=0.5\textheight]{../figures/step_energy.png}
+\caption{Energy per step: grey line is the assumed band, dot the central
+estimate.}\label{fig:step_energy}
+}
+\end{figure}
+
+\hypertarget{sec:res_info}{%
+\subsection{Information}\label{sec:res_info}}
+
+Binning the Monte-Carlo draws gives the posterior in the posterior
+figure: 0.000 below 10 kJ, 0.001 for 10 to 100 kJ, 0.514 for 100 kJ to 1
+MJ and 0.485 above 1 MJ. Entropy falls from 2.00 to 1.01 bits, a gain of
+\textbf{0.99 bits}. This gives \textbf{649,624 J per bit} (band 74,230
+to 6,197,943), about 2.26e+26 times the Landauer floor.
+
+\begin{figure}
+\hypertarget{fig:posterior}{%
+\centering
+\includegraphics[width=0.7\textwidth,height=0.5\textheight]{../figures/posterior.png}
+\caption{Prior and posterior belief over the energy decade of the
+creation.}\label{fig:posterior}
+}
+\end{figure}
+
+A secondary question asks whether output tokens account for more than
+half of the joules. Given the bands the probability is 0.39: cache reads
+are so numerous that the answer depends on the ratio of cache-read to
+output coefficients, which the assumed bands do not pin down. Only
+measurement narrows it (the local-LLM calibration section).
+
+\hypertarget{sec:reading}{%
+\subsection{Reading the result}\label{sec:reading}}
+
+The posterior mass is a statement about our \emph{assumptions}.
+Narrowing the coefficient bands, not collecting more tokens, is what
+would add bits. The ledger therefore reports a large joules-per-bit
+figure without apology: energy was spent and the declared model leaves
+most of the decade question open.
+
+\newpage
+
+\hypertarget{sec:local}{%
+\section{Local-LLM calibration protocol}\label{sec:local}}
+
+Hosted-model energy is unpublished, but a local open-weights model can
+be metered. The \texttt{energy\_ledger} package implements the following
+protocol against the Ollama HTTP API \citep{ollama_api}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Exact tokens.} \texttt{/api/generate} with
+  \texttt{stream:\ false} returns \breaktt{prompt\_eval\_count} and
+  \texttt{eval\_count}; tokens are read back, never estimated from word
+  counts.
+\item
+  \textbf{Meter.} Choose the best available rung: an external wall meter
+  or smart plug via a command that prints watts (system boundary,
+  preferred); NVIDIA board power via \texttt{nvidia-smi} (GPU only);
+  RAPL (CPU package only). Power is integrated by trapezoid-rule
+  sampling in a thread, closing the final partial interval.
+\item
+  \textbf{Idle baseline.} Measure mean idle watts for a fixed interval
+  and subtract it over each run's wall time, so only the \emph{marginal}
+  energy of inference is attributed.
+\item
+  \textbf{Warm start.} Run one unmetered generation so model load is
+  outside the measured region.
+\item
+  \textbf{Design.} A full factorial over prompt length and output length
+  with repeats decorrelates prefill from decode.
+\item
+  \textbf{Fit.} Ordinary least squares
+  \(J_{\mathrm{net}} = a\, n_{\mathrm{prompt}} + b\, n_{\mathrm{out}} + c\)
+  with 95\% bootstrap intervals gives prefill \(a\), decode \(b\) and
+  per-request overhead \(c\). Rank-deficient designs are rejected.
+\item
+  \textbf{Use.} \breaktt{calibrated\_model} gives that local model
+  \emph{measured} coefficients while other tiers keep their assumed
+  bands. Cache-read is not observable through Ollama and is set as an
+  explicit assumed ratio of prefill. \texttt{anchor\_hosted} is an
+  opt-in, explicitly assumed transfer to a hosted tier through a
+  declared scale band; it is never applied by default.
+\end{enumerate}
+
+\hypertarget{sec:verified}{%
+\subsection{What was verified, and what was not}\label{sec:verified}}
+
+The tests run a real loopback server speaking the Ollama protocol whose
+work takes wall time proportional to token counts, with a real power
+source that reports load watts while busy. The fit recovers the known
+per-token joules within tolerance, decode exceeds prefill, and invalid
+designs are refused. This verifies the \textbf{estimator}. It does
+\textbf{not} verify any physical model: no Ollama server, GPU or power
+meter was available where this repository was built, and RAPL was
+absent. No measured joules-per-token figure from real hardware appears
+in this paper. Running \breaktt{scripts/calibrate\_local\_llm.py} on the
+user's machine produces one.
+
+\hypertarget{sec:transfer}{%
+\subsection{Transfer limits}\label{sec:transfer}}
+
+Even a good local measurement bounds hosted energy only through
+assumptions about parameter count, batching, quantisation and hardware.
+We therefore treat local calibration as (i) exact for the local model on
+that machine, (ii) informative about the \emph{shape} (decode over
+prefill, cache-read over prefill), and (iii) an anchor for hosted models
+only with a declared scale band.
+
+\newpage
+
+\hypertarget{sec:limits}{%
+\section{Limitations and threats to validity}\label{sec:limits}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Assumed coefficients.} Every hosted-model energy figure rests
+  on declared bands, not vendor data. The posterior over energy decades
+  is conditional on them.
+\item
+  \textbf{Lower bound on tokens.} Advisor-model tokens and any
+  provider-side hidden computation are not in the transcript usage.
+  Steps outside the transcript (human time, other tools) are not
+  counted.
+\item
+  \textbf{System boundary.} Datacenter energy is modelled at the IT
+  boundary times a PUE band; embodied energy of hardware, networking,
+  cooling of user devices and the user's own client are excluded.
+\item
+  \textbf{Step attribution.} Step windows for the creation were assigned
+  after the fact from timestamps and the work phase, not recorded live;
+  boundaries are judgment calls.
+\item
+  \textbf{No ground truth.} Without a resolution, only entropy reduction
+  is available, and it is gameable. We state the bits as conditional,
+  not as knowledge about the physical world.
+\item
+  \textbf{Prior arbitrariness.} The decade bins and uniform prior are a
+  modelling choice; another binning gives a different bit count.
+\item
+  \textbf{Local calibration unexecuted.} See the verification subsection
+  of the calibration section.
+\item
+  \textbf{Single run.} One creation session is one sample; nothing here
+  generalises across projects.
+\end{itemize}
+
+\newpage
+
+\hypertarget{sec:reproducibility}{%
+\section{Reproducibility}\label{sec:reproducibility}}
+
+All numbers in the Results section are produced by
+\breaktt{scripts/creation\_analysis.py} from committed, prompt-free usage
+data (\breaktt{data/creation\_usage.json},
+\breaktt{data/creation\_steps.json}, \breaktt{data/creation\_local.json})
+and injected through
+\breaktt{scripts/z\_generate\_manuscript\_variables.py}; none is typed by
+hand. Monte-Carlo draws are seeded (seed 20261209, 20,000 samples). The
+ledger file \breaktt{output/data/creation\_ledger.jsonl} is hash-chained
+and verified before every report.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{uv}\NormalTok{ run pytest projects/active/energy\_ledger/tests }\AttributeTok{{-}{-}cov}\OperatorTok{=}\NormalTok{projects/active/energy\_ledger/src}
+\ExtensionTok{uv}\NormalTok{ run python projects/active/energy\_ledger/scripts/creation\_analysis.py}
+\ExtensionTok{uv}\NormalTok{ run python scripts/pipeline/stage\_03\_render.py }\AttributeTok{{-}{-}project}\NormalTok{ active/energy\_ledger}
+\end{Highlighting}
+\end{Shaded}
+
+To refresh the creation data from a Claude Code session, run
+\texttt{python\ -m\ energy\_ledger\ export-usage\ -\/-transcripts\ \textless{}session\ dir\textgreater{}\ -\/-out\ data/creation\_usage.json}
+and update the step windows. Raw transcripts contain prompts and must
+not be committed.
+
+\newpage
+
+\hypertarget{sec:references}{%
+\section{References}\label{sec:references}}
+
+Bibliography lives in \breaktt{manuscript/references.bib} and is read by
+Pandoc during PDF render. The build pipeline invokes Pandoc with
+\texttt{-\/-natbib}, so every \texttt{{[}@key{]}} citation in the
+manuscript is rewritten to the appropriate
+\texttt{\textbackslash{}cite\{\}}/\texttt{\textbackslash{}citep\{\}}/\texttt{\textbackslash{}citet\{\}}
+LaTeX command and resolved against the bib file.
+
+To validate that \texttt{references.bib} is syntactically clean and
+contains the required fields per entry type:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{uv}\NormalTok{ run python }\AttributeTok{{-}m}\NormalTok{ infrastructure.reference.citation.cli validate }\DataTypeTok{\textbackslash{}}
+\NormalTok{    projects/templates/template\_code\_project/manuscript/references.bib }\AttributeTok{{-}{-}strict}
+\end{Highlighting}
+\end{Shaded}
+
+
+
+
+\providecommand{\bibsection}{}
+\renewcommand{\bibsection}{}
+
+\bibliography{references}
+\end{document}

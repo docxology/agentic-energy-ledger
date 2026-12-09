@@ -1,0 +1,61 @@
+{
+  "algorithm": "web-renderer-source-context-v2",
+  "binding_sha256": "4b5d96d8af76a09cf5252c651bc710568a42205616372891d08933395cc63175",
+  "combined_path": "output/web/_combined_manuscript.md",
+  "combined_sha256": "ff42681f6451a0feb832e75da27dd70f72ff0852cf3cb9187a97b27d897845fd",
+  "combined_size_bytes": 16894,
+  "input_root_kind": "hydrated",
+  "ordered_inputs": [
+    {
+      "ordinal": 1,
+      "path": "output/manuscript/00_abstract.md",
+      "sha256": "943e7babf04ca5f31fb1404c632610b79719759fd09f441cc64ae222450a73b3",
+      "size_bytes": 1706
+    },
+    {
+      "ordinal": 2,
+      "path": "output/manuscript/01_introduction.md",
+      "sha256": "70dfe53e5605c3a3cb9c35a42ffd946ea078b3300612367909bf510b8caa0f4c",
+      "size_bytes": 1926
+    },
+    {
+      "ordinal": 3,
+      "path": "output/manuscript/02_methodology.md",
+      "sha256": "9d9ea8c132f7f03c8426d2768fd62a0e0ff558ef33883b4991670d6c0652fd5f",
+      "size_bytes": 3206
+    },
+    {
+      "ordinal": 4,
+      "path": "output/manuscript/03_results.md",
+      "sha256": "8f47326fb39e9e1376c116165c0eff75f53a91cacec15636d3337709b5b728e8",
+      "size_bytes": 2479
+    },
+    {
+      "ordinal": 5,
+      "path": "output/manuscript/04_local_llm_calibration.md",
+      "sha256": "45680999368a90a3fea4fa2fb2fd200dd8a35b6c26aad0be006c48d5f812f6bd",
+      "size_bytes": 2787
+    },
+    {
+      "ordinal": 6,
+      "path": "output/manuscript/05_limitations.md",
+      "sha256": "1e6f5cefcabc1cfd0be70dcc83d2285fb4c3233d3d5d6bc42f2aaf657689099d",
+      "size_bytes": 1275
+    },
+    {
+      "ordinal": 7,
+      "path": "output/manuscript/06_reproducibility.md",
+      "sha256": "f9ee42115d6a89bb2dcbb5d21ae1e3b40904dca3d97dff73cd537984dc73e2a2",
+      "size_bytes": 1007
+    },
+    {
+      "ordinal": 8,
+      "path": "output/manuscript/99_references.md",
+      "sha256": "d11364d1dc9503410c12cdc09622737157b12a9392ff41b649aaa2783d7da00b",
+      "size_bytes": 598
+    }
+  ],
+  "ordered_inputs_sha256": "acba8c8b336a0561c91c0e6abbed1b4ba5a5629f27fa1d042cfadb8eadc9f97a",
+  "project": "active/energy_ledger",
+  "schema_version": "template-manuscript-composition-v1"
+}

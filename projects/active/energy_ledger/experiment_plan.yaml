@@ -1,0 +1,21 @@
+conditions:
+  - name: assumed_bands
+    role: reference
+    description: "Default per-token energy bands (assumptions), correlated Monte-Carlo propagation."
+  - name: local_calibrated
+    role: proposed
+    description: "Measured prefill/decode J/token for a local model; NOT yet executed on hardware."
+metrics:
+  primary:
+    name: bits_gained_about_creation_energy
+    direction: maximize
+protocol: "Parse the creation session usage, attribute to step windows, propagate coefficient bands by seeded Monte-Carlo, bin total joules into decades, compute entropy reduction against a uniform prior."
+expected_figures:
+  - fig:step_energy
+  - fig:posterior
+expected_tables:
+  - tbl:tokens
+baselines:
+  - assumed_bands
+ablations:
+  - local_calibrated

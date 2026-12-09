@@ -1,5 +1,0 @@
-step_size,solution,objective_value,iterations,converged,gradient_norm,termination_reason
-0.25,1.000000,-0.500000,65,True,7.57e-09,converged
-1.0,1.000000,-0.500000,1,True,0.00e+00,converged
-1.5,1.000000,-0.500000,27,True,7.45e-09,converged
-2.5,-122264598055703.531250,7474315968861494365724344320.000000,80,False,1.22e+14,max_iterations
