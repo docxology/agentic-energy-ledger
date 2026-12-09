@@ -912,7 +912,11 @@ class="toc-section-number">5.2</span> Transfer limits</a></li>
 class="toc-section-number">6</span> Limitations and threats to
 validity</a></li>
 <li><a href="#sec:reproducibility" id="toc-sec:reproducibility"><span
-class="toc-section-number">7</span> Reproducibility</a></li>
+class="toc-section-number">7</span> Reproducibility</a>
+<ul>
+<li><a href="#sec:availability" id="toc-sec:availability"><span
+class="toc-section-number">7.1</span> Availability</a></li>
+</ul></li>
 <li><a href="#sec:references" id="toc-sec:references"><span
 class="toc-section-number">8</span> References</a></li>
 </ul>
@@ -958,7 +962,7 @@ Landauer floor at 300 K, a scale reference rather than a claim of
 thermodynamic efficiency.</p>
 <p>Clock time is recorded alongside order and progress: the session took
 136.2 minutes of wall-clock, 43.7 of them agent-active (32%), for 213
-requests, about 375 kJ and 43.5 minutes per thousand words of manuscript
+requests, about 370 kJ and 42.9 minutes per thousand words of manuscript
 prose. Scoring four questions the work answered gives a nominal 7.1 bits
 (4.0 from measured quantities, 3.1 conditional on assumptions), an upper
 bound because the questions are correlated and their priors were set
@@ -1765,8 +1769,8 @@ power.</figcaption>
 106.3 minutes and 500 kJ (43% of the total). That is a lower bound for
 producing the manuscript, since it depends on the software, analysis and
 operations around it; the whole-project figures are the upper bound. The
-numbered sections hold 3,133 words of prose, so the whole project cost
-375 kJ and 43.5 minutes per thousand words, or 15,840 tokens per
+numbered sections hold 3,177 words of prose, so the whole project cost
+370 kJ and 42.9 minutes per thousand words, or 15,621 tokens per
 word.</p>
 <h2 data-number="4.5" id="sec:res_info"><span
 class="header-section-number">4.5</span> Information</h2>
@@ -1888,7 +1892,7 @@ separate classes.</figcaption>
 </figure>
 <p>The nominal total is 7.1 bits, 4.0 measured and 3.1 conditional, an
 upper bound. Against it the session cost 164,608 J per nominal bit, or
-6.1 bits per megajoule, 0.05 bits per minute and 2.3 bits per thousand
+6.1 bits per megajoule, 0.05 bits per minute and 2.2 bits per thousand
 words. These rates compare designs of the same ledger, not research
 projects: the measured questions are near the ceiling by construction,
 so the informative number is the one about the physical quantity, 1.14
@@ -2043,6 +2047,16 @@ and update the step windows;
 <code>scripts/refresh_creation_data.py --transcripts &lt;dir&gt; --new-step NAME --kind KIND</code>
 does both and keeps clock times current. Raw transcripts contain prompts
 and must not be committed.</p>
+<h2 data-number="7.1" id="sec:availability"><span
+class="header-section-number">7.1</span> Availability</h2>
+<p>Version 0.1.0 is archived at <a
+href="https://doi.org/10.5281/zenodo.25024886">doi:10.5281/zenodo.25024886</a>.
+The source repository is <a
+href="https://github.com/docxology/agentic-energy-ledger"
+class="uri">https://github.com/docxology/agentic-energy-ledger</a>; the
+method, tests, frozen data and manuscript sources are under
+<code>projects/active/energy_ledger/</code>. The library installs
+without the vendored rendering template.</p>
 
 <hr />
 
