@@ -2,15 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Friedman" />
   <meta name="description" content="Per-step tokens, joules and bits of uncertainty reduced, applied first to its own creation" />
   <title>An Agentic Energy and Information Ledger</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -33,33 +39,17 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
       max-width: 100%;
     }
     h1, h2, h3, h4, h5, h6 {
@@ -82,10 +72,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -105,8 +99,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -123,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -149,10 +143,19 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -164,8 +167,9 @@
       vertical-align: middle;
     }
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -246,8 +250,27 @@
     }
     div.csl-indent {
       margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -374,7 +397,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -896,13 +920,13 @@ class="toc-section-number">8</span> References</a></li>
 <main id="main-content" tabindex="-1">
 
 <figure id="fig:cover">
-<a class="figure-full-size-link" href="../figures/cover.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Cover."><img src="../figures/cover.png" style="width:100.0%"
-alt="Title and author block above five headline numbers (requests, tokens, central energy, wall-clock, bits gained) and three panels: clock time by kind, token versus energy share by category, and the belief over total energy." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Cover. Title and author block, headline
-numbers from the run (requests, tokens, central energy, wall-clock, bits
-gained), and three summaries: clock time by kind of work, token share
-versus energy share by category, and the belief over the total-energy
-decade.</figcaption>
+<a class="figure-full-size-link" href="../figures/cover.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 1, Cover."><img src="../figures/cover.png" style="width:100.0%"
+alt="Title, author and DOI block above six headline numbers (requests, tokens, central energy, wall-clock, bits gained, joules per bit) and three panels: clock time by kind, token versus energy share by category, and the belief over total energy." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 1: Cover. Title, author and DOI
+block, headline numbers from the run (requests, tokens, central energy,
+wall-clock, bits gained, joules per bit), and three summaries: clock
+time by kind of work, token share versus energy share by category, and
+the belief over the total-energy decade.</figcaption>
 </figure>
 <h1 data-number="1" id="sec:abstract"><span
 class="header-section-number">1</span> Abstract</h1>
@@ -929,10 +953,12 @@ Under assumed per-token energy bands this is 1,174,554 J (326 Wh)
 central, with a band of 131,924 to 11,374,169 J. Asked “what was the
 total energy of creating this repository?” over four decade-wide bins
 (prior 2.00 bits), the propagated belief has entropy 0.86 bits, a gain
-of 1.14 bits, or about 1,035,057 J per bit.</p>
+of 1.14 bits, or about 1,035,057 J per bit — roughly 3.61e+26 times the
+Landauer floor at 300 K, a scale reference rather than a claim of
+thermodynamic efficiency.</p>
 <p>Clock time is recorded alongside order and progress: the session took
 136.2 minutes of wall-clock, 43.7 of them agent-active (32%), for 213
-requests, about 380 kJ and 44.1 minutes per thousand words of manuscript
+requests, about 375 kJ and 43.5 minutes per thousand words of manuscript
 prose. Scoring four questions the work answered gives a nominal 7.1 bits
 (4.0 from measured quantities, 3.1 conditional on assumptions), an upper
 bound because the questions are correlated and their priors were set
@@ -954,15 +980,15 @@ class="header-section-number">2</span> Introduction</h1>
 <p>Two bodies of work rarely meet. Energy studies of machine learning
 estimate the cost of training and serving models <span class="citation"
 data-cites="strubell2019energy patterson2021carbon luccioni2023estimating">(<a
-href="#ref-strubell2019energy" role="doc-biblioref">Strubell, Ganesh,
-and McCallum 2019</a>; <a href="#ref-patterson2021carbon"
+href="#ref-strubell2019energy" role="doc-biblioref">Strubell et al.
+2019</a>; <a href="#ref-patterson2021carbon"
 role="doc-biblioref">Patterson et al. 2021</a>; <a
-href="#ref-luccioni2023estimating" role="doc-biblioref">Luccioni,
-Viguier, and Ligozat 2023</a>)</span>. Research methodology asks how
-much a piece of work taught us. An agentic research project spends both:
-tokens and watts on one side, answers on the other. We ask a single
-accounting question of any such project: <em>how many joules did it take
-to remove how many bits of uncertainty about what?</em></p>
+href="#ref-luccioni2023estimating" role="doc-biblioref">Luccioni et al.
+2023</a>)</span>. Research methodology asks how much a piece of work
+taught us. An agentic research project spends both: tokens and watts on
+one side, answers on the other. We ask a single accounting question of
+any such project: <em>how many joules did it take to remove how many
+bits of uncertainty about what?</em></p>
 <h2 data-number="2.1" id="sec:contributions"><span
 class="header-section-number">2.1</span> Contributions</h2>
 <ol type="1">
@@ -1023,11 +1049,9 @@ text.</p>
 class="header-section-number">3.2</span> Energy</h2>
 <p>Energy of a request on model <span class="math inline">\(m\)</span>
 is</p>
-<p><span class="math display">\[
-E =
+<p><span class="math display">\[E =
 \mathrm{PUE}\sum_{c\in\{\mathrm{in},\mathrm{cw},\mathrm{cr},\mathrm{out}\}}
-n_c\, \epsilon_{m,c}
-\]</span></p>
+n_c\, \epsilon_{m,c}\]</span></p>
 <p>where <span class="math inline">\(\epsilon_{m,c}\)</span> is joules
 per token for category <span class="math inline">\(c\)</span>. Each
 <span class="math inline">\(\epsilon_{m,c}\)</span> and PUE is a band
@@ -1056,9 +1080,8 @@ class="math inline">\(H(p_0) - H(p)\)</span>. It is cheap but gameable:
 moving belief to near-certainty lowers entropy whether or not the belief
 is right. When the question resolves to truth <span
 class="math inline">\(h^\ast\)</span> we use the log score gain</p>
-<p><span class="math display">\[
-\Delta_{\log} = \log_2 \frac{p(h^\ast)}{p_0(h^\ast)}
-\]</span></p>
+<p><span class="math display">\[\Delta_{\log} = \log_2
+\frac{p(h^\ast)}{p_0(h^\ast)}\]</span></p>
 <p>a strictly proper rule <span class="citation"
 data-cites="good1952rational gneiting2007strictly">(<a
 href="#ref-good1952rational" role="doc-biblioref">Good 1952</a>; <a
@@ -1154,7 +1177,7 @@ their tokens are not reported in the transcript usage and are
 <caption>Provider-reported tokens for the creation session, and each
 category’s share of tokens and of central energy.</caption>
 <thead>
-<tr class="header">
+<tr>
 <th>category</th>
 <th style="text-align: right;">tokens</th>
 <th style="text-align: right;">share of tokens</th>
@@ -1162,31 +1185,31 @@ category’s share of tokens and of central energy.</caption>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>uncached input</td>
 <td style="text-align: right;">436</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>cache write</td>
 <td style="text-align: right;">485,125</td>
 <td style="text-align: right;">1.0%</td>
 <td style="text-align: right;">5.0%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>cache read</td>
 <td style="text-align: right;">48,920,486</td>
 <td style="text-align: right;">98.6%</td>
 <td style="text-align: right;">50.0%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>output (of which thinking: 58,249)</td>
 <td style="text-align: right;">220,517</td>
 <td style="text-align: right;">0.4%</td>
 <td style="text-align: right;">45.1%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><strong>all categories</strong></td>
 <td style="text-align: right;"><strong>49,626,564</strong></td>
 <td style="text-align: right;"></td>
@@ -1195,11 +1218,12 @@ category’s share of tokens and of central energy.</caption>
 </tbody>
 </table></div>
 <figure id="fig:token_energy_share">
-<a class="figure-full-size-link" href="../figures/token_energy_share.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Token share versus central-energy share by category."><img src="../figures/token_energy_share.png" style="width:95.0%"
+<a class="figure-full-size-link" href="../figures/token_energy_share.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 2, Token share versus central-energy share by category."><img src="../figures/token_energy_share.png" style="width:95.0%"
 alt="Two 100 percent stacked bars comparing each token category&#x27;s share of tokens with its share of central energy." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Token share versus central-energy share
-by category. Cache reads dominate the token count; how much they matter
-for energy is set by the assumed coefficients.</figcaption>
+<figcaption>Figure 2: Token share versus
+central-energy share by category. Cache reads dominate the token count;
+how much they matter for energy is set by the assumed
+coefficients.</figcaption>
 </figure>
 <p>Per step, the same counts are:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Tokens and energy by step. Step windows are assigned after the fact and are judgment calls."><table data-responsive-table="true">
@@ -1216,7 +1240,7 @@ fact and are judgment calls.</caption>
 <col style="width: 17%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>step</th>
 <th style="text-align: right;">req.</th>
 <th style="text-align: right;">input</th>
@@ -1228,7 +1252,7 @@ fact and are judgment calls.</caption>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>01-explore-template</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">6</td>
@@ -1238,7 +1262,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">20,268</td>
 <td>2,257 to 198,870</td>
 </tr>
-<tr class="even">
+<tr>
 <td>02-create-private-repo</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">4</td>
@@ -1248,7 +1272,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">12,412</td>
 <td>1,534 to 101,104</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>03-implement-ledger-core</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">9</td>
@@ -1258,7 +1282,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">57,077</td>
 <td>7,371 to 421,832</td>
 </tr>
-<tr class="even">
+<tr>
 <td>04-tests-lint-typecheck</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">8</td>
@@ -1268,7 +1292,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">15,190</td>
 <td>1,701 to 147,850</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>05-cli-usage-export</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">7</td>
@@ -1278,7 +1302,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">33,197</td>
 <td>4,164 to 262,097</td>
 </tr>
-<tr class="even">
+<tr>
 <td>06-docs-and-publish</td>
 <td style="text-align: right;">14</td>
 <td style="text-align: right;">29</td>
@@ -1288,7 +1312,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">49,659</td>
 <td>5,379 to 507,903</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>07-pr-ci-monitor-and-fix</td>
 <td style="text-align: right;">17</td>
 <td style="text-align: right;">38</td>
@@ -1298,7 +1322,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">48,141</td>
 <td>4,776 to 552,279</td>
 </tr>
-<tr class="even">
+<tr>
 <td>08-scope-standalone-rebuild</td>
 <td style="text-align: right;">11</td>
 <td style="text-align: right;">22</td>
@@ -1308,7 +1332,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">51,752</td>
 <td>5,763 to 507,943</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>09-restructure-and-library-extensions</td>
 <td style="text-align: right;">18</td>
 <td style="text-align: right;">35</td>
@@ -1318,7 +1342,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">151,262</td>
 <td>18,173 to 1,303,399</td>
 </tr>
-<tr class="even">
+<tr>
 <td>10-tests-and-coverage</td>
 <td style="text-align: right;">16</td>
 <td style="text-align: right;">31</td>
@@ -1328,7 +1352,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">74,605</td>
 <td>7,727 to 811,424</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>11-manuscript-and-metadata</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">16</td>
@@ -1338,7 +1362,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">42,526</td>
 <td>4,542 to 443,746</td>
 </tr>
-<tr class="even">
+<tr>
 <td>12-render-validate-debug</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">11</td>
@@ -1348,7 +1372,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">34,364</td>
 <td>3,698 to 354,814</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>13-trim-ci-docs-and-final-refresh</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">15</td>
@@ -1358,7 +1382,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">50,969</td>
 <td>5,587 to 512,401</td>
 </tr>
-<tr class="even">
+<tr>
 <td>14-visuals-authorship-cleanup</td>
 <td style="text-align: right;">25</td>
 <td style="text-align: right;">52</td>
@@ -1368,7 +1392,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">170,935</td>
 <td>18,687 to 1,725,159</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>15-clock-time-and-information-methods</td>
 <td style="text-align: right;">13</td>
 <td style="text-align: right;">28</td>
@@ -1378,7 +1402,7 @@ fact and are judgment calls.</caption>
 <td style="text-align: right;">109,864</td>
 <td>12,840 to 995,707</td>
 </tr>
-<tr class="even">
+<tr>
 <td>16-manuscript-final-render</td>
 <td style="text-align: right;">59</td>
 <td style="text-align: right;">125</td>
@@ -1398,11 +1422,11 @@ draws (20,000) give a 95% interval of 294,684 to 6,738,860 J with median
 1,776,990 J. Local compute added 700 J (method: cpu-time-estimate),
 which is negligible beside the model-side estimate.</p>
 <figure id="fig:step_energy">
-<a class="figure-full-size-link" href="../figures/step_energy.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Energy by step."><img src="../figures/step_energy.png" style="width:100.0%"
+<a class="figure-full-size-link" href="../figures/step_energy.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, Energy by step."><img src="../figures/step_energy.png" style="width:100.0%"
 alt="Left: stacked horizontal bars of central energy per step split by token category. Right: the assumed low-to-high band per step on a log axis." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Energy by step. Left: central estimate
-stacked by token category. Right: the assumed band on a log axis,
-central as a dot.</figcaption>
+<figcaption>Figure 3: Energy by step. Left: central
+estimate stacked by token category. Right: the assumed band on a log
+axis, central as a dot.</figcaption>
 </figure>
 <h2 data-number="4.3" id="sec:res_compare"><span
 class="header-section-number">4.3</span> Everyday comparisons</h2>
@@ -1426,7 +1450,7 @@ assumed low-to-high energy range.</caption>
 <col style="width: 8%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>unit</th>
 <th style="text-align: right;">J per unit</th>
 <th>basis</th>
@@ -1436,7 +1460,7 @@ assumed low-to-high energy range.</caption>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>food Calorie (kcal)</td>
 <td style="text-align: right;">4,184</td>
 <td>thermochemical kilocalorie</td>
@@ -1444,7 +1468,7 @@ assumed low-to-high energy range.</caption>
 <td style="text-align: right;">281</td>
 <td style="text-align: right;">2,718</td>
 </tr>
-<tr class="even">
+<tr>
 <td>AA alkaline cell</td>
 <td style="text-align: right;">9,400</td>
 <td>about 2.6 Wh of stored energy</td>
@@ -1452,7 +1476,7 @@ assumed low-to-high energy range.</caption>
 <td style="text-align: right;">125</td>
 <td style="text-align: right;">1,210</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>smartphone battery</td>
 <td style="text-align: right;">5.4e+04</td>
 <td>about 15 Wh</td>
@@ -1460,7 +1484,7 @@ assumed low-to-high energy range.</caption>
 <td style="text-align: right;">21.8</td>
 <td style="text-align: right;">211</td>
 </tr>
-<tr class="even">
+<tr>
 <td>laptop battery</td>
 <td style="text-align: right;">2.16e+05</td>
 <td>about 60 Wh</td>
@@ -1468,7 +1492,7 @@ assumed low-to-high energy range.</caption>
 <td style="text-align: right;">5.4</td>
 <td style="text-align: right;">52.7</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>litre of water boiled</td>
 <td style="text-align: right;">3.35e+05</td>
 <td>4186 J/(kg K) x 80 K, 20 to 100 C</td>
@@ -1476,7 +1500,7 @@ assumed low-to-high energy range.</caption>
 <td style="text-align: right;">3.5</td>
 <td style="text-align: right;">34.0</td>
 </tr>
-<tr class="even">
+<tr>
 <td>human brain, one day</td>
 <td style="text-align: right;">1.73e+06</td>
 <td>about 20 W for 24 h</td>
@@ -1484,7 +1508,7 @@ assumed low-to-high energy range.</caption>
 <td style="text-align: right;">0.679</td>
 <td style="text-align: right;">6.6</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>US household electricity, one day</td>
 <td style="text-align: right;">1.04e+08</td>
 <td>about 29 kWh per day</td>
@@ -1492,7 +1516,7 @@ assumed low-to-high energy range.</caption>
 <td style="text-align: right;">0.011</td>
 <td style="text-align: right;">0.109</td>
 </tr>
-<tr class="even">
+<tr>
 <td>US gallon of gasoline</td>
 <td style="text-align: right;">1.213e+08</td>
 <td>33.7 kWh gasoline-gallon equivalent (EPA)</td>
@@ -1500,7 +1524,7 @@ assumed low-to-high energy range.</caption>
 <td style="text-align: right;">0.010</td>
 <td style="text-align: right;">0.094</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>electric-car battery pack</td>
 <td style="text-align: right;">2.16e+08</td>
 <td>about 60 kWh</td>
@@ -1511,10 +1535,10 @@ assumed low-to-high energy range.</caption>
 </tbody>
 </table></div>
 <figure id="fig:comparison">
-<a class="figure-full-size-link" href="../figures/comparison.png" target="_blank" rel="noopener" aria-label="Open full-size figure, The creation in everyday units on a log axis, with the assumed band."><img src="../figures/comparison.png" style="width:90.0%"
+<a class="figure-full-size-link" href="../figures/comparison.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, The creation in everyday units on a log axis, with the assumed band."><img src="../figures/comparison.png" style="width:90.0%"
 alt="Horizontal range plot on a log axis: for each everyday unit, how many units the creation equals, with the assumed low-to-high band and the central estimate." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>The creation in everyday units on a log
-axis, with the assumed band.</figcaption>
+<figcaption>Figure 4: The creation in everyday units
+on a log axis, with the assumed band.</figcaption>
 </figure>
 <p>Gasoline is a useful anchor because it carries chemical, not
 delivered, energy: burning a gallon in a car delivers a fraction of its
@@ -1528,12 +1552,12 @@ fraction is 26% at the 60 s threshold and 42% at 300 s. Central energy
 over active time implies a mean power of 448 W, a model-implied
 figure.</p>
 <figure id="fig:timeline">
-<a class="figure-full-size-link" href="../figures/timeline.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Creation on the clock."><img src="../figures/timeline.png" style="width:100.0%"
+<a class="figure-full-size-link" href="../figures/timeline.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Creation on the clock."><img src="../figures/timeline.png" style="width:100.0%"
 alt="Top: Gantt of steps on UTC clock time coloured by kind with one tick per model request. Bottom: cumulative central energy with the assumed band shaded." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Creation on the clock. Top: steps on UTC
-clock time coloured by kind, one tick per model request, with
-wall-clock, active share and request count. Bottom: cumulative central
-energy with the assumed band.</figcaption>
+<figcaption>Figure 5: Creation on the clock. Top:
+steps on UTC clock time coloured by kind, one tick per model request,
+with wall-clock, active share and request count. Bottom: cumulative
+central energy with the assumed band.</figcaption>
 </figure>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Clock time per step. Active time uses the default idle threshold; the remainder of each step is unobserved or waiting."><table data-responsive-table="true">
 <caption>Clock time per step. Active time uses the default idle
@@ -1548,7 +1572,7 @@ waiting.</caption>
 <col style="width: 8%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>step</th>
 <th>kind</th>
 <th style="text-align: right;">wall min</th>
@@ -1558,7 +1582,7 @@ waiting.</caption>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>01-explore-template</td>
 <td>planning</td>
 <td style="text-align: right;">1.0</td>
@@ -1566,7 +1590,7 @@ waiting.</caption>
 <td style="text-align: right;">49%</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr>
 <td>02-create-private-repo</td>
 <td>ops</td>
 <td style="text-align: right;">0.4</td>
@@ -1574,7 +1598,7 @@ waiting.</caption>
 <td style="text-align: right;">15%</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>03-implement-ledger-core</td>
 <td>software</td>
 <td style="text-align: right;">1.9</td>
@@ -1582,7 +1606,7 @@ waiting.</caption>
 <td style="text-align: right;">74%</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="even">
+<tr>
 <td>04-tests-lint-typecheck</td>
 <td>software</td>
 <td style="text-align: right;">0.8</td>
@@ -1590,7 +1614,7 @@ waiting.</caption>
 <td style="text-align: right;">58%</td>
 <td style="text-align: right;">4</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>05-cli-usage-export</td>
 <td>software</td>
 <td style="text-align: right;">0.7</td>
@@ -1598,7 +1622,7 @@ waiting.</caption>
 <td style="text-align: right;">81%</td>
 <td style="text-align: right;">4</td>
 </tr>
-<tr class="even">
+<tr>
 <td>06-docs-and-publish</td>
 <td>ops</td>
 <td style="text-align: right;">3.2</td>
@@ -1606,7 +1630,7 @@ waiting.</caption>
 <td style="text-align: right;">59%</td>
 <td style="text-align: right;">14</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>07-pr-ci-monitor-and-fix</td>
 <td>ops</td>
 <td style="text-align: right;">3.8</td>
@@ -1614,7 +1638,7 @@ waiting.</caption>
 <td style="text-align: right;">51%</td>
 <td style="text-align: right;">17</td>
 </tr>
-<tr class="even">
+<tr>
 <td>08-scope-standalone-rebuild</td>
 <td>planning</td>
 <td style="text-align: right;">3.0</td>
@@ -1622,7 +1646,7 @@ waiting.</caption>
 <td style="text-align: right;">58%</td>
 <td style="text-align: right;">11</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>09-restructure-and-library-extensions</td>
 <td>software</td>
 <td style="text-align: right;">4.0</td>
@@ -1630,7 +1654,7 @@ waiting.</caption>
 <td style="text-align: right;">93%</td>
 <td style="text-align: right;">18</td>
 </tr>
-<tr class="even">
+<tr>
 <td>10-tests-and-coverage</td>
 <td>software</td>
 <td style="text-align: right;">3.0</td>
@@ -1638,7 +1662,7 @@ waiting.</caption>
 <td style="text-align: right;">82%</td>
 <td style="text-align: right;">16</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>11-manuscript-and-metadata</td>
 <td>manuscript</td>
 <td style="text-align: right;">1.8</td>
@@ -1646,7 +1670,7 @@ waiting.</caption>
 <td style="text-align: right;">44%</td>
 <td style="text-align: right;">8</td>
 </tr>
-<tr class="even">
+<tr>
 <td>12-render-validate-debug</td>
 <td>manuscript</td>
 <td style="text-align: right;">2.4</td>
@@ -1654,7 +1678,7 @@ waiting.</caption>
 <td style="text-align: right;">76%</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>13-trim-ci-docs-and-final-refresh</td>
 <td>ops</td>
 <td style="text-align: right;">2.2</td>
@@ -1662,7 +1686,7 @@ waiting.</caption>
 <td style="text-align: right;">86%</td>
 <td style="text-align: right;">8</td>
 </tr>
-<tr class="even">
+<tr>
 <td>14-visuals-authorship-cleanup</td>
 <td>manuscript</td>
 <td style="text-align: right;">8.8</td>
@@ -1670,7 +1694,7 @@ waiting.</caption>
 <td style="text-align: right;">94%</td>
 <td style="text-align: right;">25</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>15-clock-time-and-information-methods</td>
 <td>software</td>
 <td style="text-align: right;">5.8</td>
@@ -1678,7 +1702,7 @@ waiting.</caption>
 <td style="text-align: right;">73%</td>
 <td style="text-align: right;">13</td>
 </tr>
-<tr class="even">
+<tr>
 <td>16-manuscript-final-render</td>
 <td>manuscript</td>
 <td style="text-align: right;">93.3</td>
@@ -1691,7 +1715,7 @@ waiting.</caption>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Resources by kind of work."><table data-responsive-table="true">
 <caption>Resources by kind of work.</caption>
 <thead>
-<tr class="header">
+<tr>
 <th>kind</th>
 <th style="text-align: right;">wall min</th>
 <th style="text-align: right;">active min</th>
@@ -1700,28 +1724,28 @@ waiting.</caption>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>planning</td>
 <td style="text-align: right;">4.0</td>
 <td style="text-align: right;">2.2</td>
 <td style="text-align: right;">72</td>
 <td style="text-align: right;">6%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>software</td>
 <td style="text-align: right;">16.3</td>
 <td style="text-align: right;">12.9</td>
 <td style="text-align: right;">441</td>
 <td style="text-align: right;">38%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>ops</td>
 <td style="text-align: right;">9.6</td>
 <td style="text-align: right;">5.8</td>
 <td style="text-align: right;">161</td>
 <td style="text-align: right;">14%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>manuscript</td>
 <td style="text-align: right;">106.3</td>
 <td style="text-align: right;">22.8</td>
@@ -1731,18 +1755,18 @@ waiting.</caption>
 </tbody>
 </table></div>
 <figure id="fig:resources">
-<a class="figure-full-size-link" href="../figures/resources.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Resources by kind of work: wall-clock"><img src="../figures/resources.png" style="width:100.0%"
+<a class="figure-full-size-link" href="../figures/resources.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, Resources by kind of work: wall-clock"><img src="../figures/resources.png" style="width:100.0%"
 alt="Three bar panels by step kind: wall-clock and active minutes, central energy, and implied mean power." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Resources by kind of work: wall-clock and
-active minutes, central energy, and model-implied mean
+<figcaption>Figure 6: Resources by kind of work:
+wall-clock and active minutes, central energy, and model-implied mean
 power.</figcaption>
 </figure>
 <p><strong>Cost of a manuscript.</strong> Steps tagged manuscript took
 106.3 minutes and 500 kJ (43% of the total). That is a lower bound for
 producing the manuscript, since it depends on the software, analysis and
 operations around it; the whole-project figures are the upper bound. The
-numbered sections hold 3,089 words of prose, so the whole project cost
-380 kJ and 44.1 minutes per thousand words, or 16,066 tokens per
+numbered sections hold 3,133 words of prose, so the whole project cost
+375 kJ and 43.5 minutes per thousand words, or 15,840 tokens per
 word.</p>
 <h2 data-number="4.5" id="sec:res_info"><span
 class="header-section-number">4.5</span> Information</h2>
@@ -1752,12 +1776,49 @@ MJ and 0.713 above 1 MJ. Entropy falls from 2.00 to 0.86 bits, a gain of
 <strong>1.14 bits</strong>. This gives <strong>1,035,057 J per
 bit</strong> (band 116,804 to 10,017,954), about 3.61e+26 times the
 Landauer floor.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Energy per bit of uncertainty reduced. The first five rows use the energy-decade question; the last uses the nominal…"><table data-responsive-table="true">
+<caption>Energy per bit of uncertainty reduced. The first five rows use
+the energy-decade question; the last uses the nominal four-question
+portfolio and is an upper bound.</caption>
+<thead>
+<tr>
+<th>quantity</th>
+<th style="text-align: right;">value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bits gained about the energy decade</td>
+<td style="text-align: right;">1.14 bits</td>
+</tr>
+<tr>
+<td>energy per bit (central)</td>
+<td style="text-align: right;">1,035,057 J/bit</td>
+</tr>
+<tr>
+<td>energy per bit (band)</td>
+<td style="text-align: right;">116,804 to 10,017,954 J/bit</td>
+</tr>
+<tr>
+<td>Landauer floor at 300 K</td>
+<td style="text-align: right;">2.871e-21 J/bit</td>
+</tr>
+<tr>
+<td>observed / Landauer floor</td>
+<td style="text-align: right;">3.61e+26</td>
+</tr>
+<tr>
+<td>bits per megajoule (nominal portfolio)</td>
+<td style="text-align: right;">6.1</td>
+</tr>
+</tbody>
+</table></div>
 <figure id="fig:posterior">
-<a class="figure-full-size-link" href="../figures/posterior.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Left: Monte-Carlo distribution of total energy with decade edges, median"><img src="../figures/posterior.png" style="width:100.0%"
+<a class="figure-full-size-link" href="../figures/posterior.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Left: Monte-Carlo distribution of total energy with decade edges, median"><img src="../figures/posterior.png" style="width:100.0%"
 alt="Left: histogram of log10 total joules with decade edges, median and 95 percent interval. Right: prior versus posterior bars over four energy decades." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Left: Monte-Carlo distribution of total
-energy with decade edges, median and 95% interval. Right: prior and
-posterior belief over the energy decade.</figcaption>
+<figcaption>Figure 7: Left: Monte-Carlo distribution
+of total energy with decade edges, median and 95% interval. Right: prior
+and posterior belief over the energy decade.</figcaption>
 </figure>
 <p>A secondary question asks whether output tokens account for more than
 half of the joules. Given the bands the probability is 0.36: cache reads
@@ -1779,7 +1840,7 @@ conditional ones use entropy reduction.</caption>
 <col style="width: 9%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>id</th>
 <th>question</th>
 <th>basis</th>
@@ -1788,28 +1849,28 @@ conditional ones use entropy reduction.</caption>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Q1</td>
 <td>Total energy decade (J)</td>
 <td>assumption-conditional</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">1.14</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Q2</td>
 <td>Cache-read share of tokens</td>
 <td>measured</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">2.00</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Q3</td>
 <td>Session wall-clock</td>
 <td>measured</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">2.00</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Q4</td>
 <td>Agent-active fraction of wall-clock</td>
 <td>assumption-conditional</td>
@@ -1819,11 +1880,11 @@ conditional ones use entropy reduction.</caption>
 </tbody>
 </table></div>
 <figure id="fig:portfolio">
-<a class="figure-full-size-link" href="../figures/portfolio.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Bits per question against each question’s ceiling."><img src="../figures/portfolio.png" style="width:90.0%"
+<a class="figure-full-size-link" href="../figures/portfolio.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Bits per question against each question’s ceiling."><img src="../figures/portfolio.png" style="width:90.0%"
 alt="Bits gained per question, measured versus assumption-conditional, against each question&#x27;s log2 ceiling." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Bits per question against each question’s
-ceiling. Measured and assumption-conditional bits are separate
-classes.</figcaption>
+<figcaption>Figure 8: Bits per question against each
+question’s ceiling. Measured and assumption-conditional bits are
+separate classes.</figcaption>
 </figure>
 <p>The nominal total is 7.1 bits, 4.0 measured and 3.1 conditional, an
 upper bound. Against it the session cost 164,608 J per nominal bit, or
@@ -1838,10 +1899,10 @@ the energy decade, <code>sonnet/output</code> adds 0.14, and all other
 coefficients together 0.01. A local calibration should therefore target
 those two coefficients first.</p>
 <figure id="fig:voi">
-<a class="figure-full-size-link" href="../figures/voi.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Expected bits added by learning each coefficient exactly."><img src="../figures/voi.png" style="width:75.0%"
+<a class="figure-full-size-link" href="../figures/voi.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Expected bits added by learning each coefficient exactly."><img src="../figures/voi.png" style="width:75.0%"
 alt="Horizontal bars of the expected bits gained by learning each energy coefficient exactly." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Expected bits added by learning each
-coefficient exactly.</figcaption>
+<figcaption>Figure 9: Expected bits added by learning
+each coefficient exactly.</figcaption>
 </figure>
 <h2 data-number="4.7" id="sec:reading"><span
 class="header-section-number">4.7</span> Reading the result</h2>
@@ -1997,11 +2058,11 @@ Information and Thermodynamics.”</span> <em>Nature</em> 483: 187–89. <a
 href="https://doi.org/10.1038/nature10872">https://doi.org/10.1038/nature10872</a>.
 </div>
 <div id="ref-friedman2026template" class="csl-entry" role="listitem">
-Friedman, Daniel Ari. 2026. <span>“A Template/ Approach to Reproducible
+Friedman, Daniel Ari. 2026. <em>A Template/ Approach to Reproducible
 Generative Research: Architecture and Ergonomics from Configuration
-Through Publication.”</span> <a
+through Publication</em>. <a
 href="https://doi.org/10.5281/zenodo.19139090"
-class="uri">https://doi.org/10.5281/zenodo.19139090</a>. <a
+class="uri">Https://doi.org/10.5281/zenodo.19139090</a>. <a
 href="https://doi.org/10.5281/zenodo.19139090">https://doi.org/10.5281/zenodo.19139090</a>.
 </div>
 <div id="ref-gneiting2007strictly" class="csl-entry" role="listitem">
@@ -2029,16 +2090,15 @@ Luccioni, Alexandra Sasha, Sylvain Viguier, and Anne-Laure Ligozat.
 Machine Learning Research</em> 24 (253): 1–15.
 </div>
 <div id="ref-ollama_api" class="csl-entry" role="listitem">
-Ollama contributors. n.d. <span>“Ollama <span>API</span>
-Documentation.”</span> <a
+Ollama contributors. n.d. <em>Ollama <span>API</span>
+Documentation</em>. <a
 href="https://github.com/ollama/ollama/blob/main/docs/api.md"
-class="uri">https://github.com/ollama/ollama/blob/main/docs/api.md</a>.
+class="uri">Https://github.com/ollama/ollama/blob/main/docs/api.md</a>.
 </div>
 <div id="ref-patterson2021carbon" class="csl-entry" role="listitem">
-Patterson, David, Joseph Gonzalez, Quoc Le, Chen Liang, Lluis-Miquel
-Munguia, Daniel Rothchild, David So, Maud Texier, and Jeff Dean. 2021.
-<span>“Carbon Emissions and Large Neural Network Training.”</span>
-<em>arXiv Preprint arXiv:2104.10350</em>.
+Patterson, David, Joseph Gonzalez, Quoc Le, et al. 2021. <span>“Carbon
+Emissions and Large Neural Network Training.”</span> <em>arXiv Preprint
+arXiv:2104.10350</em>.
 </div>
 <div id="ref-shannon1948mathematical" class="csl-entry" role="listitem">
 Shannon, Claude E. 1948. <span>“A Mathematical Theory of
@@ -2049,7 +2109,7 @@ href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">https://doi.org/10.100
 <div id="ref-strubell2019energy" class="csl-entry" role="listitem">
 Strubell, Emma, Ananya Ganesh, and Andrew McCallum. 2019. <span>“Energy
 and Policy Considerations for Deep Learning in <span>NLP</span>.”</span>
-In <em>Proceedings of the 57th Annual Meeting of the Association for
+<em>Proceedings of the 57th Annual Meeting of the Association for
 Computational Linguistics</em>, 3645–50. <a
 href="https://doi.org/10.18653/v1/P19-1355">https://doi.org/10.18653/v1/P19-1355</a>.
 </div>

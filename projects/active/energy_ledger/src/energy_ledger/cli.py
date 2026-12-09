@@ -101,7 +101,7 @@ def _cmd_report(a: argparse.Namespace, led: Ledger) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="python -m energy_ledger", description=__doc__)
+    p = argparse.ArgumentParser(prog="energy-ledger", description=__doc__)
     p.add_argument("--ledger", default="output/ledger/ledger.jsonl")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("question")

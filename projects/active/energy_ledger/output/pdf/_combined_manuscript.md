@@ -1,12 +1,12 @@
-![Cover. Title and author block, headline numbers from the run (requests, tokens, central energy, wall-clock, bits gained), and three summaries: clock time by kind of work, token share versus energy share by category, and the belief over the total-energy decade.](../figures/cover.png){#fig:cover width=100%}
+![Cover. Title, author and DOI block, headline numbers from the run (requests, tokens, central energy, wall-clock, bits gained, joules per bit), and three summaries: clock time by kind of work, token share versus energy share by category, and the belief over the total-energy decade.](../figures/cover.png){#fig:cover width=100%}
 
 # Abstract {#sec:abstract}
 
 Agentic research consumes tokens, tokens consume electricity, and the point of research is to remove uncertainty about a question. We describe a ledger that joins these three quantities per step: provider-reported tokens by model (input, cache-write, cache-read, output), energy in joules with explicit low/central/high uncertainty bands, and bits of uncertainty reduced about a stated question, scored both by entropy reduction and, when ground truth exists, by a proper log score [@good1952rational; @gneiting2007strictly]. The ledger reports joules per bit and its ratio to the Landauer limit $k_B T \ln 2$ [@landauer1961irreversibility].
 
-The first measurement is the ledger's own creation. 213 model requests on `claude-sonnet-5-5` used 436 uncached input, 485,125 cache-write, 48,920,486 cache-read and 220,517 output tokens. Under assumed per-token energy bands this is 1,174,554 J (326 Wh) central, with a band of 131,924 to 11,374,169 J. Asked "what was the total energy of creating this repository?" over four decade-wide bins (prior 2.00 bits), the propagated belief has entropy 0.86 bits, a gain of 1.14 bits, or about 1,035,057 J per bit.
+The first measurement is the ledger's own creation. 213 model requests on `claude-sonnet-5-5` used 436 uncached input, 485,125 cache-write, 48,920,486 cache-read and 220,517 output tokens. Under assumed per-token energy bands this is 1,174,554 J (326 Wh) central, with a band of 131,924 to 11,374,169 J. Asked "what was the total energy of creating this repository?" over four decade-wide bins (prior 2.00 bits), the propagated belief has entropy 0.86 bits, a gain of 1.14 bits, or about 1,035,057 J per bit — roughly 3.61e+26 times the Landauer floor at 300 K, a scale reference rather than a claim of thermodynamic efficiency.
 
-Clock time is recorded alongside order and progress: the session took 136.2 minutes of wall-clock, 43.7 of them agent-active (32%), for 213 requests, about 380 kJ and 44.1 minutes per thousand words of manuscript prose. Scoring four questions the work answered gives a nominal 7.1 bits (4.0 from measured quantities, 3.1 conditional on assumptions), an upper bound because the questions are correlated and their priors were set after the fact.
+Clock time is recorded alongside order and progress: the session took 136.2 minutes of wall-clock, 43.7 of them agent-active (32%), for 213 requests, about 375 kJ and 43.5 minutes per thousand words of manuscript prose. Scoring four questions the work answered gives a nominal 7.1 bits (4.0 from measured quantities, 3.1 conditional on assumptions), an upper bound because the questions are correlated and their priors were set after the fact.
 
 Because providers publish no per-token energy, the ledger also measures local open-weights inference through the Ollama API with idle-baseline subtraction and a regression for prefill and decode joules per token. That calibration protocol is implemented and tested against a real loopback server but **has not yet been run on physical hardware**; every energy figure here is therefore conditional on assumed coefficients.
 
@@ -212,11 +212,22 @@ The session took **136.2 minutes** of wall-clock. At the default threshold 43.7 
 
 ![Resources by kind of work: wall-clock and active minutes, central energy, and model-implied mean power.](../figures/resources.png){#fig:resources width=100%}
 
-**Cost of a manuscript.** Steps tagged manuscript took 106.3 minutes and 500 kJ (43% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 3,089 words of prose, so the whole project cost 380 kJ and 44.1 minutes per thousand words, or 16,066 tokens per word.
+**Cost of a manuscript.** Steps tagged manuscript took 106.3 minutes and 500 kJ (43% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 3,133 words of prose, so the whole project cost 375 kJ and 43.5 minutes per thousand words, or 15,840 tokens per word.
 
 ## Information {#sec:res_info}
 
 Binning the Monte-Carlo draws gives the posterior in the posterior figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.287 for 100 kJ to 1 MJ and 0.713 above 1 MJ. Entropy falls from 2.00 to 0.86 bits, a gain of **1.14 bits**. This gives **1,035,057 J per bit** (band 116,804 to 10,017,954), about 3.61e+26 times the Landauer floor.
+
+| quantity | value |
+|---|---:|
+| bits gained about the energy decade | 1.14 bits |
+| energy per bit (central) | 1,035,057 J/bit |
+| energy per bit (band) | 116,804 to 10,017,954 J/bit |
+| Landauer floor at 300 K | 2.871e-21 J/bit |
+| observed / Landauer floor | 3.61e+26 |
+| bits per megajoule (nominal portfolio) | 6.1 |
+
+: Energy per bit of uncertainty reduced. The first five rows use the energy-decade question; the last uses the nominal four-question portfolio and is an upper bound.
 
 ![Left: Monte-Carlo distribution of total energy with decade edges, median and 95% interval. Right: prior and posterior belief over the energy decade.](../figures/posterior.png){#fig:posterior width=100%}
 

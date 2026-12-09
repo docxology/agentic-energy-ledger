@@ -2,15 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Friedman" />
   <meta name="description" content="Per-step tokens, joules and bits of uncertainty reduced, applied first to its own creation" />
   <title>An Agentic Energy and Information Ledger</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -33,33 +39,17 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
       max-width: 100%;
     }
     h1, h2, h3, h4, h5, h6 {
@@ -82,10 +72,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -105,8 +99,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -123,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -149,10 +143,19 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -164,8 +167,9 @@
       vertical-align: middle;
     }
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -246,8 +250,27 @@
     }
     div.csl-indent {
       margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -374,7 +397,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -826,11 +850,11 @@ Information and Thermodynamics.”</span> <em>Nature</em> 483: 187–89. <a
 href="https://doi.org/10.1038/nature10872">https://doi.org/10.1038/nature10872</a>.
 </div>
 <div id="ref-friedman2026template" class="csl-entry" role="listitem">
-Friedman, Daniel Ari. 2026. <span>“A Template/ Approach to Reproducible
+Friedman, Daniel Ari. 2026. <em>A Template/ Approach to Reproducible
 Generative Research: Architecture and Ergonomics from Configuration
-Through Publication.”</span> <a
+through Publication</em>. <a
 href="https://doi.org/10.5281/zenodo.19139090"
-class="uri">https://doi.org/10.5281/zenodo.19139090</a>. <a
+class="uri">Https://doi.org/10.5281/zenodo.19139090</a>. <a
 href="https://doi.org/10.5281/zenodo.19139090">https://doi.org/10.5281/zenodo.19139090</a>.
 </div>
 <div id="ref-gneiting2007strictly" class="csl-entry" role="listitem">
@@ -858,16 +882,15 @@ Luccioni, Alexandra Sasha, Sylvain Viguier, and Anne-Laure Ligozat.
 Machine Learning Research</em> 24 (253): 1–15.
 </div>
 <div id="ref-ollama_api" class="csl-entry" role="listitem">
-Ollama contributors. n.d. <span>“Ollama <span>API</span>
-Documentation.”</span> <a
+Ollama contributors. n.d. <em>Ollama <span>API</span>
+Documentation</em>. <a
 href="https://github.com/ollama/ollama/blob/main/docs/api.md"
-class="uri">https://github.com/ollama/ollama/blob/main/docs/api.md</a>.
+class="uri">Https://github.com/ollama/ollama/blob/main/docs/api.md</a>.
 </div>
 <div id="ref-patterson2021carbon" class="csl-entry" role="listitem">
-Patterson, David, Joseph Gonzalez, Quoc Le, Chen Liang, Lluis-Miquel
-Munguia, Daniel Rothchild, David So, Maud Texier, and Jeff Dean. 2021.
-<span>“Carbon Emissions and Large Neural Network Training.”</span>
-<em>arXiv Preprint arXiv:2104.10350</em>.
+Patterson, David, Joseph Gonzalez, Quoc Le, et al. 2021. <span>“Carbon
+Emissions and Large Neural Network Training.”</span> <em>arXiv Preprint
+arXiv:2104.10350</em>.
 </div>
 <div id="ref-shannon1948mathematical" class="csl-entry" role="listitem">
 Shannon, Claude E. 1948. <span>“A Mathematical Theory of
@@ -878,7 +901,7 @@ href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">https://doi.org/10.100
 <div id="ref-strubell2019energy" class="csl-entry" role="listitem">
 Strubell, Emma, Ananya Ganesh, and Andrew McCallum. 2019. <span>“Energy
 and Policy Considerations for Deep Learning in <span>NLP</span>.”</span>
-In <em>Proceedings of the 57th Annual Meeting of the Association for
+<em>Proceedings of the 57th Annual Meeting of the Association for
 Computational Linguistics</em>, 3645–50. <a
 href="https://doi.org/10.18653/v1/P19-1355">https://doi.org/10.18653/v1/P19-1355</a>.
 </div>

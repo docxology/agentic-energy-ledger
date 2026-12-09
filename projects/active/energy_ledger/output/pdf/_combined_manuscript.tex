@@ -1,10 +1,12 @@
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
-%
 \documentclass[
+  english,
 ]{article}
+\usepackage{xcolor}
 \usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -35,7 +37,6 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{xcolor}
 \usepackage{color}
 \usepackage{fancyvrb}
 \newcommand{\VerbBar}{|}
@@ -75,49 +76,84 @@
 \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
 \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
 \usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
-\makeatother
-% Scale images if necessary, so that they will not overflow the page
-% margins by default, and it is still possible to overwrite the defaults
-% using explicit options in \includegraphics[width, height, ...]{}
-\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
 % Set default figure placement to htbp
-\makeatletter
 \def\fps@figure{htbp}
 \makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{5}
-\ifLuaTeX
-\usepackage[bidi=basic]{babel}
-\else
-\usepackage[bidi=default]{babel}
-\fi
-\babelprovide[main,import]{english}
-% get rid of language-specific shorthands (see #6817):
-\let\LanguageShortHands\languageshorthands
-\def\languageshorthands#1{}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
 \usepackage[]{natbib}
 \bibliographystyle{plainnat}
-\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\makeatletter
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\captionsetup[subfigure]{margin=0.5em}
+\AtBeginDocument{%
+\renewcommand*\figurename{Figure}
+\renewcommand*\tablename{Table}
+}
+\AtBeginDocument{%
+\renewcommand*\listfigurename{List of Figures}
+\renewcommand*\listtablename{List of Tables}
+}
+\newcounter{pandoccrossref@subfigures@footnote@counter}
+\newenvironment{pandoccrossrefsubfigures}{%
+\setcounter{pandoccrossref@subfigures@footnote@counter}{0}
+\begin{figure}\centering%
+\gdef\global@pandoccrossref@subfigures@footnotes{}%
+\DeclareRobustCommand{\footnote}[1]{\footnotemark%
+\stepcounter{pandoccrossref@subfigures@footnote@counter}%
+\ifx\global@pandoccrossref@subfigures@footnotes\empty%
+\gdef\global@pandoccrossref@subfigures@footnotes{{##1}}%
+\else%
+\g@addto@macro\global@pandoccrossref@subfigures@footnotes{, {##1}}%
+\fi}}%
+{\end{figure}%
+\addtocounter{footnote}{-\value{pandoccrossref@subfigures@footnote@counter}}
+\@for\f:=\global@pandoccrossref@subfigures@footnotes\do{\stepcounter{footnote}\footnotetext{\f}}%
+\gdef\global@pandoccrossref@subfigures@footnotes{}}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
   pdftitle={An Agentic Energy and Information Ledger},
   pdfauthor={Daniel Friedman},
@@ -148,7 +184,7 @@
 \protected\def\breaktt#1{\begingroup\ttfamily\tpl_break_punct:n {#1}\endgroup}
 \ExplSyntaxOff
 \title{An Agentic Energy and Information Ledger}
-\author{Daniel Friedman\\\footnotesize{Active Inference Institute}\\\footnotesize{\href{https://orcid.org/0000-0001-6232-9096}{ORCID: 0000-0001-6232-9096}}}
+\author{Daniel Friedman\\\footnotesize{Active Inference Institute}\\\footnotesize{\href{https://orcid.org/0000-0001-6232-9096}{ORCID: 0000-0001-6232-9096}} \\ \footnotesize{DOI: \href{https://doi.org/10.5281/zenodo.25024886}{10.5281/zenodo.25024886}}}
 \date{2026-12-09}
 
 % Core mathematics
@@ -229,19 +265,21 @@
 \newpage
 
 \begin{figure}
-\hypertarget{fig:cover}{%
 \centering
-\includegraphics[width=1\textwidth,height=0.5\textheight]{../figures/cover.png}
-\caption{Cover. Title and author block, headline numbers from the run
-(requests, tokens, central energy, wall-clock, bits gained), and three
-summaries: clock time by kind of work, token share versus energy share
-by category, and the belief over the total-energy
+\includegraphics[width=1\linewidth,height=0.5\textheight,keepaspectratio,alt={Cover.
+Title, author and DOI block, headline numbers from the run (requests,
+tokens, central energy, wall-clock, bits gained, joules per bit), and
+three summaries: clock time by kind of work, token share versus energy
+share by category, and the belief over the total-energy
+decade.}]{../figures/cover.png}
+\caption{Cover. Title, author and DOI block, headline numbers from the
+run (requests, tokens, central energy, wall-clock, bits gained, joules
+per bit), and three summaries: clock time by kind of work, token share
+versus energy share by category, and the belief over the total-energy
 decade.}\label{fig:cover}
-}
 \end{figure}
 
-\hypertarget{sec:abstract}{%
-\section{Abstract}\label{sec:abstract}}
+\section{Abstract}\label{sec:abstract}
 
 Agentic research consumes tokens, tokens consume electricity, and the
 point of research is to remove uncertainty about a question. We describe
@@ -261,11 +299,13 @@ assumed per-token energy bands this is 1,174,554 J (326 Wh) central,
 with a band of 131,924 to 11,374,169 J. Asked ``what was the total
 energy of creating this repository?'' over four decade-wide bins (prior
 2.00 bits), the propagated belief has entropy 0.86 bits, a gain of 1.14
-bits, or about 1,035,057 J per bit.
+bits, or about 1,035,057 J per bit --- roughly 3.61e+26 times the
+Landauer floor at 300 K, a scale reference rather than a claim of
+thermodynamic efficiency.
 
 Clock time is recorded alongside order and progress: the session took
 136.2 minutes of wall-clock, 43.7 of them agent-active (32\%), for 213
-requests, about 380 kJ and 44.1 minutes per thousand words of manuscript
+requests, about 375 kJ and 43.5 minutes per thousand words of manuscript
 prose. Scoring four questions the work answered gives a nominal 7.1 bits
 (4.0 from measured quantities, 3.1 conditional on assumptions), an upper
 bound because the questions are correlated and their priors were set
@@ -284,8 +324,7 @@ workflows; information gain; Landauer limit
 
 \newpage
 
-\hypertarget{sec:introduction}{%
-\section{Introduction}\label{sec:introduction}}
+\section{Introduction}\label{sec:introduction}
 
 Two bodies of work rarely meet. Energy studies of machine learning
 estimate the cost of training and serving models
@@ -296,8 +335,7 @@ the other. We ask a single accounting question of any such project:
 \emph{how many joules did it take to remove how many bits of uncertainty
 about what?}
 
-\hypertarget{sec:contributions}{%
-\subsection{Contributions}\label{sec:contributions}}
+\subsection{Contributions}\label{sec:contributions}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -322,8 +360,7 @@ about what?}
   (the Results section).
 \end{enumerate}
 
-\hypertarget{sec:noclaims}{%
-\subsection{What this paper does not claim}\label{sec:noclaims}}
+\subsection{What this paper does not claim}\label{sec:noclaims}
 
 It does not claim to know the energy per token of any hosted model. It
 does not claim that the bits gained about the creation-energy question
@@ -339,11 +376,9 @@ to that template.
 
 \newpage
 
-\hypertarget{sec:methodology}{%
-\section{Methodology}\label{sec:methodology}}
+\section{Methodology}\label{sec:methodology}
 
-\hypertarget{sec:tokens}{%
-\subsection{Tokens}\label{sec:tokens}}
+\subsection{Tokens}\label{sec:tokens}
 
 For each model request the ledger records the provider's own usage
 fields: uncached input \(n_{\mathrm{in}}\), cache-write
@@ -357,14 +392,11 @@ window \([t_{\mathrm{start}}, t_{\mathrm{end}})\); others are reported
 as unattributed rather than guessed. Committed usage data contains
 identifiers, models, times and counts only, never prompt text.
 
-\hypertarget{sec:energy}{%
-\subsection{Energy}\label{sec:energy}}
+\subsection{Energy}\label{sec:energy}
 
 Energy of a request on model \(m\) is
 
-\[
-E = \mathrm{PUE}\sum_{c\in\{\mathrm{in},\mathrm{cw},\mathrm{cr},\mathrm{out}\}} n_c\, \epsilon_{m,c}
-\]
+\[E = \mathrm{PUE}\sum_{c\in\{\mathrm{in},\mathrm{cw},\mathrm{cr},\mathrm{out}\}} n_c\, \epsilon_{m,c}\]
 
 where \(\epsilon_{m,c}\) is joules per token for category \(c\). Each
 \(\epsilon_{m,c}\) and PUE is a band \([\ell, \bar{x}, h]\). Bands
@@ -380,8 +412,7 @@ the best available meter: an external wall meter, GPU board power, RAPL,
 or, weakest, CPU-seconds times an assumed wattage; the method is
 recorded per step.
 
-\hypertarget{sec:information}{%
-\subsection{Information}\label{sec:information}}
+\subsection{Information}\label{sec:information}
 
 A question has mutually exclusive hypotheses and a prior \(p_0\). A
 belief \(p\) has entropy \(H(p) = -\sum_h p_h \log_2 p_h\)
@@ -390,17 +421,14 @@ It is cheap but gameable: moving belief to near-certainty lowers entropy
 whether or not the belief is right. When the question resolves to truth
 \(h^\ast\) we use the log score gain
 
-\[
-\Delta_{\log} = \log_2 \frac{p(h^\ast)}{p_0(h^\ast)}
-\]
+\[\Delta_{\log} = \log_2 \frac{p(h^\ast)}{p_0(h^\ast)}\]
 
 a strictly proper rule \citep{good1952rational, gneiting2007strictly}:
 confident wrong beliefs lose bits. For the creation-energy question no
 ground truth for hosted-model energy exists, so only entropy reduction
 is available and is conditional on the declared bands.
 
-\hypertarget{sec:clock}{%
-\subsection{Clock time}\label{sec:clock}}
+\subsection{Clock time}\label{sec:clock}
 
 A request's latency is not in the usage record, but each request is
 issued when the previous turn's tools finish. The gap between
@@ -414,8 +442,7 @@ so cost can be summed by kind. Dividing central energy by active time
 gives a model-implied mean power, which is a consistency check on the
 assumed coefficients and not a measurement.
 
-\hypertarget{sec:portfolio}{%
-\subsection{Questions and their bits}\label{sec:portfolio}}
+\subsection{Questions and their bits}\label{sec:portfolio}
 
 A single question undervalues the work, so four are scored.
 \emph{Measured} questions (cache-read share of tokens, session
@@ -431,8 +458,7 @@ question's bits are capped at \(\log_2\) of its bin count. Bits are
 summed only as a nominal total: outcomes are correlated (energy depends
 on tokens), so the sum is an upper bound.
 
-\hypertarget{sec:voi}{%
-\subsection{Value of information}\label{sec:voi}}
+\subsection{Value of information}\label{sec:voi}
 
 Total joules are PUE times the sum over tier and category of tokens
 times a coefficient. Revealing one coefficient exactly, drawn from its
@@ -441,8 +467,7 @@ entropy, averaged over the revealed value, is the expected value of
 perfect information in bits. It ranks which coefficient a local
 calibration should pin down first.
 
-\hypertarget{sec:units}{%
-\subsection{Everyday units}\label{sec:units}}
+\subsection{Everyday units}\label{sec:units}
 
 Total joules are also divided by round reference values (gasoline gallon
 equivalent, phone, laptop and electric-car batteries, a boiled litre of
@@ -451,8 +476,7 @@ scale is intuitive. The constants are declared in one source file and
 quoted with their basis in the results table; they compare energy
 content only.
 
-\hypertarget{sec:landauer}{%
-\subsection{Joules per bit and the physical floor}\label{sec:landauer}}
+\subsection{Joules per bit and the physical floor}\label{sec:landauer}
 
 Total joules (model plus local) divided by bits gained gives joules per
 bit. Erasing one bit at temperature \(T\) costs at least \(k_B T \ln 2\)
@@ -461,8 +485,7 @@ at 300 K. We report the ratio of observed joules per bit to that floor
 to make the gap visible; it is a scale reference, not a claim that
 inference operates near it.
 
-\hypertarget{sec:integrity}{%
-\subsection{Integrity}\label{sec:integrity}}
+\subsection{Integrity}\label{sec:integrity}
 
 Ledger events are JSON lines, each carrying the SHA-256 of its
 predecessor and its own body. Verification and reporting refuse an
@@ -471,17 +494,15 @@ that what was logged is true.
 
 \newpage
 
-\hypertarget{sec:results}{%
 \section{Results: the ledger accounts for its own
-creation}\label{sec:results}}
+creation}\label{sec:results}
 
 \textbf{Question.} What was the total energy, in joules, of the agentic
 work that created this repository? \textbf{Hypotheses} are four decade
 bins of total joules (below 10 kJ, 10 to 100 kJ, 100 kJ to 1 MJ, above 1
 MJ). \textbf{Prior} is uniform (2.00 bits).
 
-\hypertarget{sec:res_tokens}{%
-\subsection{Tokens}\label{sec:res_tokens}}
+\subsection{Tokens}\label{sec:res_tokens}
 
 The creation session spanned 136 minutes and made 213 deduplicated
 requests across 16 attributed steps on \breaktt{claude-sonnet-5-5}.
@@ -524,26 +545,27 @@ output (of which thinking: 58,249) & 220,517 & 0.4\% & 45.1\% \\
 \end{longtable}
 
 \begin{figure}
-\hypertarget{fig:token_energy_share}{%
 \centering
-\includegraphics[width=0.95\textwidth,height=0.5\textheight]{../figures/token_energy_share.png}
+\includegraphics[width=0.95\linewidth,height=0.5\textheight,keepaspectratio,alt={Token
+share versus central-energy share by category. Cache reads dominate the
+token count; how much they matter for energy is set by the assumed
+coefficients.}]{../figures/token_energy_share.png}
 \caption{Token share versus central-energy share by category. Cache
 reads dominate the token count; how much they matter for energy is set
 by the assumed coefficients.}\label{fig:token_energy_share}
-}
 \end{figure}
 
 Per step, the same counts are:
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2906}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0598}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0769}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1026}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1197}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0855}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0940}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1709}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.2906}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0598}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0769}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1026}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1197}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0855}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0940}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1709}}@{}}
 \caption{Tokens and energy by step. Step windows are assigned after the
 fact and are judgment calls.}\tabularnewline
 \toprule\noalign{}
@@ -628,8 +650,7 @@ to 262,097 \\
 252,334 & 27,725 to 2,527,641 \\
 \end{longtable}
 
-\hypertarget{sec:res_energy}{%
-\subsection{Energy}\label{sec:res_energy}}
+\subsection{Energy}\label{sec:res_energy}
 
 Under the assumed bands the interval total is 131,924 to 11,374,169 J,
 central 1,174,554 J (36.6 to 3,159 Wh, central 326 Wh). Monte-Carlo
@@ -638,17 +659,17 @@ median 1,776,990 J. Local compute added 700 J (method:
 cpu-time-estimate), which is negligible beside the model-side estimate.
 
 \begin{figure}
-\hypertarget{fig:step_energy}{%
 \centering
-\includegraphics[width=1\textwidth,height=0.5\textheight]{../figures/step_energy.png}
+\includegraphics[width=1\linewidth,height=0.5\textheight,keepaspectratio,alt={Energy
+by step. Left: central estimate stacked by token category. Right: the
+assumed band on a log axis, central as a
+dot.}]{../figures/step_energy.png}
 \caption{Energy by step. Left: central estimate stacked by token
 category. Right: the assumed band on a log axis, central as a
 dot.}\label{fig:step_energy}
-}
 \end{figure}
 
-\hypertarget{sec:res_compare}{%
-\subsection{Everyday comparisons}\label{sec:res_compare}}
+\subsection{Everyday comparisons}\label{sec:res_compare}
 
 Joules are hard to feel, so the central estimate is also expressed in
 familiar units. It equals 9.7 thousandths of a US gallon of gasoline,
@@ -659,12 +680,12 @@ about two orders of magnitude, so these are scale references and not
 precise equivalents.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3000}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3500}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0833}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0833}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0833}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0833}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0833}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0833}}@{}}
 \caption{The creation expressed in everyday units. Unit values are round
 public reference figures, declared in the source; the band is the
 assumed low-to-high energy range.}\tabularnewline
@@ -723,12 +744,12 @@ electric-car battery pack & 2.16e+08 & about 60 kWh & 6.1e-04 & 0.005 &
 \end{longtable}
 
 \begin{figure}
-\hypertarget{fig:comparison}{%
 \centering
-\includegraphics[width=0.9\textwidth,height=0.5\textheight]{../figures/comparison.png}
+\includegraphics[width=0.9\linewidth,height=0.5\textheight,keepaspectratio,alt={The
+creation in everyday units on a log axis, with the assumed
+band.}]{../figures/comparison.png}
 \caption{The creation in everyday units on a log axis, with the assumed
 band.}\label{fig:comparison}
-}
 \end{figure}
 
 Gasoline is a useful anchor because it carries chemical, not delivered,
@@ -736,8 +757,7 @@ energy: burning a gallon in a car delivers a fraction of its content as
 motion, whereas the ledger's joules are electricity at the datacenter
 boundary. The comparison is of energy content only.
 
-\hypertarget{sec:res_clock}{%
-\subsection{Clock time and resources}\label{sec:res_clock}}
+\subsection{Clock time and resources}\label{sec:res_clock}
 
 The session took \textbf{136.2 minutes} of wall-clock. At the default
 threshold 43.7 minutes (32\%) were agent-active; the active fraction is
@@ -745,23 +765,25 @@ threshold 43.7 minutes (32\%) were agent-active; the active fraction is
 time implies a mean power of 448 W, a model-implied figure.
 
 \begin{figure}
-\hypertarget{fig:timeline}{%
 \centering
-\includegraphics[width=1\textwidth,height=0.5\textheight]{../figures/timeline.png}
+\includegraphics[width=1\linewidth,height=0.5\textheight,keepaspectratio,alt={Creation
+on the clock. Top: steps on UTC clock time coloured by kind, one tick
+per model request, with wall-clock, active share and request count.
+Bottom: cumulative central energy with the assumed
+band.}]{../figures/timeline.png}
 \caption{Creation on the clock. Top: steps on UTC clock time coloured by
 kind, one tick per model request, with wall-clock, active share and
 request count. Bottom: cumulative central energy with the assumed
 band.}\label{fig:timeline}
-}
 \end{figure}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.4048}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1190}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1071}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0833}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.4048}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1190}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1071}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0833}}@{}}
 \caption{Clock time per step. Active time uses the default idle
 threshold; the remainder of each step is unobserved or
 waiting.}\tabularnewline
@@ -854,23 +876,22 @@ manuscript & 106.3 & 22.8 & 500 & 43\% \\
 \end{longtable}
 
 \begin{figure}
-\hypertarget{fig:resources}{%
 \centering
-\includegraphics[width=1\textwidth,height=0.5\textheight]{../figures/resources.png}
+\includegraphics[width=1\linewidth,height=0.5\textheight,keepaspectratio,alt={Resources
+by kind of work: wall-clock and active minutes, central energy, and
+model-implied mean power.}]{../figures/resources.png}
 \caption{Resources by kind of work: wall-clock and active minutes,
 central energy, and model-implied mean power.}\label{fig:resources}
-}
 \end{figure}
 
 \textbf{Cost of a manuscript.} Steps tagged manuscript took 106.3
 minutes and 500 kJ (43\% of the total). That is a lower bound for
 producing the manuscript, since it depends on the software, analysis and
 operations around it; the whole-project figures are the upper bound. The
-numbered sections hold 3,089 words of prose, so the whole project cost
-380 kJ and 44.1 minutes per thousand words, or 16,066 tokens per word.
+numbered sections hold 3,133 words of prose, so the whole project cost
+375 kJ and 43.5 minutes per thousand words, or 15,840 tokens per word.
 
-\hypertarget{sec:res_info}{%
-\subsection{Information}\label{sec:res_info}}
+\subsection{Information}\label{sec:res_info}
 
 Binning the Monte-Carlo draws gives the posterior in the posterior
 figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.287 for 100 kJ to 1
@@ -878,14 +899,39 @@ MJ and 0.713 above 1 MJ. Entropy falls from 2.00 to 0.86 bits, a gain of
 \textbf{1.14 bits}. This gives \textbf{1,035,057 J per bit} (band
 116,804 to 10,017,954), about 3.61e+26 times the Landauer floor.
 
+\begin{longtable}[]{@{}lr@{}}
+\caption{Energy per bit of uncertainty reduced. The first five rows use
+the energy-decade question; the last uses the nominal four-question
+portfolio and is an upper bound.}\tabularnewline
+\toprule\noalign{}
+q\allowbreak{}u\allowbreak{}a\allowbreak{}n\allowbreak{}t\allowbreak{}i\allowbreak{}t\allowbreak{}y
+& v\allowbreak{}a\allowbreak{}l\allowbreak{}u\allowbreak{}e \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+q\allowbreak{}u\allowbreak{}a\allowbreak{}n\allowbreak{}t\allowbreak{}i\allowbreak{}t\allowbreak{}y
+& v\allowbreak{}a\allowbreak{}l\allowbreak{}u\allowbreak{}e \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+bits gained about the energy decade & 1.14 bits \\
+energy per bit (central) & 1,035,057 J/bit \\
+energy per bit (band) & 116,804 to 10,017,954 J/bit \\
+Landauer floor at 300 K & 2.871e-21 J/bit \\
+observed / Landauer floor & 3.61e+26 \\
+bits per megajoule (nominal portfolio) & 6.1 \\
+\end{longtable}
+
 \begin{figure}
-\hypertarget{fig:posterior}{%
 \centering
-\includegraphics[width=1\textwidth,height=0.5\textheight]{../figures/posterior.png}
+\includegraphics[width=1\linewidth,height=0.5\textheight,keepaspectratio,alt={Left:
+Monte-Carlo distribution of total energy with decade edges, median and
+95\% interval. Right: prior and posterior belief over the energy
+decade.}]{../figures/posterior.png}
 \caption{Left: Monte-Carlo distribution of total energy with decade
 edges, median and 95\% interval. Right: prior and posterior belief over
 the energy decade.}\label{fig:posterior}
-}
 \end{figure}
 
 A secondary question asks whether output tokens account for more than
@@ -895,15 +941,14 @@ output coefficients, which the assumed bands do not pin down. Only
 measurement narrows it, as described in the local-LLM calibration
 section.
 
-\hypertarget{sec:res_worth}{%
-\subsection{What the work is worth in bits}\label{sec:res_worth}}
+\subsection{What the work is worth in bits}\label{sec:res_worth}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0610}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.4634}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2927}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0854}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0976}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0610}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4634}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2927}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0854}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0976}}@{}}
 \caption{Questions scored in bits. Measured questions use the log score;
 conditional ones use entropy reduction.}\tabularnewline
 \toprule\noalign{}
@@ -944,12 +989,13 @@ Q4 & Agent-active fraction of wall-clock & assumption-conditional & 4 &
 \end{longtable}
 
 \begin{figure}
-\hypertarget{fig:portfolio}{%
 \centering
-\includegraphics[width=0.9\textwidth,height=0.5\textheight]{../figures/portfolio.png}
+\includegraphics[width=0.9\linewidth,height=0.5\textheight,keepaspectratio,alt={Bits
+per question against each question's ceiling. Measured and
+assumption-conditional bits are separate
+classes.}]{../figures/portfolio.png}
 \caption{Bits per question against each question's ceiling. Measured and
 assumption-conditional bits are separate classes.}\label{fig:portfolio}
-}
 \end{figure}
 
 The nominal total is 7.1 bits, 4.0 measured and 3.1 conditional, an
@@ -967,16 +1013,14 @@ coefficients together 0.01. A local calibration should therefore target
 those two coefficients first.
 
 \begin{figure}
-\hypertarget{fig:voi}{%
 \centering
-\includegraphics[width=0.75\textwidth,height=0.5\textheight]{../figures/voi.png}
+\includegraphics[width=0.75\linewidth,height=0.5\textheight,keepaspectratio,alt={Expected
+bits added by learning each coefficient exactly.}]{../figures/voi.png}
 \caption{Expected bits added by learning each coefficient
 exactly.}\label{fig:voi}
-}
 \end{figure}
 
-\hypertarget{sec:reading}{%
-\subsection{Reading the result}\label{sec:reading}}
+\subsection{Reading the result}\label{sec:reading}
 
 The posterior mass is a statement about our \emph{assumptions}.
 Narrowing the coefficient bands, not collecting more tokens, is what
@@ -986,8 +1030,7 @@ part of the decade question open.
 
 \newpage
 
-\hypertarget{sec:local}{%
-\section{Local-LLM calibration protocol}\label{sec:local}}
+\section{Local-LLM calibration protocol}\label{sec:local}
 
 Hosted-model energy is unpublished, but a local open-weights model can
 be metered. The \texttt{energy\_ledger} package implements the following
@@ -1031,8 +1074,7 @@ protocol against the Ollama HTTP API \citep{ollama_api}.
   declared scale band; it is never applied by default.
 \end{enumerate}
 
-\hypertarget{sec:verified}{%
-\subsection{What was verified, and what was not}\label{sec:verified}}
+\subsection{What was verified, and what was not}\label{sec:verified}
 
 The tests run a real loopback server speaking the Ollama protocol whose
 work takes wall time proportional to token counts, with a real power
@@ -1045,8 +1087,7 @@ absent. No measured joules-per-token figure from real hardware appears
 in this paper. Running \breaktt{scripts/calibrate\_local\_llm.py} on the
 user's machine produces one.
 
-\hypertarget{sec:transfer}{%
-\subsection{Transfer limits}\label{sec:transfer}}
+\subsection{Transfer limits}\label{sec:transfer}
 
 Even a good local measurement bounds hosted energy only through
 assumptions about parameter count, batching, quantisation and hardware.
@@ -1057,8 +1098,7 @@ only with a declared scale band.
 
 \newpage
 
-\hypertarget{sec:limits}{%
-\section{Limitations and threats to validity}\label{sec:limits}}
+\section{Limitations and threats to validity}\label{sec:limits}
 
 \begin{itemize}
 \tightlist
@@ -1112,8 +1152,7 @@ only with a declared scale band.
 
 \newpage
 
-\hypertarget{sec:reproducibility}{%
-\section{Reproducibility}\label{sec:reproducibility}}
+\section{Reproducibility}\label{sec:reproducibility}
 
 All numbers in the Results section are produced by
 \breaktt{scripts/creation\_analysis.py} from committed, prompt-free usage
