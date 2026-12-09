@@ -72,7 +72,7 @@ The PDF is written to `projects/active/energy_ledger/output/pdf/energy_ledger_co
 | [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), [`codemeta.json`](projects/active/energy_ledger/codemeta.json) | Citation and archival metadata |
 | [`RELEASE.md`](RELEASE.md), [`CHANGELOG.md`](CHANGELOG.md) | Release record and history |
 
-The method is standalone: the library has no dependency on the template, and `pip install -e projects/active/energy_ledger` installs it with only NumPy and Matplotlib. See [`STANDALONE.md`](projects/active/energy_ledger/STANDALONE.md).
+The method is standalone: the library has no dependency on the template, and `pip install -e projects/active/energy_ledger` installs it with NumPy, Matplotlib and PyYAML. See [`STANDALONE.md`](projects/active/energy_ledger/STANDALONE.md).
 
 ## Use the library and CLI
 

@@ -4,7 +4,7 @@
 
 Per-step accounting of **agentic tokens (by model)**, **energy in joules with low/central/high uncertainty bands**, **wall-clock time**, and **bits of uncertainty reduced** about a stated question. Its first measurement is its own creation ([manuscript](manuscript/), [rendered PDF](output/pdf/energy_ledger_combined.pdf)).
 
-The library is standalone: it needs NumPy and Matplotlib, not the vendored template. The template is used only by the repository-level render/validate pipeline.
+The library is standalone: it needs NumPy, Matplotlib and PyYAML, not the vendored template. The template is used only by the repository-level render/validate pipeline.
 
 | What | Where |
 |---|---|
