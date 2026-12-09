@@ -139,6 +139,9 @@ projects/*
 # it so ONLY the canonical exemplars below are ever tracked. Anything else
 # dropped into projects/templates/ stays ignored (fail-closed).
 !projects/templates/
+# energy_ledger is this standalone repo's own project (private repository; see STANDALONE.md).
+!projects/active/
+!projects/active/energy_ledger/
 projects/templates/*
 !projects/templates/AGENTS.md
 !projects/templates/DESIGN.md
@@ -522,3 +525,12 @@ _agent_erg_archive_*/
 
 # Local-only workspace trees (never tracked)
 Local/
+
+# Runtime pipeline state is local-only (rebuild with the pipeline stages)
+projects/active/energy_ledger/output/.pipeline/
+projects/active/energy_ledger/output/pdf/_combined_manuscript.aux
+projects/active/energy_ledger/output/pdf/_combined_manuscript.bbl
+projects/active/energy_ledger/output/pdf/_combined_manuscript.blg
+projects/active/energy_ledger/output/pdf/_combined_manuscript.log
+projects/active/energy_ledger/output/pdf/_combined_manuscript.toc
+projects/active/energy_ledger/output/pdf/_latex_stdout.log

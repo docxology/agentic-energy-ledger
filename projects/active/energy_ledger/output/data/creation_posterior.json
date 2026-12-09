@@ -1,0 +1,95 @@
+{
+  "prior": {
+    "<10 kJ": 0.25,
+    "10-100 kJ": 0.25,
+    "100 kJ-1 MJ": 0.25,
+    ">1 MJ": 0.25
+  },
+  "posterior": {
+    "<10 kJ": 0.0,
+    "10-100 kJ": 0.0,
+    "100 kJ-1 MJ": 0.2868,
+    ">1 MJ": 0.7132
+  },
+  "bits_gained": 1.1354483585604032,
+  "p_output_dominated": 0.36415,
+  "percentiles_J": {
+    "p2.5": 294683.67842152715,
+    "p50": 1776989.8012213188,
+    "p97.5": 6738859.918040998
+  },
+  "questions": {
+    "Q1": {
+      "basis": "assumption-conditional",
+      "bits": 1.1354483585604032,
+      "posterior": {
+        "<10 kJ": 0.0,
+        "10-100 kJ": 0.0,
+        "100 kJ-1 MJ": 0.2868,
+        ">1 MJ": 0.7132
+      }
+    },
+    "Q2": {
+      "basis": "measured",
+      "bits": 2.0,
+      "posterior": {
+        "<50%": 0.0,
+        "50-80%": 0.0,
+        "80-95%": 0.0,
+        ">95%": 1.0
+      }
+    },
+    "Q3": {
+      "basis": "measured",
+      "bits": 2.0,
+      "posterior": {
+        "<15 min": 0.0,
+        "15-60 min": 0.0,
+        "60-240 min": 1.0,
+        ">240 min": 0.0
+      }
+    },
+    "Q4": {
+      "basis": "assumption-conditional",
+      "bits": 2.0,
+      "posterior": {
+        "<25%": 0.0,
+        "25-50%": 1.0,
+        "50-75%": 0.0,
+        ">75%": 0.0
+      }
+    }
+  },
+  "nominal": {
+    "measured_bits": 4.0,
+    "conditional_bits": 3.135448358560403,
+    "nominal_total_bits": 7.135448358560403
+  },
+  "evpi_bits": {
+    "sonnet/cache_read": 0.2611160171597071,
+    "sonnet/output": 0.14421966070472036,
+    "pue": 0.008209396144277736,
+    "sonnet/input": 0.0,
+    "sonnet/cache_write": 0.0
+  },
+  "timing_by_threshold": {
+    "60.0": {
+      "wall_s": 8172.31299996376,
+      "active_s": 2088.350000858307,
+      "waiting_s": 5416.4699993133545,
+      "active_fraction": 0.25553964965213244
+    },
+    "120.0": {
+      "wall_s": 8172.31299996376,
+      "active_s": 2623.6420006752014,
+      "waiting_s": 4881.17799949646,
+      "active_fraction": 0.32104032245055175
+    },
+    "300.0": {
+      "wall_s": 8172.31299996376,
+      "active_s": 3396.0240004062653,
+      "waiting_s": 4108.795999765396,
+      "active_fraction": 0.4155523657037273
+    }
+  }
+}

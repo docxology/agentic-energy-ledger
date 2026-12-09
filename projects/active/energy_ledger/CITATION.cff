@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata from this file.
+title: "An Agentic Energy and Information Ledger"
+type: software
+version: 0.1.0
+date-released: '2026-12-09'
+license: Apache-2.0
+abstract: >-
+  Joins provider-reported tokens by model, energy in joules with low/central/high bands, wall-clock time, and bits of uncertainty reduced about a stated question, per step. Applied first to its own creation. Hosted-model energy rests on assumed coefficients; a local-LLM calibration protocol is implemented and tested but not yet run on physical hardware.
+authors:
+  - family-names: Friedman
+    given-names: Daniel
+    orcid: https://orcid.org/0000-0001-6232-9096
+    affiliation: Active Inference Institute
+repository-code: https://github.com/docxology/agentic-energy-ledger
+keywords:
+  - energy accounting
+  - large language models
+  - agentic workflows
+  - information gain
+  - Landauer limit
