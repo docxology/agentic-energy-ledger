@@ -10,6 +10,8 @@ abstract: >-
 authors:
   - family-names: Friedman
     given-names: Daniel
+    orcid: https://orcid.org/0000-0001-6232-9096
+    affiliation: Active Inference Institute
 repository-code: https://github.com/docxology/agentic-energy-ledger
 keywords:
   - energy accounting

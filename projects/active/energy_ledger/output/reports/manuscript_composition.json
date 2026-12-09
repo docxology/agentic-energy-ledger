@@ -1,16 +1,16 @@
 {
   "algorithm": "web-renderer-source-context-v2",
-  "binding_sha256": "a61630bb7ab90606491f5cd280e08a79ebde430025150f79e03fba690e0d32a6",
+  "binding_sha256": "f2dc451764bb902231b96147776f262349bd01efbdd667918b1add907916a7b7",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "b5f706e1159f77273a1ea201864bd2c974f61272b34b2a9ac2fa483086af01bd",
-  "combined_size_bytes": 29118,
+  "combined_sha256": "90c071aed578cc3a1580906dd51bfdc7d1854c82e23feb9ab9b025a84b92936e",
+  "combined_size_bytes": 29126,
   "input_root_kind": "hydrated",
   "ordered_inputs": [
     {
       "ordinal": 1,
       "path": "output/manuscript/00_abstract.md",
-      "sha256": "ecb532080764488dc650b9edecad6232da87ac4c60c1334e74e6d882cb9c3f8a",
-      "size_bytes": 2466
+      "sha256": "979a61a2fdf23868fa3938ef3146ce9e0708efbc3742df7bea0a992086f3bc4b",
+      "size_bytes": 2467
     },
     {
       "ordinal": 2,
@@ -27,8 +27,8 @@
     {
       "ordinal": 4,
       "path": "output/manuscript/03_results.md",
-      "sha256": "2f610a634348781501334fecf3c4f680a398cc1f0f0bfafd18064cfc6483f94b",
-      "size_bytes": 11263
+      "sha256": "7b7395e4f7924c478ce76f1df6f50bbbc1f9564b763b45749799bcccc64df63c",
+      "size_bytes": 11270
     },
     {
       "ordinal": 5,
@@ -55,7 +55,7 @@
       "size_bytes": 48
     }
   ],
-  "ordered_inputs_sha256": "30fb5e563a89c5e5b8c6396cf0399fb044f92163d80be7df919a4762ef02ea18",
+  "ordered_inputs_sha256": "9d8463dde95162027a7d29c10100340eb83588669a02be0db89cf12e9a1c74b2",
   "project": "active/energy_ledger",
   "schema_version": "template-manuscript-composition-v1"
 }

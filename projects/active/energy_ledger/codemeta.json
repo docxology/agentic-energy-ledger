@@ -10,8 +10,13 @@
   "author": [
     {
       "@type": "Person",
+      "@id": "https://orcid.org/0000-0001-6232-9096",
       "givenName": "Daniel",
-      "familyName": "Friedman"
+      "familyName": "Friedman",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Active Inference Institute"
+      }
     }
   ],
   "keywords": [

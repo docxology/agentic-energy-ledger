@@ -4,7 +4,9 @@
   "description": "Joins provider-reported tokens by model, energy in joules with low/central/high bands, wall-clock time, and bits of uncertainty reduced about a stated question, per step. Applied first to its own creation. Hosted-model energy rests on assumed coefficients; a local-LLM calibration protocol is implemented and tested but not yet run on physical hardware.",
   "creators": [
     {
-      "name": "Friedman, Daniel"
+      "name": "Friedman, Daniel",
+      "affiliation": "Active Inference Institute",
+      "orcid": "0000-0001-6232-9096"
     }
   ],
   "license": "apache-2.0",
