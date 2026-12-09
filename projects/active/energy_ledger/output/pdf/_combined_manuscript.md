@@ -1,10 +1,12 @@
+![Cover. Title and author block, headline numbers from the run (requests, tokens, central energy, wall-clock, bits gained), and three summaries: clock time by kind of work, token share versus energy share by category, and the belief over the total-energy decade.](../figures/cover.png){#fig:cover width=100%}
+
 # Abstract {#sec:abstract}
 
 Agentic research consumes tokens, tokens consume electricity, and the point of research is to remove uncertainty about a question. We describe a ledger that joins these three quantities per step: provider-reported tokens by model (input, cache-write, cache-read, output), energy in joules with explicit low/central/high uncertainty bands, and bits of uncertainty reduced about a stated question, scored both by entropy reduction and, when ground truth exists, by a proper log score [@good1952rational; @gneiting2007strictly]. The ledger reports joules per bit and its ratio to the Landauer limit $k_B T \ln 2$ [@landauer1961irreversibility].
 
-The first measurement is the ledger's own creation. 168 model requests on `claude-sonnet-5-5` used 338 uncached input, 426,923 cache-write, 39,493,394 cache-read and 191,138 output tokens. Under assumed per-token energy bands this is 983,923 J (273 Wh) central, with a band of 111,218 to 9,431,971 J. Asked "what was the total energy of creating this repository?" over four decade-wide bins (prior 2.00 bits), the propagated belief has entropy 0.93 bits, a gain of 1.07 bits, or about 921,812 J per bit.
+The first measurement is the ledger's own creation. 197 model requests on `claude-sonnet-5-5` used 400 uncached input, 457,782 cache-write, 45,304,886 cache-read and 203,938 output tokens. Under assumed per-token energy bands this is 1,088,092 J (302 Wh) central, with a band of 122,175 to 10,542,076 J. Asked "what was the total energy of creating this repository?" over four decade-wide bins (prior 2.00 bits), the propagated belief has entropy 0.90 bits, a gain of 1.10 bits, or about 987,829 J per bit.
 
-Clock time is recorded alongside order and progress: the session took 47.4 minutes of wall-clock, 36.2 of them agent-active (77%), for 168 requests, about 348 kJ and 16.7 minutes per thousand words of manuscript prose. Scoring four questions the work answered gives a nominal 6.1 bits (4.0 from measured quantities, 2.1 conditional on assumptions), an upper bound because the questions are correlated and their priors were set after the fact.
+Clock time is recorded alongside order and progress: the session took 69.5 minutes of wall-clock, 41.2 of them agent-active (59%), for 197 requests, about 378 kJ and 24.2 minutes per thousand words of manuscript prose. Scoring four questions the work answered gives a nominal 6.2 bits (4.0 from measured quantities, 2.2 conditional on assumptions), an upper bound because the questions are correlated and their priors were set after the fact.
 
 Because providers publish no per-token energy, the ledger also measures local open-weights inference through the Ollama API with idle-baseline subtraction and a regression for prefill and decode joules per token. That calibration protocol is implemented and tested against a real loopback server but **has not yet been run on physical hardware**; every energy figure here is therefore conditional on assumed coefficients.
 
@@ -101,15 +103,15 @@ Ledger events are JSON lines, each carrying the SHA-256 of its predecessor and i
 
 ## Tokens {#sec:res_tokens}
 
-The creation session spanned 47 minutes and made 168 deduplicated requests across 16 attributed steps on `claude-sonnet-5-5`. Advisor models configured for the session: `claude-opus-5-5`; their tokens are not reported in the transcript usage and are **not counted**, so all totals are lower bounds.
+The creation session spanned 70 minutes and made 197 deduplicated requests across 16 attributed steps on `claude-sonnet-5-5`. Advisor models configured for the session: `claude-opus-5-5`; their tokens are not reported in the transcript usage and are **not counted**, so all totals are lower bounds.
 
 | category | tokens | share of tokens | share of central energy |
 |---|---:|---:|---:|
-| uncached input | 338 | 0.0% | 0.0% |
-| cache write | 426,923 | 1.1% | 5.2% |
-| cache read | 39,493,394 | 98.5% | 48.2% |
-| output (of which thinking: 52,441) | 191,138 | 0.5% | 46.6% |
-| **all categories** | **40,111,793** | | |
+| uncached input | 400 | 0.0% | 0.0% |
+| cache write | 457,782 | 1.0% | 5.0% |
+| cache read | 45,304,886 | 98.6% | 50.0% |
+| output (of which thinking: 54,450) | 203,938 | 0.4% | 45.0% |
+| **all categories** | **45,967,006** | | |
 
 : Provider-reported tokens for the creation session, and each category's share of tokens and of central energy.
 
@@ -134,13 +136,13 @@ Per step, the same counts are:
 | 13-trim-ci-docs-and-final-refresh | 8 | 15 | 12,948 | 2,454,976 | 8,314 | 50,969 | 5,587 to 512,401 |
 | 14-visuals-authorship-cleanup | 25 | 52 | 44,308 | 8,313,963 | 27,435 | 170,935 | 18,687 to 1,725,159 |
 | 15-clock-time-and-information-methods | 13 | 28 | 104,542 | 3,075,050 | 25,173 | 109,864 | 12,840 to 995,707 |
-| 16-manuscript-final-render | 14 | 27 | 22,488 | 2,438,796 | 12,390 | 61,703 | 7,019 to 585,442 |
+| 16-manuscript-final-render | 43 | 89 | 53,347 | 8,250,288 | 25,190 | 165,872 | 17,976 to 1,695,547 |
 
 : Tokens and energy by step. Step windows are assigned after the fact and are judgment calls.
 
 ## Energy {#sec:res_energy}
 
-Under the assumed bands the interval total is 111,218 to 9,431,971 J, central 983,923 J (30.9 to 2,620 Wh, central 273 Wh). Monte-Carlo draws (20,000) give a 95% interval of 249,303 to 5,534,141 J with median 1,497,751 J. Local compute added 700 J (method: cpu-time-estimate), which is negligible beside the model-side estimate.
+Under the assumed bands the interval total is 122,175 to 10,542,076 J, central 1,088,092 J (33.9 to 2,928 Wh, central 302 Wh). Monte-Carlo draws (20,000) give a 95% interval of 272,952 to 6,241,774 J with median 1,647,245 J. Local compute added 700 J (method: cpu-time-estimate), which is negligible beside the model-side estimate.
 
 ![Energy by step. Left: central estimate stacked by token category. Right: the assumed band on a log axis, central as a dot.](../figures/step_energy.png){#fig:step_energy width=100%}
 
@@ -148,7 +150,7 @@ Under the assumed bands the interval total is 111,218 to 9,431,971 J, central 98
 
 ## Clock time and resources {#sec:res_clock}
 
-The session took **47.4 minutes** of wall-clock. At the default threshold 36.2 minutes (77%) were agent-active; the active fraction is 64% at the 60 s threshold and 77% at 300 s. Central energy over active time implies a mean power of 453 W, a model-implied figure.
+The session took **69.5 minutes** of wall-clock. At the default threshold 41.2 minutes (59%) were agent-active; the active fraction is 48% at the 60 s threshold and 67% at 300 s. Central energy over active time implies a mean power of 440 W, a model-implied figure.
 
 ![Creation on the clock. Top: steps on UTC clock time coloured by kind, one tick per model request, with wall-clock, active share and request count. Bottom: cumulative central energy with the assumed band.](../figures/timeline.png){#fig:timeline width=100%}
 
@@ -169,36 +171,36 @@ The session took **47.4 minutes** of wall-clock. At the default threshold 36.2 m
 | 13-trim-ci-docs-and-final-refresh | ops | 2.2 | 1.9 | 86% | 8 |
 | 14-visuals-authorship-cleanup | manuscript | 8.8 | 8.3 | 94% | 25 |
 | 15-clock-time-and-information-methods | software | 5.8 | 4.2 | 73% | 13 |
-| 16-manuscript-final-render | manuscript | 4.5 | 4.4 | 99% | 14 |
+| 16-manuscript-final-render | manuscript | 26.7 | 9.4 | 35% | 43 |
 
 : Clock time per step. Active time uses the default idle threshold; the remainder of each step is unobserved or waiting.
 
 | kind | wall min | active min | central kJ | share of kJ |
 |--------------|---------:|-----------:|------------:|------------:|
 | planning | 4.0 | 2.2 | 72 | 7% |
-| software | 16.3 | 12.9 | 441 | 45% |
-| ops | 9.6 | 5.8 | 161 | 16% |
-| manuscript | 17.5 | 15.3 | 310 | 31% |
+| software | 16.3 | 12.9 | 441 | 41% |
+| ops | 9.6 | 5.8 | 161 | 15% |
+| manuscript | 39.7 | 20.3 | 414 | 38% |
 
 : Resources by kind of work.
 
 ![Resources by kind of work: wall-clock and active minutes, central energy, and model-implied mean power.](../figures/resources.png){#fig:resources width=100%}
 
-**Cost of a manuscript.** Steps tagged manuscript took 17.5 minutes and 310 kJ (31% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 2,828 words of prose, so the whole project cost 348 kJ and 16.7 minutes per thousand words, or 14,184 tokens per word.
+**Cost of a manuscript.** Steps tagged manuscript took 39.7 minutes and 414 kJ (38% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 2,875 words of prose, so the whole project cost 378 kJ and 24.2 minutes per thousand words, or 15,989 tokens per word.
 
 ## Information {#sec:res_info}
 
-Binning the Monte-Carlo draws gives the posterior in the posterior figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.348 for 100 kJ to 1 MJ and 0.652 above 1 MJ. Entropy falls from 2.00 to 0.93 bits, a gain of **1.07 bits**. This gives **921,812 J per bit** (band 104,779 to 8,830,939), about 3.21e+26 times the Landauer floor.
+Binning the Monte-Carlo draws gives the posterior in the posterior figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.314 for 100 kJ to 1 MJ and 0.686 above 1 MJ. Entropy falls from 2.00 to 0.90 bits, a gain of **1.10 bits**. This gives **987,829 J per bit** (band 111,481 to 9,565,154), about 3.44e+26 times the Landauer floor.
 
 ![Left: Monte-Carlo distribution of total energy with decade edges, median and 95% interval. Right: prior and posterior belief over the energy decade.](../figures/posterior.png){#fig:posterior width=100%}
 
-A secondary question asks whether output tokens account for more than half of the joules. Given the bands the probability is 0.38: cache reads are so numerous that the answer depends on the ratio of cache-read to output coefficients, which the assumed bands do not pin down. Only measurement narrows it, as described in the local-LLM calibration section.
+A secondary question asks whether output tokens account for more than half of the joules. Given the bands the probability is 0.36: cache reads are so numerous that the answer depends on the ratio of cache-read to output coefficients, which the assumed bands do not pin down. Only measurement narrows it, as described in the local-LLM calibration section.
 
 ## What the work is worth in bits {#sec:res_worth}
 
 | id | question | basis | bins | bits |
 |-----|--------------------------------------|------------------------|------:|-------:|
-| Q1 | Total energy decade (J) | assumption-conditional | 4 | 1.07 |
+| Q1 | Total energy decade (J) | assumption-conditional | 4 | 1.10 |
 | Q2 | Cache-read share of tokens | measured | 4 | 2.00 |
 | Q3 | Session wall-clock | measured | 4 | 2.00 |
 | Q4 | Agent-active fraction of wall-clock | assumption-conditional | 4 | 1.08 |
@@ -207,7 +209,7 @@ A secondary question asks whether output tokens account for more than half of th
 
 ![Bits per question against each question's ceiling. Measured and assumption-conditional bits are separate classes.](../figures/portfolio.png){#fig:portfolio width=90%}
 
-The nominal total is 6.1 bits, 4.0 measured and 2.1 conditional, an upper bound. Against it the session cost 159,992 J per nominal bit, or 6.3 bits per megajoule, 0.13 bits per minute and 2.2 bits per thousand words. These rates compare designs of the same ledger, not research projects: the measured questions are near the ceiling by construction, so the informative number is the one about the physical quantity, 1.07 bits about energy.
+The nominal total is 6.2 bits, 4.0 measured and 2.2 conditional, an upper bound. Against it the session cost 175,955 J per nominal bit, or 5.7 bits per megajoule, 0.09 bits per minute and 2.2 bits per thousand words. These rates compare designs of the same ledger, not research projects: the measured questions are near the ceiling by construction, so the informative number is the one about the physical quantity, 1.10 bits about energy.
 
 **Which measurement is worth most.** Learning `sonnet/cache_read` exactly adds an expected 0.27 bits about the energy decade, `sonnet/output` adds 0.15, and all other coefficients together 0.01. A local calibration should therefore target those two coefficients first.
 

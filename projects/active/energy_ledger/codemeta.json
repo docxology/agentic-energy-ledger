@@ -2,10 +2,28 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "energy_ledger",
-  "description": "Per-step agentic token, model, energy (J) and information (bits) accounting, with local-LLM energy calibration.",
+  "description": "Joins provider-reported tokens by model, energy in joules with low/central/high bands, wall-clock time, and bits of uncertainty reduced about a stated question, per step. Applied first to its own creation. Hosted-model energy rests on assumed coefficients; a local-LLM calibration protocol is implemented and tested but not yet run on physical hardware.",
   "version": "0.1.0",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/agentic-energy-ledger",
   "programmingLanguage": "Python",
-  "author": [{"@type": "Person", "givenName": "Daniel", "familyName": "Friedman"}]
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel",
+      "familyName": "Friedman"
+    }
+  ],
+  "keywords": [
+    "energy accounting",
+    "large language models",
+    "agentic workflows",
+    "information gain",
+    "Landauer limit",
+    "reproducible research"
+  ],
+  "dateCreated": "2026-12-09",
+  "applicationCategory": "Research software",
+  "readme": "https://github.com/docxology/agentic-energy-ledger/blob/main/README.md",
+  "issueTracker": "https://github.com/docxology/agentic-energy-ledger/issues"
 }

@@ -16,7 +16,8 @@ publication:
   platform_version: "5.2.0"
   github_repository: "docxology/agentic-energy-ledger"
   repository_url: "https://github.com/docxology/agentic-energy-ledger"
-  repository_label: "docxology/agentic-energy-ledger (private)"
+  repository_label: "docxology/agentic-energy-ledger"
+  doi: ""  # set after the Zenodo deposit mints it
   journal: ""
   year: "2026"
 
