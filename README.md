@@ -26,7 +26,7 @@ The creation data is frozen (`projects/active/energy_ledger/data/creation_*.json
 | energy per bit | 1,035,057 J/bit ≈ 1.04 MJ/bit |
 | observed / Landauer floor at 300 K | 3.61e26 |
 | nominal bits across four questions | 7.1 (4.0 measured, 3.1 conditional) |
-| manuscript cost | 380 kJ and 44 min per 1,000 words |
+| manuscript cost (this release) | 370 kJ and 42.9 min per 1,000 words |
 
 **Read the caveat before quoting a joule.** Providers publish no per-token energy, so every hosted-model figure rests on declared low/central/high bands, not vendor measurements. The local-LLM calibration protocol is implemented and tested against a loopback server but has not been run on physical hardware. The bits are entropy reduction about a stated question, not a general measure of research value. See the manuscript's limitations section.
 

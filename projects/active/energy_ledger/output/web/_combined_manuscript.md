@@ -1,5 +1,5 @@
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-0-start-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-0-start-->
 ```
 
 ![Cover. Title, author and DOI block, headline numbers from the run (requests, tokens, central energy, wall-clock, bits gained, joules per bit), and three summaries: clock time by kind of work, token share versus energy share by category, and the belief over the total-energy decade.](../figures/cover.png){#fig:cover width=100%}
@@ -10,14 +10,14 @@ Agentic research consumes tokens, tokens consume electricity, and the point of r
 
 The first measurement is the ledger's own creation. 213 model requests on `claude-sonnet-5-5` used 436 uncached input, 485,125 cache-write, 48,920,486 cache-read and 220,517 output tokens. Under assumed per-token energy bands this is 1,174,554 J (326 Wh) central, with a band of 131,924 to 11,374,169 J. Asked "what was the total energy of creating this repository?" over four decade-wide bins (prior 2.00 bits), the propagated belief has entropy 0.86 bits, a gain of 1.14 bits, or about 1,035,057 J per bit — roughly 3.61e+26 times the Landauer floor at 300 K, a scale reference rather than a claim of thermodynamic efficiency.
 
-Clock time is recorded alongside order and progress: the session took 136.2 minutes of wall-clock, 43.7 of them agent-active (32%), for 213 requests, about 375 kJ and 43.5 minutes per thousand words of manuscript prose. Scoring four questions the work answered gives a nominal 7.1 bits (4.0 from measured quantities, 3.1 conditional on assumptions), an upper bound because the questions are correlated and their priors were set after the fact.
+Clock time is recorded alongside order and progress: the session took 136.2 minutes of wall-clock, 43.7 of them agent-active (32%), for 213 requests, about 370 kJ and 42.9 minutes per thousand words of manuscript prose. Scoring four questions the work answered gives a nominal 7.1 bits (4.0 from measured quantities, 3.1 conditional on assumptions), an upper bound because the questions are correlated and their priors were set after the fact.
 
 Because providers publish no per-token energy, the ledger also measures local open-weights inference through the Ollama API with idle-baseline subtraction and a regression for prefill and decode joules per token. That calibration protocol is implemented and tested against a real loopback server but **has not yet been run on physical hardware**; every energy figure here is therefore conditional on assumed coefficients.
 
 **Keywords:** energy accounting; large language models; agentic workflows; information gain; Landauer limit
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-0-end-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-0-end-->
 ```
 
 
@@ -27,7 +27,7 @@ Because providers publish no per-token energy, the ledger also measures local op
 
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-1-start-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-1-start-->
 ```
 
 # Introduction {#sec:introduction}
@@ -49,7 +49,7 @@ It does not claim to know the energy per token of any hosted model. It does not 
 The software lives in this repository's `src/energy_ledger/`. It is built and rendered with the conventions of the research-project template [@friedman2026template]; no part of the method was added to that template.
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-1-end-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-1-end-->
 ```
 
 
@@ -59,7 +59,7 @@ The software lives in this repository's `src/energy_ledger/`. It is built and re
 
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-2-start-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-2-start-->
 ```
 
 # Methodology {#sec:methodology}
@@ -113,7 +113,7 @@ Total joules (model plus local) divided by bits gained gives joules per bit. Era
 Ledger events are JSON lines, each carrying the SHA-256 of its predecessor and its own body. Verification and reporting refuse an edited, reordered or inserted event. This is tamper-evidence, not proof that what was logged is true.
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-2-end-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-2-end-->
 ```
 
 
@@ -123,7 +123,7 @@ Ledger events are JSON lines, each carrying the SHA-256 of its predecessor and i
 
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-3-start-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-3-start-->
 ```
 
 # Results: the ledger accounts for its own creation {#sec:results}
@@ -237,7 +237,7 @@ The session took **136.2 minutes** of wall-clock. At the default threshold 43.7 
 
 ![Resources by kind of work: wall-clock and active minutes, central energy, and model-implied mean power.](../figures/resources.png){#fig:resources width=100%}
 
-**Cost of a manuscript.** Steps tagged manuscript took 106.3 minutes and 500 kJ (43% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 3,133 words of prose, so the whole project cost 375 kJ and 43.5 minutes per thousand words, or 15,840 tokens per word.
+**Cost of a manuscript.** Steps tagged manuscript took 106.3 minutes and 500 kJ (43% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 3,177 words of prose, so the whole project cost 370 kJ and 42.9 minutes per thousand words, or 15,621 tokens per word.
 
 ## Information {#sec:res_info}
 
@@ -271,7 +271,7 @@ A secondary question asks whether output tokens account for more than half of th
 
 ![Bits per question against each question's ceiling. Measured and assumption-conditional bits are separate classes.](../figures/portfolio.png){#fig:portfolio width=90%}
 
-The nominal total is 7.1 bits, 4.0 measured and 3.1 conditional, an upper bound. Against it the session cost 164,608 J per nominal bit, or 6.1 bits per megajoule, 0.05 bits per minute and 2.3 bits per thousand words. These rates compare designs of the same ledger, not research projects: the measured questions are near the ceiling by construction, so the informative number is the one about the physical quantity, 1.14 bits about energy.
+The nominal total is 7.1 bits, 4.0 measured and 3.1 conditional, an upper bound. Against it the session cost 164,608 J per nominal bit, or 6.1 bits per megajoule, 0.05 bits per minute and 2.2 bits per thousand words. These rates compare designs of the same ledger, not research projects: the measured questions are near the ceiling by construction, so the informative number is the one about the physical quantity, 1.14 bits about energy.
 
 **Which measurement is worth most.** Learning `sonnet/cache_read` exactly adds an expected 0.26 bits about the energy decade, `sonnet/output` adds 0.14, and all other coefficients together 0.01. A local calibration should therefore target those two coefficients first.
 
@@ -282,7 +282,7 @@ The nominal total is 7.1 bits, 4.0 measured and 3.1 conditional, an upper bound.
 The posterior mass is a statement about our *assumptions*. Narrowing the coefficient bands, not collecting more tokens, is what would add bits. The ledger therefore reports a large joules-per-bit figure without apology: energy was spent and the declared model leaves part of the decade question open.
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-3-end-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-3-end-->
 ```
 
 
@@ -292,7 +292,7 @@ The posterior mass is a statement about our *assumptions*. Narrowing the coeffic
 
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-4-start-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-4-start-->
 ```
 
 # Local-LLM calibration protocol {#sec:local}
@@ -316,7 +316,7 @@ The tests run a real loopback server speaking the Ollama protocol whose work tak
 Even a good local measurement bounds hosted energy only through assumptions about parameter count, batching, quantisation and hardware. We therefore treat local calibration as (i) exact for the local model on that machine, (ii) informative about the *shape* (decode over prefill, cache-read over prefill), and (iii) an anchor for hosted models only with a declared scale band.
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-4-end-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-4-end-->
 ```
 
 
@@ -326,7 +326,7 @@ Even a good local measurement bounds hosted energy only through assumptions abou
 
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-5-start-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-5-start-->
 ```
 
 # Limitations and threats to validity {#sec:limits}
@@ -345,7 +345,7 @@ Even a good local measurement bounds hosted energy only through assumptions abou
 - **Clock times.** Timestamps come from request records; tool run time between requests is inferred from gaps, not measured.
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-5-end-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-5-end-->
 ```
 
 
@@ -355,7 +355,7 @@ Even a good local measurement bounds hosted energy only through assumptions abou
 
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-6-start-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-6-start-->
 ```
 
 # Reproducibility {#sec:reproducibility}
@@ -370,8 +370,12 @@ uv run python scripts/pipeline/stage_03_render.py --project active/energy_ledger
 
 To refresh the creation data from a Claude Code session, run `python -m energy_ledger export-usage --transcripts <session dir> --out data/creation_usage.json` and update the step windows; `scripts/refresh_creation_data.py --transcripts <dir> --new-step NAME --kind KIND` does both and keeps clock times current. Raw transcripts contain prompts and must not be committed.
 
+## Availability {#sec:availability}
+
+Version 0.1.0 is archived at [doi:10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886). The source repository is <https://github.com/docxology/agentic-energy-ledger>; the method, tests, frozen data and manuscript sources are under `projects/active/energy_ledger/`. The library installs without the vendored rendering template.
+
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-6-end-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-6-end-->
 ```
 
 
@@ -381,7 +385,7 @@ To refresh the creation data from a Claude Code session, run `python -m energy_l
 
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-7-start-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-7-start-->
 ```
 
 # References {#sec:references}
@@ -390,5 +394,5 @@ To refresh the creation data from a Claude Code session, run `python -m energy_l
 :::
 
 ```{=html}
-<!--template-web-source-a8c8ec35d000222e6a4a11d3bbdf9df902181c09578242ef5458f10d47c12e33-7-end-->
+<!--template-web-source-20f58a6565409a966a2963bc68e6f7c0312a129bbf759385babeb0e692e57186-7-end-->
 ```

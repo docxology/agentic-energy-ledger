@@ -1,0 +1,28 @@
+{
+  "project_name": "active/energy_ledger",
+  "total_events": 2,
+  "errors": 0,
+  "warnings": 2,
+  "events": [
+    {
+      "severity": "WARNING",
+      "category": "MARKDOWN_LINK",
+      "message": "Bare URL found: 'https://github.com/docxology/agentic-energy-ledger>;'",
+      "code": "MARKDOWN.LINK_BARE_URL",
+      "file_path": "projects/active/energy_ledger/manuscript/06_reproducibility.md",
+      "line_number": null,
+      "fix_suggestion": "Wrap the URL in a Markdown link with informative text: [link text](url)",
+      "context": {}
+    },
+    {
+      "severity": "WARNING",
+      "category": "MARKDOWN_LINK",
+      "message": "Non-informative link text for https://doi.org/10.5281/zenodo.25024886",
+      "code": "MARKDOWN.LINK_BAD_TEXT",
+      "file_path": "projects/active/energy_ledger/manuscript/06_reproducibility.md",
+      "line_number": null,
+      "fix_suggestion": "Replace 'doi:10.5281/zenodo.25024886' with descriptive text about the link destination.",
+      "context": {}
+    }
+  ]
+}

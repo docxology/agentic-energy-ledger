@@ -305,7 +305,7 @@ thermodynamic efficiency.
 
 Clock time is recorded alongside order and progress: the session took
 136.2 minutes of wall-clock, 43.7 of them agent-active (32\%), for 213
-requests, about 375 kJ and 43.5 minutes per thousand words of manuscript
+requests, about 370 kJ and 42.9 minutes per thousand words of manuscript
 prose. Scoring four questions the work answered gives a nominal 7.1 bits
 (4.0 from measured quantities, 3.1 conditional on assumptions), an upper
 bound because the questions are correlated and their priors were set
@@ -888,8 +888,8 @@ central energy, and model-implied mean power.}\label{fig:resources}
 minutes and 500 kJ (43\% of the total). That is a lower bound for
 producing the manuscript, since it depends on the software, analysis and
 operations around it; the whole-project figures are the upper bound. The
-numbered sections hold 3,133 words of prose, so the whole project cost
-375 kJ and 43.5 minutes per thousand words, or 15,840 tokens per word.
+numbered sections hold 3,177 words of prose, so the whole project cost
+370 kJ and 42.9 minutes per thousand words, or 15,621 tokens per word.
 
 \subsection{Information}\label{sec:res_info}
 
@@ -1000,7 +1000,7 @@ assumption-conditional bits are separate classes.}\label{fig:portfolio}
 
 The nominal total is 7.1 bits, 4.0 measured and 3.1 conditional, an
 upper bound. Against it the session cost 164,608 J per nominal bit, or
-6.1 bits per megajoule, 0.05 bits per minute and 2.3 bits per thousand
+6.1 bits per megajoule, 0.05 bits per minute and 2.2 bits per thousand
 words. These rates compare designs of the same ledger, not research
 projects: the measured questions are near the ceiling by construction,
 so the informative number is the one about the physical quantity, 1.14
@@ -1178,6 +1178,16 @@ and update the step windows;
 \texttt{scripts/refresh\_creation\_data.py\ -\/-transcripts\ \textless{}dir\textgreater{}\ -\/-new-step\ NAME\ -\/-kind\ KIND}
 does both and keeps clock times current. Raw transcripts contain prompts
 and must not be committed.
+
+\subsection{Availability}\label{sec:availability}
+
+Version 0.1.0 is archived at
+\href{https://doi.org/10.5281/zenodo.25024886}{doi:10.5281/zenodo.25024886}.
+The source repository is
+\url{https://github.com/docxology/agentic-energy-ledger}; the method,
+tests, frozen data and manuscript sources are under
+\breaktt{projects/active/energy\_ledger/}. The library installs without
+the vendored rendering template.
 
 \newpage
 
