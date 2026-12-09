@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-07-20T12:53:28.140412",
+  "infrastructure": {},
+  "project": {
+    "passed": 278,
+    "failed": 0,
+    "skipped": 0,
+    "total": 278,
+    "warnings": 0,
+    "exit_code": 0,
+    "discovery_count": 278,
+    "collection_errors": 0,
+    "execution_phases": {
+      "setup": 120.67,
+      "collection": 120.67,
+      "execution": 120.67
+    },
+    "test_categories": {},
+    "coverage_percent": 95.29,
+    "failed_tests": []
+  },
+  "summary": {
+    "total_passed": 278,
+    "total_failed": 0,
+    "total_skipped": 0,
+    "total_tests": 278,
+    "all_passed": true,
+    "project_coverage": 95.29
+  }
+}

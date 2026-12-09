@@ -1,0 +1,36 @@
+{
+  "creators": [
+    {
+      "affiliation": "Active Inference Institute",
+      "name": "Friedman, Daniel Ari",
+      "orcid": "0000-0001-6232-9096"
+    }
+  ],
+  "description": "Source code for A Living Meta-Analysis of the Modafinil Literature (2026).",
+  "keywords": [
+    "modafinil",
+    "meta-analysis",
+    "literature retrieval",
+    "bibliometrics",
+    "record de-duplication",
+    "full-text mining",
+    "document embeddings",
+    "citation network",
+    "topic modeling",
+    "entity extraction",
+    "wakefulness",
+    "cognitive enhancement",
+    "reproducible research"
+  ],
+  "license": "CC-BY-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.20931964",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    }
+  ],
+  "title": "A Living Meta-Analysis of the Modafinil Literature",
+  "upload_type": "software",
+  "version": "0.1.0"
+}

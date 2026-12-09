@@ -1,0 +1,1862 @@
+{
+  "version": 1,
+  "operations": [
+    {
+      "module": "infrastructure.autoresearch",
+      "invocation": "python -m infrastructure.autoresearch",
+      "source_path": "infrastructure/autoresearch/cli.py",
+      "purpose": "Command-line interface for AutoResearch readiness checks.",
+      "subcommands": [
+        {
+          "name": "plan",
+          "help": "Write the composed AutoResearch plan JSON"
+        },
+        {
+          "name": "validate",
+          "help": "Validate a project readiness plan"
+        },
+        {
+          "name": "review-packet",
+          "help": "Write a generic human review packet"
+        },
+        {
+          "name": "summarize",
+          "help": "Write a generic AutoResearch summary"
+        },
+        {
+          "name": "benchmark",
+          "help": "Write benchmark task status from grading outputs"
+        },
+        {
+          "name": "orchestrate",
+          "help": "Run full multi-phase AutoResearch orchestration"
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit"
+        }
+      ],
+      "exports": [
+        "AutoResearchConfig",
+        "AutoResearchIssue",
+        "AutoResearchOrchestrator",
+        "AutoResearchPlan",
+        "AutoResearchReport",
+        "AutoResearchStage",
+        "BenchmarkTask",
+        "BudgetPolicy",
+        "EvidenceLink",
+        "EXTRINSIC_QUALITY_CHECKS",
+        "ExperimentCandidate",
+        "INTRINSIC_QUALITY_CHECKS",
+        "OrchestrationEvent",
+        "OrchestrationResult",
+        "ResearchIdea",
+        "ResearchProgram",
+        "ReviewGate",
+        "RunLedger",
+        "SecurityProfile",
+        "ValidationPhase",
+        "build_autoresearch_plan",
+        "load_autoresearch_config",
+        "mad_confidence",
+        "metric_unit_from_name",
+        "parse_string_sequence",
+        "parse_metric_lines",
+        "validate_autoresearch_overlay",
+        "validate_autoresearch_plan",
+        "write_autoresearch_report"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.benchmark",
+      "invocation": "python -m infrastructure.benchmark",
+      "source_path": "infrastructure/benchmark/__main__.py",
+      "purpose": "Run the public-template benchmark harness as a package command.",
+      "subcommands": [],
+      "exports": [
+        "BenchmarkCheckResult",
+        "BenchmarkManifest",
+        "BenchmarkScore",
+        "RubricScore",
+        "RubricSet",
+        "load_benchmark_manifest",
+        "run_benchmark_manifest",
+        "score_project_against_manifest",
+        "score_rubric",
+        "scores_to_dict",
+        "scores_to_markdown",
+        "write_default_manifest"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.core._bounded_run_guardian",
+      "invocation": "python -m infrastructure.core._bounded_run_guardian",
+      "source_path": "infrastructure/core/_bounded_run_guardian.py",
+      "purpose": "Independent POSIX guardian for token-bound subprocess cleanup.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.core.cli",
+      "invocation": "python -m infrastructure.core.cli",
+      "source_path": "infrastructure/core/cli.py",
+      "purpose": "CLI interface for core infrastructure modules.",
+      "subcommands": [],
+      "exports": [
+        "create_parser",
+        "handle_discover_command",
+        "handle_inventory_command",
+        "handle_multi_project_command",
+        "handle_pipeline_command",
+        "main"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.core.config",
+      "invocation": "python -m infrastructure.core.config",
+      "source_path": "infrastructure/core/config/cli.py",
+      "purpose": "Load manuscript configuration script - THIN ORCHESTRATOR",
+      "subcommands": [],
+      "exports": [
+        "YAML_AVAILABLE",
+        "clear_project_schema_extensions",
+        "find_config_file",
+        "generate_manuscript_config_schema",
+        "get_config_as_dict",
+        "get_project_schema_extensions",
+        "get_review_types",
+        "get_translation_languages",
+        "load_config",
+        "register_project_schema_extension"
+      ],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.core.health",
+      "invocation": "python -m infrastructure.core.health",
+      "source_path": "infrastructure/core/health.py",
+      "purpose": "Blocking static repository health check command.",
+      "subcommands": [],
+      "exports": [
+        "GateResult",
+        "HealthReport",
+        "GATE_NAMES",
+        "build_gate_specs",
+        "gate_spec_sha256",
+        "run_health_checks",
+        "format_report_table",
+        "main"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.core.health_benchmark",
+      "invocation": "python -m infrastructure.core.health_benchmark",
+      "source_path": "infrastructure/core/health_benchmark.py",
+      "purpose": "Run and validate the serial-versus-parallel repository health benchmark.",
+      "subcommands": [],
+      "exports": [
+        "HealthBenchmarkError",
+        "HealthBenchmarkManifest",
+        "HealthRunSummary",
+        "build_health_benchmark_manifest",
+        "load_health_report",
+        "main",
+        "run_health_benchmark"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.core.pipeline",
+      "invocation": "python -m infrastructure.core.pipeline",
+      "source_path": "infrastructure/core/pipeline/cli.py",
+      "purpose": "CLI for introspecting the declarative pipeline definition.",
+      "subcommands": [
+        {
+          "name": "describe-pipeline",
+          "help": "Print the stage catalog derived from pipeline.yaml"
+        }
+      ],
+      "exports": [
+        "STABLE_LOCAL_OUTPUT_INVENTORY_MODE",
+        "STABLE_OUTPUT_INVENTORY_MODE",
+        "OutputInventoryMode",
+        "StableOutputInventory",
+        "collect_stable_output_inventory",
+        "output_inventory_mode_for_project",
+        "PipelinePurpose",
+        "PipelineSource",
+        "PipelineSourceOrigin",
+        "PipelineSourceResolutionError",
+        "resolve_pipeline_source",
+        "PipelineConfig",
+        "PipelineExecutor",
+        "stage_label",
+        "MultiProjectConfig",
+        "MultiProjectOrchestrator",
+        "MultiProjectResult",
+        "format_multi_project_outcome_lines",
+        "format_multi_project_detailed_report",
+        "PerformanceMetrics",
+        "PerformanceMonitor",
+        "StagePerformanceTracker",
+        "get_system_resources",
+        "generate_pipeline_summary",
+        "PipelineControlConfig",
+        "PipelineStageResult",
+        "StageContract",
+        "StageHooks",
+        "StagePolicy",
+        "StageSpec",
+        "TelemetryCollector",
+        "TelemetryConfig"
+      ],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.core.testing.ci_execution_user",
+      "invocation": "python -m infrastructure.core.testing.ci_execution_user",
+      "source_path": "infrastructure/core/testing/ci_execution_user.py",
+      "purpose": "A fresh unprivileged execution UID for disposable GitHub-hosted Linux jobs.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.core.testing.ci_infra",
+      "invocation": "python -m infrastructure.core.testing.ci_infra",
+      "source_path": "infrastructure/core/testing/ci_infra.py",
+      "purpose": "One complete functional infrastructure roster, complementary shards and receipts.",
+      "subcommands": [],
+      "exports": [
+        "infrastructure_files",
+        "infrastructure_shards",
+        "validate_shards",
+        "verify_shard_receipts",
+        "run_shard"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.core.testing.ci_selection",
+      "invocation": "python -m infrastructure.core.testing.ci_selection",
+      "source_path": "infrastructure/core/testing/ci_selection.py",
+      "purpose": "Conservative PR functional selection; complete release gates are separate.",
+      "subcommands": [],
+      "exports": [
+        "affected_projects",
+        "changed_git_paths",
+        "documentation_only",
+        "functional_selection",
+        "infrastructure_selection",
+        "project_smoke_selection_matrix"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.doctor",
+      "invocation": "python -m infrastructure.doctor",
+      "source_path": "infrastructure/doctor/cli.py",
+      "purpose": "CLI surface for ``python -m infrastructure.doctor``.",
+      "subcommands": [
+        {
+          "name": "diagnose",
+          "help": "Run detectors and print findings."
+        },
+        {
+          "name": "fix",
+          "help": "Diagnose, then apply fixes."
+        },
+        {
+          "name": "undo",
+          "help": "Reverse a previously applied fix."
+        },
+        {
+          "name": "history",
+          "help": "Print the action journal."
+        },
+        {
+          "name": "capabilities",
+          "help": "Print JSON describing every detector and fixer."
+        },
+        {
+          "name": "robot-docs",
+          "help": "Stable-text manual for agentic callers."
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit."
+        }
+      ],
+      "exports": [
+        "Severity",
+        "TherapyLevel",
+        "Finding",
+        "FixPlan",
+        "RepairLevel",
+        "MutateRecord",
+        "DoctorReport",
+        "DETECTORS",
+        "run_detectors",
+        "FIXER_REGISTRY",
+        "build_plans_for_findings",
+        "DoctorSafetyError",
+        "DoctorState",
+        "mutate",
+        "undo",
+        "load_journal",
+        "register_handler",
+        "DIMENSIONS",
+        "DIMENSION_WEIGHTS",
+        "compute_scorecard",
+        "render_report_text",
+        "render_report_json",
+        "compute_exit_code",
+        "EXIT_HEALTHY",
+        "EXIT_WARN",
+        "EXIT_ERROR",
+        "EXIT_CRITICAL",
+        "EXIT_REGRESSION",
+        "EXIT_USAGE"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.documentation.generate_glossary_cli",
+      "invocation": "python -m infrastructure.documentation.generate_glossary_cli",
+      "source_path": "infrastructure/documentation/generate_glossary_cli.py",
+      "purpose": "Glossary generation script for building API index from source code.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.fonds.linking",
+      "invocation": "python -m infrastructure.fonds.linking",
+      "source_path": "infrastructure/fonds/linking.py",
+      "purpose": "Symlink private lifecycle fonds into the template checkout.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.llm.cli",
+      "invocation": "python -m infrastructure.llm.cli",
+      "source_path": "infrastructure/llm/cli/__main__.py",
+      "purpose": "``python -m infrastructure.llm.cli`` entry point.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.mcp_server",
+      "invocation": "python -m infrastructure.mcp_server",
+      "source_path": "infrastructure/mcp_server.py",
+      "purpose": "Self-contained stdio MCP server exposing the template's agent surface.",
+      "subcommands": [],
+      "exports": [
+        "PROTOCOL_VERSION",
+        "SERVER_INFO",
+        "SUPPORTED_PROTOCOL_VERSIONS",
+        "handle_request",
+        "invoke_cli",
+        "list_tools",
+        "main",
+        "serve"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.methods",
+      "invocation": "python -m infrastructure.methods",
+      "source_path": "infrastructure/methods/cli.py",
+      "purpose": "CLI for methods orchestration plans.",
+      "subcommands": [
+        {
+          "name": "plan",
+          "help": "Render a methods orchestration plan."
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit."
+        }
+      ],
+      "exports": [
+        "MethodStage",
+        "MethodsAuditReport",
+        "MethodsIssue",
+        "MethodsOrchestrationPlan",
+        "MethodsProjectAudit",
+        "audit_methods_projects",
+        "audit_public_methods",
+        "build_methods_orchestration_plan",
+        "render_methods_orchestration_markdown",
+        "validate_methods_orchestration_plan"
+      ],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.orchestration",
+      "invocation": "python -m infrastructure.orchestration",
+      "source_path": "infrastructure/orchestration/parser.py",
+      "purpose": "Declarative argparse construction for the orchestration CLI.",
+      "subcommands": [
+        {
+          "name": "pipeline",
+          "help": "Run a single-project pipeline."
+        },
+        {
+          "name": "multi",
+          "help": "Run all-projects orchestration."
+        },
+        {
+          "name": "secure",
+          "help": "Run pipeline + steganography (or steganography-only)."
+        },
+        {
+          "name": "menu",
+          "help": "Render the interactive menu."
+        },
+        {
+          "name": "list-projects",
+          "help": "List discovered projects, one per line."
+        },
+        {
+          "name": "link-projects",
+          "help": "Symlink private lifecycle projects into local mirrors."
+        },
+        {
+          "name": "promotion-check",
+          "help": "Validate a private-project promotion attestation without moving or publishing anything."
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit."
+        }
+      ],
+      "exports": [
+        "MENU_OPTIONS",
+        "PipelineRunner",
+        "build_parser",
+        "main",
+        "render_menu",
+        "run_secure_pipeline",
+        "select_project_interactive",
+        "setup_stage_log",
+        "validate_project_slug"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.acceptance_fixture_preparation",
+      "invocation": "python -m infrastructure.project.acceptance_fixture_preparation",
+      "source_path": "infrastructure/project/acceptance_fixture_preparation.py",
+      "purpose": "Prepare exact public fixture DATA from committed declarations, using stdlib only.",
+      "subcommands": [],
+      "exports": [
+        "MANIFEST_PATH",
+        "SCHEMA_VERSION",
+        "parse_fixture_manifest",
+        "prepare_acceptance_fixtures",
+        "main"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.active_pipeline_diagnostics",
+      "invocation": "python -m infrastructure.project.active_pipeline_diagnostics",
+      "source_path": "infrastructure/project/active_pipeline_diagnostics.py",
+      "purpose": "Bounded failure observations for the selected Active evidence refresh.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.linking",
+      "invocation": "python -m infrastructure.project.linking",
+      "source_path": "infrastructure/project/linking.py",
+      "purpose": "Symlink private lifecycle projects into the template checkout.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.locked_dependency_export",
+      "invocation": "python -m infrastructure.project.locked_dependency_export",
+      "source_path": "infrastructure/project/locked_dependency_export.py",
+      "purpose": "Retain exact locked sdists as explicit artifacts for cold wheel reuse.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.pdfium_fixture_preparation",
+      "invocation": "python -m infrastructure.project.pdfium_fixture_preparation",
+      "source_path": "infrastructure/project/pdfium_fixture_preparation.py",
+      "purpose": "Prepare Source-locked public wheel DATA, never native execution authority.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.promotion",
+      "invocation": "python -m infrastructure.project.promotion",
+      "source_path": "infrastructure/project/promotion/cli.py",
+      "purpose": "CLI adapters for private-project promotion contracts.",
+      "subcommands": [
+        {
+          "name": "attestation",
+          "help": "Validate the orchestration attestation"
+        },
+        {
+          "name": "candidate",
+          "help": "Validate a candidate checkout and security attestation"
+        }
+      ],
+      "exports": [
+        "ATTESTATION_CHECK_FIELDS",
+        "PROMOTION_CHECKS",
+        "PromotionAttestation",
+        "PromotionCompositeReport",
+        "PromotionGateReport",
+        "SecurityTodoFinding",
+        "build_parser",
+        "check_private_project_promotion",
+        "evaluate_promotion_candidate",
+        "load_promotion_attestation",
+        "main",
+        "render_promotion_report",
+        "scan_security_todos",
+        "validate_promotion_attestation"
+      ],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.project.public_acceptance_auxiliary_cli",
+      "invocation": "python -m infrastructure.project.public_acceptance_auxiliary_cli",
+      "source_path": "infrastructure/project/public_acceptance_auxiliary_cli.py",
+      "purpose": "Explicit CLI for source-bound auxiliary acceptance; never publishes.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_acceptance_auxiliary_pipeline",
+      "invocation": "python -m infrastructure.project.public_acceptance_auxiliary_pipeline",
+      "source_path": "infrastructure/project/public_acceptance_auxiliary_pipeline.py",
+      "purpose": "Portable custody of a genuine complete core pipeline in disposable public source.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_acceptance_auxiliary_worker",
+      "invocation": "python -m infrastructure.project.public_acceptance_auxiliary_worker",
+      "source_path": "infrastructure/project/public_acceptance_auxiliary_worker.py",
+      "purpose": "Real source-owned auxiliary checks executed only in a supervised child.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_acceptance_literature_group_cli",
+      "invocation": "python -m infrastructure.project.public_acceptance_literature_group_cli",
+      "source_path": "infrastructure/project/public_acceptance_literature_group_cli.py",
+      "purpose": "Read one complete ARL original cell; never aggregate or authorize publication.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_acceptance_literature_readback",
+      "invocation": "python -m infrastructure.project.public_acceptance_literature_readback",
+      "source_path": "infrastructure/project/public_acceptance_literature_readback.py",
+      "purpose": "Authenticate and freshly read one downloaded ARL diagnostic at the same SHA.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_acceptance_pytest",
+      "invocation": "python -m infrastructure.project.public_acceptance_pytest",
+      "source_path": "infrastructure/project/public_acceptance_pytest.py",
+      "purpose": "Real pytest execution with nonce-bound complete collection and case evidence.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_acceptance_root",
+      "invocation": "python -m infrastructure.project.public_acceptance_root",
+      "source_path": "infrastructure/project/public_acceptance_root.py",
+      "purpose": "Source-bound root runtime cells; unresolved root case policy blocks execution.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_acceptance_worker",
+      "invocation": "python -m infrastructure.project.public_acceptance_worker",
+      "source_path": "infrastructure/project/public_acceptance_worker.py",
+      "purpose": "One locked, bounded full-selection public project/runtime acceptance cell.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_root_case_census",
+      "invocation": "python -m infrastructure.project.public_root_case_census",
+      "source_path": "infrastructure/project/public_root_case_census.py",
+      "purpose": "Bounded canonical Root collection and independent readback; never runtime acceptance.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_root_lane_producer",
+      "invocation": "python -m infrastructure.project.public_root_lane_producer",
+      "source_path": "infrastructure/project/public_root_lane_producer.py",
+      "purpose": "Whole-budget Root v2 lane API; only original supervised outcomes can pass.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_root_lane_worker",
+      "invocation": "python -m infrastructure.project.public_root_lane_worker",
+      "source_path": "infrastructure/project/public_root_lane_worker.py",
+      "purpose": "Real exact-node Root v2 execution, guarded chunks and original case outcomes.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_root_policy_census",
+      "invocation": "python -m infrastructure.project.public_root_policy_census",
+      "source_path": "infrastructure/project/public_root_policy_census.py",
+      "purpose": "Compose original Root census, review ledger and optional same-job draft authoring.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_root_runtime_readback",
+      "invocation": "python -m infrastructure.project.public_root_runtime_readback",
+      "source_path": "infrastructure/project/public_root_runtime_readback.py",
+      "purpose": "Independent Root runtime readback in the genuinely selected interpreter; no cross-minor reconstruction.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.project.public_root_runtime_worker",
+      "invocation": "python -m infrastructure.project.public_root_runtime_worker",
+      "source_path": "infrastructure/project/public_root_runtime_worker.py",
+      "purpose": "One genuine full census and exact applicability units in the selected Root interpreter.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.project.public_scope",
+      "invocation": "python -m infrastructure.project.public_scope",
+      "source_path": "infrastructure/project/public_scope.py",
+      "purpose": "Public-repository project scope helpers.",
+      "subcommands": [],
+      "exports": [
+        "LOCAL_ONLY_TEMPLATE_NAMES",
+        "PUBLIC_PROJECT_NAMES",
+        "main",
+        "public_ci_lint_paths",
+        "public_ci_source_paths",
+        "public_project_infos",
+        "public_project_names",
+        "public_project_source_roots"
+      ],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.prose",
+      "invocation": "python -m infrastructure.prose",
+      "source_path": "infrastructure/prose/cli.py",
+      "purpose": "Command-line interface for prose analysis.",
+      "subcommands": [
+        {
+          "name": "metrics",
+          "help": "Readability metrics for a single file."
+        },
+        {
+          "name": "outline",
+          "help": "Heading outline of a Markdown file."
+        },
+        {
+          "name": "quality",
+          "help": "Editorial quality flags."
+        },
+        {
+          "name": "report",
+          "help": "Full report over a manuscript directory."
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit."
+        }
+      ],
+      "exports": [
+        "ProseMetrics",
+        "compute_metrics",
+        "count_syllables",
+        "is_complex_word",
+        "split_paragraphs",
+        "split_sentences",
+        "tokenize_words",
+        "Heading",
+        "Section",
+        "StructureReport",
+        "analyze_structure",
+        "parse_headings",
+        "render_outline",
+        "QualityReport",
+        "analyze_quality",
+        "detect_hedge_words",
+        "detect_long_sentences",
+        "detect_passive_sentences",
+        "extract_citation_keys",
+        "normalise_for_prose",
+        "read_manuscript_dir",
+        "strip_front_matter",
+        "strip_fences",
+        "strip_inline_code",
+        "strip_links_to_text",
+        "FileReport",
+        "ManuscriptReport",
+        "analyze_text",
+        "analyze_files",
+        "analyze_manuscript",
+        "write_report",
+        "load_report_json"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.provenance",
+      "invocation": "python -m infrastructure.provenance",
+      "source_path": "infrastructure/provenance/cli.py",
+      "purpose": "CLI for the provenance DAG — ``record-artifact``, ``list``, ``review``, and experiment-tree subcommands.",
+      "subcommands": [
+        {
+          "name": "list",
+          "help": "List provenance nodes"
+        },
+        {
+          "name": "record-artifact",
+          "help": "Record an artifact node"
+        },
+        {
+          "name": "review",
+          "help": "Review provenance DAG for issues"
+        },
+        {
+          "name": "validate",
+          "help": "Validate provenance DAG structure and acyclicity"
+        },
+        {
+          "name": "experiment-add",
+          "help": "Add an experiment node (baseline, or child with --parent)"
+        },
+        {
+          "name": "experiment-update",
+          "help": "Update an experiment node's status"
+        },
+        {
+          "name": "experiment-validate",
+          "help": "Validate experiment-tree discipline"
+        }
+      ],
+      "exports": [
+        "ArtifactNode",
+        "ClaimNode",
+        "Edge",
+        "EdgeRelation",
+        "NodeKind",
+        "ProvenanceNode",
+        "RunNode",
+        "SourceNode",
+        "node_from_dict",
+        "Provenance",
+        "ProvenanceStoreError",
+        "ExperimentCode",
+        "ExperimentKind",
+        "ExperimentNode",
+        "ExperimentStatus",
+        "ExperimentTree",
+        "validate_experiment_tree",
+        "Finding",
+        "Review",
+        "ReviewResult",
+        "Severity",
+        "review_provenance_store",
+        "ProvenanceConfig",
+        "load_provenance_config",
+        "ProvenanceValidationFinding",
+        "ProvenanceValidationReport",
+        "validate_provenance_dag"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.publishing",
+      "invocation": "python -m infrastructure.publishing",
+      "source_path": "infrastructure/publishing/cli.py",
+      "purpose": "CLI interface for publishing operations.",
+      "subcommands": [
+        {
+          "name": "extract-metadata",
+          "help": "Extract metadata"
+        },
+        {
+          "name": "generate-citation",
+          "help": "Generate citation"
+        },
+        {
+          "name": "publish-zenodo",
+          "help": "Publish to Zenodo"
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit"
+        }
+      ],
+      "exports": [
+        "PublicationMetadata",
+        "CitationStyle",
+        "ZenodoClient",
+        "ZenodoConfig",
+        "extract_publication_metadata",
+        "validate_doi",
+        "generate_citation_bibtex",
+        "generate_citation_apa",
+        "generate_citation_mla",
+        "generate_citations_markdown",
+        "create_publication_package",
+        "create_submission_checklist",
+        "extract_citations_from_markdown",
+        "generate_publication_summary",
+        "create_academic_profile_data",
+        "generate_doi_badge",
+        "create_publication_announcement",
+        "validate_publication_readiness",
+        "generate_publication_metrics",
+        "create_repository_metadata",
+        "calculate_metadata_complexity_score",
+        "publish_to_zenodo",
+        "prepare_arxiv_submission",
+        "create_github_release",
+        "PyPIAdapter",
+        "GitHubPagesAdapter",
+        "CloudflarePagesAdapter",
+        "NetlifyAdapter",
+        "get_static_site_adapter",
+        "SiteDeployConfig",
+        "SiteDeployResult",
+        "SiteHosting",
+        "archive_publication",
+        "load_credentials",
+        "ArchivalProvider",
+        "ArchivalReceipt",
+        "ArchivalRun",
+        "PLATFORM_REGISTRY",
+        "PlatformInfo",
+        "PublishingTier",
+        "list_platforms",
+        "get_platform",
+        "first_class_platforms",
+        "documented_platforms",
+        "CommandReceipt",
+        "ReleaseMetadataReceipt",
+        "CleanCheckoutReceipt",
+        "CoverageGapSnapshot",
+        "SubprocessPolicyReceipt",
+        "build_release_metadata_receipt",
+        "build_coverage_gap_snapshot",
+        "build_subprocess_policy_receipt"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.publishing.metadata.metadata_export_cli",
+      "invocation": "python -m infrastructure.publishing.metadata.metadata_export_cli",
+      "source_path": "infrastructure/publishing/metadata/metadata_export_cli.py",
+      "purpose": "CLI entry point for metadata export files derived from project config.",
+      "subcommands": [
+        {
+          "name": "metadata-export",
+          "help": "Export citation and archival metadata files from manuscript/config.yaml."
+        }
+      ],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reference.citation",
+      "invocation": "python -m infrastructure.reference.citation",
+      "source_path": "infrastructure/reference/citation/cli.py",
+      "purpose": "Command-line interface for citation export.",
+      "subcommands": [
+        {
+          "name": "validate",
+          "help": "Parse a .bib file and report issues."
+        },
+        {
+          "name": "format",
+          "help": "Re-emit a .bib file in canonical format."
+        },
+        {
+          "name": "convert",
+          "help": "Convert a JSON file of Paper records to BibTeX."
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit."
+        }
+      ],
+      "exports": [
+        "BibEntry",
+        "BibDatabase",
+        "CANONICAL_ENTRY_TYPES",
+        "render_entry",
+        "render_database",
+        "render_entries",
+        "write_bibfile",
+        "parse_bibtex",
+        "parse_bibfile",
+        "BibParseError",
+        "paper_to_bibentry",
+        "generate_citation_key",
+        "escape_latex",
+        "unescape_latex"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reference.verification",
+      "invocation": "python -m infrastructure.reference.verification",
+      "source_path": "infrastructure/reference/verification/cli.py",
+      "purpose": "CLI for reference-existence verification.",
+      "subcommands": [
+        {
+          "name": "verify",
+          "help": "Verify references in a .bib file"
+        },
+        {
+          "name": "cache-clear",
+          "help": "Clear the persistent resolution cache"
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit"
+        }
+      ],
+      "exports": [
+        "BLOCKING_STATUSES",
+        "DEFAULT_TTL_SECONDS",
+        "ReferenceResolver",
+        "ReferenceVerdict",
+        "Resolution",
+        "ResolutionCache",
+        "VerificationReport",
+        "VerificationStatus",
+        "extract_arxiv_id",
+        "normalize_doi",
+        "parse_bib_year",
+        "title_similarity",
+        "verify_bibfile",
+        "verify_database",
+        "verify_entry"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.rendering",
+      "invocation": "python -m infrastructure.rendering",
+      "source_path": "infrastructure/rendering/cli.py",
+      "purpose": "CLI interface for rendering operations.",
+      "subcommands": [
+        {
+          "name": "pdf",
+          "help": "Render PDF"
+        },
+        {
+          "name": "all",
+          "help": "Render all formats"
+        },
+        {
+          "name": "slides",
+          "help": "Render slides"
+        },
+        {
+          "name": "web",
+          "help": "Render web output"
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit"
+        }
+      ],
+      "exports": [
+        "DocxRenderResult",
+        "EpubRenderResult",
+        "EXCLUDED_DOC_FILENAMES",
+        "ExportResult",
+        "ManuscriptRenderCache",
+        "RenderManager",
+        "RenderCacheError",
+        "RenderingConfig",
+        "SectionCacheEntry",
+        "discover_manuscript_files",
+        "export_project",
+        "is_docxplus_available",
+        "render_docx",
+        "render_epub",
+        "run_docxplus_export",
+        "substitute_manuscript_text",
+        "verify_figures_exist",
+        "write_resolved_manuscript_tree"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.evidence_graph",
+      "invocation": "python -m infrastructure.reporting.evidence_graph",
+      "source_path": "infrastructure/reporting/evidence_graph.py",
+      "purpose": "Queryable evidence graph data layer (EVIDENCE-GRAPH-1).",
+      "subcommands": [
+        {
+          "name": "build",
+          "help": "Build the evidence graph for a project."
+        }
+      ],
+      "exports": [
+        "NodeType",
+        "RelationType",
+        "EvidenceNode",
+        "EvidenceEdge",
+        "EvidenceGraph",
+        "build_evidence_graph",
+        "graph_to_json",
+        "main"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_crossref_worker",
+      "invocation": "python -m infrastructure.reporting.native_crossref_worker",
+      "source_path": "infrastructure/reporting/native_crossref_worker.py",
+      "purpose": "Actual Source-audited Pandoc filter child; stdout contains only filter JSON.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_dependency_preparation",
+      "invocation": "python -m infrastructure.reporting.native_dependency_preparation",
+      "source_path": "infrastructure/reporting/native_dependency_preparation.py",
+      "purpose": "Finite official npm asset preparation, bound to exact source lock integrity.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_document_preparation",
+      "invocation": "python -m infrastructure.reporting.native_document_preparation",
+      "source_path": "infrastructure/reporting/native_document_preparation.py",
+      "purpose": "Prepare exact Source-selected document providers; no runtime acceptance claim.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_epub_observer",
+      "invocation": "python -m infrastructure.reporting.native_epub_observer",
+      "source_path": "infrastructure/reporting/native_epub_observer.py",
+      "purpose": "Real EPUBCheck and native reader conversion with exact byte custody.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_epub_preparation",
+      "invocation": "python -m infrastructure.reporting.native_epub_preparation",
+      "source_path": "infrastructure/reporting/native_epub_preparation.py",
+      "purpose": "Prepare the pinned official EPUBCheck bundle in a fresh owned directory.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_failed_transport",
+      "invocation": "python -m infrastructure.reporting.native_failed_transport",
+      "source_path": "infrastructure/reporting/native_failed_transport.py",
+      "purpose": "Bounded preservation of failed cold-launch evidence, without acceptance.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_format_acceptance",
+      "invocation": "python -m infrastructure.reporting.native_format_acceptance",
+      "source_path": "infrastructure/reporting/native_format_acceptance.py",
+      "purpose": "Supervised fresh native rendering; incomplete visual acceptance stays blocked.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_format_acceptance_worker",
+      "invocation": "python -m infrastructure.reporting.native_format_acceptance_worker",
+      "source_path": "infrastructure/reporting/native_format_acceptance_worker.py",
+      "purpose": "Fresh core execution and native observers for one admitted public project.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_format_browser_driver",
+      "invocation": "python -m infrastructure.reporting.native_format_browser_driver",
+      "source_path": "infrastructure/reporting/native_format_browser_driver.py",
+      "purpose": "Finite loopback-only Chromium DevTools driver using the standard library.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_format_browser_oracles",
+      "invocation": "python -m infrastructure.reporting.native_format_browser_oracles",
+      "source_path": "infrastructure/reporting/native_format_browser_oracles.py",
+      "purpose": "Real isolated Chromium DOM, reflow and screenshot observations.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_format_browser_semantic_controls",
+      "invocation": "python -m infrastructure.reporting.native_format_browser_semantic_controls",
+      "source_path": "infrastructure/reporting/native_format_browser_semantic_controls.py",
+      "purpose": "Real supervised math, citation and source-figure native browser controls.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_format_html_platform_font_probe",
+      "invocation": "python -m infrastructure.reporting.native_format_html_platform_font_probe",
+      "source_path": "infrastructure/reporting/native_format_html_platform_font_probe.py",
+      "purpose": "Actual Darwin/Linux font-file resolution and source-codepoint glyph observations.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_hosted_reader",
+      "invocation": "python -m infrastructure.reporting.native_hosted_reader",
+      "source_path": "infrastructure/reporting/native_hosted_reader.py",
+      "purpose": "Cold installed Source reader with actual authenticated original custody.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_installed_custody_capture",
+      "invocation": "python -m infrastructure.reporting.native_installed_custody_capture",
+      "source_path": "infrastructure/reporting/native_installed_custody_capture.py",
+      "purpose": "Observe the real cold installed SDK against its separately admitted wheel.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_installed_launcher",
+      "invocation": "python -m infrastructure.reporting.native_installed_launcher",
+      "source_path": "infrastructure/reporting/native_installed_launcher.py",
+      "purpose": "Prepare a fresh Source-declared wheel and supervise its cold native role.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_installed_preflight",
+      "invocation": "python -m infrastructure.reporting.native_installed_preflight",
+      "source_path": "infrastructure/reporting/native_installed_preflight.py",
+      "purpose": "Genuine cold native diagnostic lifecycle; never a complete release receipt.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_mermaid_all_source_worker",
+      "invocation": "python -m infrastructure.reporting.native_mermaid_all_source_worker",
+      "source_path": "infrastructure/reporting/native_mermaid_all_source_worker.py",
+      "purpose": "Thin installed-SDK entry point for the original complete28 Source component.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_mermaid_svg_controls",
+      "invocation": "python -m infrastructure.reporting.native_mermaid_svg_controls",
+      "source_path": "infrastructure/reporting/native_mermaid_svg_controls.py",
+      "purpose": "Source-owned controls mutating actual original Mermaid SVG output bytes.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_office_diagram_control_worker",
+      "invocation": "python -m infrastructure.reporting.native_office_diagram_control_worker",
+      "source_path": "infrastructure/reporting/native_office_diagram_control_worker.py",
+      "purpose": "One actual Source-owned Office child, invoked only by its original supervisor.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_office_observer",
+      "invocation": "python -m infrastructure.reporting.native_office_observer",
+      "source_path": "infrastructure/reporting/native_office_observer.py",
+      "purpose": "Bounded native Office conversion; package parsing never grants layout acceptance.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_office_scientific_controls",
+      "invocation": "python -m infrastructure.reporting.native_office_scientific_controls",
+      "source_path": "infrastructure/reporting/native_office_scientific_controls.py",
+      "purpose": "Genuine bounded scientific native Office controls, including preserved-content ink mutants.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_pdf_citation_replay",
+      "invocation": "python -m infrastructure.reporting.native_pdf_citation_replay",
+      "source_path": "infrastructure/reporting/native_pdf_citation_replay.py",
+      "purpose": "Current-reader citation regeneration and exact native glyph/ink observations.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_pdf_whole_control_worker",
+      "invocation": "python -m infrastructure.reporting.native_pdf_whole_control_worker",
+      "source_path": "infrastructure/reporting/native_pdf_whole_control_worker.py",
+      "purpose": "Fixed selected-SDK original whole-PDF page/occurrence control child.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_pitch_control_worker",
+      "invocation": "python -m infrastructure.reporting.native_pitch_control_worker",
+      "source_path": "infrastructure/reporting/native_pitch_control_worker.py",
+      "purpose": "One fixed selected-SDK child for a complete configured Pitch control axis.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_print_artifact_controls",
+      "invocation": "python -m infrastructure.reporting.native_print_artifact_controls",
+      "source_path": "infrastructure/reporting/native_print_artifact_controls.py",
+      "purpose": "Actual subprocess controls over configured print outputs and source witnesses.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_projection_checks",
+      "invocation": "python -m infrastructure.reporting.native_projection_checks",
+      "source_path": "infrastructure/reporting/native_projection_checks.py",
+      "purpose": "Actual per-page projected glyph checks, retaining unsupported visual gates.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_slide_controls",
+      "invocation": "python -m infrastructure.reporting.native_slide_controls",
+      "source_path": "infrastructure/reporting/native_slide_controls.py",
+      "purpose": "Actual baseline/later-page generic slide source/font/clipping/pixel controls.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_stage_child_worker",
+      "invocation": "python -m infrastructure.reporting.native_stage_child_worker",
+      "source_path": "infrastructure/reporting/native_stage_child_worker.py",
+      "purpose": "One fixed child that independently admits Source before an existing stage.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.native_workflow_transport",
+      "invocation": "python -m infrastructure.reporting.native_workflow_transport",
+      "source_path": "infrastructure/reporting/native_workflow_transport.py",
+      "purpose": "Validate bounded transport DATA for the Source-declared upload steps.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.reporting.original_job_outcome",
+      "invocation": "python -m infrastructure.reporting.original_job_outcome",
+      "source_path": "infrastructure/reporting/original_job_outcome.py",
+      "purpose": "Surface original job failures early; this summary never grants acceptance.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.project_verifier",
+      "invocation": "python -m infrastructure.reporting.project_verifier",
+      "source_path": "infrastructure/reporting/project_verifier.py",
+      "purpose": "Structured custom-verifier contract for single-project Stage 01 runs.",
+      "subcommands": [],
+      "exports": [
+        "DEFAULT_PROJECT_VERIFIER_TIMEOUT_SECONDS",
+        "PROJECT_TEST_COMMAND_SHA_ENV",
+        "PROJECT_TEST_PROJECT_ENV",
+        "PROJECT_TEST_RECEIPT_ENV",
+        "PROJECT_TEST_RECEIPT_SCHEMA",
+        "PROJECT_TEST_RUN_ID_ENV",
+        "ProjectVerifierError",
+        "build_project_verifier_execution_command",
+        "project_test_command_sha256",
+        "run_declared_project_verifier",
+        "validate_project_test_command"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.release_readiness",
+      "invocation": "python -m infrastructure.reporting.release_readiness",
+      "source_path": "infrastructure/reporting/release_readiness.py",
+      "purpose": "No-network candidate and published acceptance for the full public roster.",
+      "subcommands": [],
+      "exports": [
+        "CoverageFacts",
+        "DocsLintStatus",
+        "EvidenceGraphStatus",
+        "PipelineState",
+        "ProjectCoverage",
+        "ReleaseMetadata",
+        "ReleaseReadinessReport",
+        "collect_coverage_facts",
+        "collect_docs_lint",
+        "collect_evidence_graph",
+        "collect_pipeline_state",
+        "collect_release_metadata",
+        "collect_release_readiness",
+        "main",
+        "render_html",
+        "render_markdown"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.reporting.required_acceptance_aggregate",
+      "invocation": "python -m infrastructure.reporting.required_acceptance_aggregate",
+      "source_path": "infrastructure/reporting/required_acceptance_aggregate.py",
+      "purpose": "Combine original required evidence; publish only independently passed candidates.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.rules.linking",
+      "invocation": "python -m infrastructure.rules.linking",
+      "source_path": "infrastructure/rules/linking.py",
+      "purpose": "Symlink private lifecycle rules into the template checkout.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.search.connectors",
+      "invocation": "python -m infrastructure.search.connectors",
+      "source_path": "infrastructure/search/connectors/cli.py",
+      "purpose": "CLI for the connector registry — ``list-dbs`` and ``search`` subcommands.",
+      "subcommands": [
+        {
+          "name": "list-dbs",
+          "help": "List all registered connectors"
+        },
+        {
+          "name": "search",
+          "help": "Search a connector"
+        }
+      ],
+      "exports": [
+        "CatalogEntry",
+        "Connector",
+        "ConnectorDomain",
+        "ConnectorError",
+        "ConnectorHit",
+        "FetchOptions",
+        "SearchOptions",
+        "ConnectorHttpClient",
+        "ConnectorHttpError",
+        "ConnectorRegistry",
+        "ConnectorSearchConfig",
+        "load_connector_search_config",
+        "ArxivConnector",
+        "BiorxivConnector",
+        "CrossrefConnector",
+        "EuropePMCConnector",
+        "OpenAlexConnector",
+        "PDBConnector",
+        "SemanticScholarConnector",
+        "UniProtConnector",
+        "get_registry",
+        "reset_registry",
+        "list_connectors",
+        "search_connector"
+      ],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.search.deep_research",
+      "invocation": "python -m infrastructure.search.deep_research",
+      "source_path": "infrastructure/search/deep_research/cli.py",
+      "purpose": "Command-line interface for deep research dispatch.",
+      "subcommands": [
+        {
+          "name": "providers",
+          "help": "list providers usable with current environment"
+        },
+        {
+          "name": "submit",
+          "help": "submit a query and print the job handle"
+        },
+        {
+          "name": "poll",
+          "help": "poll a submitted job once and print its state"
+        },
+        {
+          "name": "cancel",
+          "help": "cancel a running background job so it stops billing"
+        },
+        {
+          "name": "run-project",
+          "help": "package a project tree, run providers to completion, save reports"
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit"
+        }
+      ],
+      "exports": [
+        "DEFAULT_GEMINI_AGENT",
+        "DEFAULT_OPENAI_MODEL",
+        "DeepResearchAnalysis",
+        "DeepResearchCitation",
+        "DeepResearchClient",
+        "DeepResearchConfig",
+        "DeepResearchJobHandle",
+        "DeepResearchMCPServer",
+        "DeepResearchReportBundle",
+        "DeepResearchRequest",
+        "DeepResearchResult",
+        "DeepResearchSources",
+        "DeepResearchProjectContext",
+        "DeepResearchWaitTimeout",
+        "GeminiDeepResearchError",
+        "GeminiDeepResearchProvider",
+        "OpenAIDeepResearchError",
+        "OpenAIDeepResearchProvider",
+        "build_project_deep_research_request",
+        "build_gemini_payload",
+        "build_gemini_tools",
+        "build_openai_payload",
+        "build_openai_tools",
+        "collect_project_context",
+        "save_deep_research_result",
+        "save_deep_research_results"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.search.exa",
+      "invocation": "python -m infrastructure.search.exa",
+      "source_path": "infrastructure/search/exa/cli.py",
+      "purpose": "Command-line interface for the Exa search interfaces.",
+      "subcommands": [
+        {
+          "name": "search",
+          "help": "POST /search"
+        },
+        {
+          "name": "contents",
+          "help": "POST /contents"
+        },
+        {
+          "name": "answer",
+          "help": "POST /answer"
+        },
+        {
+          "name": "find-similar",
+          "help": "POST /findSimilar"
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit"
+        }
+      ],
+      "exports": [
+        "API_KEY_ENV",
+        "DEFAULT_BASE_URL",
+        "DEFAULT_SEARCH_TYPE",
+        "VALID_SEARCH_TYPES",
+        "AnswerResponse",
+        "ContentsResponse",
+        "ExaAnswerInterface",
+        "ExaClient",
+        "ExaConfig",
+        "ExaContentsInterface",
+        "ExaError",
+        "ExaFindSimilarInterface",
+        "ExaHttpClient",
+        "ExaResponse",
+        "ExaResult",
+        "ExaSearchInterface",
+        "Grounding",
+        "SearchOutput",
+        "SearchResponse",
+        "UrllibExaHttpClient"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.search.literature",
+      "invocation": "python -m infrastructure.search.literature",
+      "source_path": "infrastructure/search/literature/cli.py",
+      "purpose": "Command-line interface for literature search.",
+      "subcommands": [
+        {
+          "name": "search",
+          "help": "Run a query and emit JSON."
+        },
+        {
+          "name": "to-bibtex",
+          "help": "Run a query and emit BibTeX."
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit"
+        }
+      ],
+      "exports": [
+        "Paper",
+        "SearchQuery",
+        "SearchResult",
+        "merge_papers",
+        "SearchBackend",
+        "LocalBackend",
+        "CrossrefBackend",
+        "ArxivBackend",
+        "PaperclipBackend",
+        "HttpClient",
+        "UrllibHttpClient",
+        "HttpResponse",
+        "BackendError",
+        "LiteratureClient",
+        "SearchCache",
+        "SEARCH_CACHE_SCHEMA_VERSION",
+        "query_cache_key",
+        "query_identity",
+        "validate_cache_payload",
+        "AbstractFetcher",
+        "FulltextFetcher",
+        "FetchResult",
+        "enrich_papers",
+        "write_corpus"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.search.monid",
+      "invocation": "python -m infrastructure.search.monid",
+      "source_path": "infrastructure/search/monid/cli.py",
+      "purpose": "Command-line interface for the Monid client.",
+      "subcommands": [
+        {
+          "name": "discover",
+          "help": "POST /v1/discover"
+        },
+        {
+          "name": "inspect",
+          "help": "POST /v1/inspect"
+        },
+        {
+          "name": "run",
+          "help": "POST /v1/run"
+        },
+        {
+          "name": "get-run",
+          "help": "GET /v1/runs/:runId"
+        },
+        {
+          "name": "balance",
+          "help": "GET /v1/wallet/balance"
+        },
+        {
+          "name": "pricing-table",
+          "help": "print search API USD/1k comparison (offline)"
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit"
+        }
+      ],
+      "exports": [
+        "API_KEY_ENV",
+        "DEFAULT_BASE_URL",
+        "DiscoverHit",
+        "DiscoverResponse",
+        "EndpointPrice",
+        "InspectResponse",
+        "Money",
+        "MonidClient",
+        "MonidConfig",
+        "MonidError",
+        "MonidHttpClient",
+        "MonidResponse",
+        "RunRecord",
+        "LAST_REVIEWED",
+        "SEARCH_API_PRICES",
+        "SearchApiPrice",
+        "UrllibMonidHttpClient",
+        "WalletBalance",
+        "format_pricing_table",
+        "sorted_by_cost"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.sia",
+      "invocation": "python -m infrastructure.sia",
+      "source_path": "infrastructure/sia/cli.py",
+      "purpose": "CLI for SIA task validation and run inspection.",
+      "subcommands": [
+        {
+          "name": "validate",
+          "help": "Validate task directory layout"
+        },
+        {
+          "name": "inspect-run",
+          "help": "Summarize run_summary.json"
+        },
+        {
+          "name": "schema",
+          "help": "Print this CLI's parameter schema as JSON and exit"
+        }
+      ],
+      "exports": [
+        "AgentExecutionLog",
+        "EvaluationResult",
+        "GenerationArtifacts",
+        "GenerationState",
+        "RunConfig",
+        "TaskLayout",
+        "append_generation",
+        "init_context",
+        "load_agent_execution",
+        "read_results_json",
+        "run_evaluation",
+        "run_sia_loop",
+        "validate_task_dir",
+        "write_results_json"
+      ],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.skills",
+      "invocation": "python -m infrastructure.skills",
+      "source_path": "infrastructure/skills/cli.py",
+      "purpose": "CLI for skill discovery and manifest generation.",
+      "subcommands": [
+        {
+          "name": "list-json",
+          "help": "Print skills as JSON to stdout"
+        },
+        {
+          "name": "write",
+          "help": "Write skill manifest JSON"
+        },
+        {
+          "name": "write-index",
+          "help": "Write generated Markdown skills index"
+        },
+        {
+          "name": "check",
+          "help": "Verify manifest matches discovery"
+        },
+        {
+          "name": "check-all-exports",
+          "help": "Audit every public Python module under <audit-root> for missing __all__"
+        },
+        {
+          "name": "check-contracts",
+          "help": "Validate docs/prompts SKILL.md workflow metadata contracts"
+        },
+        {
+          "name": "operations-list-json",
+          "help": "Print the machine-readable catalog of agent-invocable CLI operations"
+        },
+        {
+          "name": "operations-write",
+          "help": "Write the operations manifest JSON (machine-readable CLI catalog)"
+        },
+        {
+          "name": "operations-check",
+          "help": "Verify the operations manifest matches live discovery"
+        },
+        {
+          "name": "runtime-status",
+          "help": "Audit pinned Agent Skills across Codex, Claude Code, and Hermes"
+        },
+        {
+          "name": "runtime-install",
+          "help": "Reversibly install pinned Agent Skills across all three runtimes"
+        }
+      ],
+      "exports": [
+        "DEFAULT_SKILL_SEARCH_ROOTS",
+        "DEFAULT_OPERATION_SEARCH_ROOTS",
+        "OperationDescriptor",
+        "SkillDescriptor",
+        "SubcommandInfo",
+        "build_skill_index_markdown",
+        "build_manifest_payload",
+        "build_operations_payload",
+        "check_skill_contracts",
+        "discover_operations",
+        "discover_skills",
+        "iter_skill_paths",
+        "iter_contract_skill_paths",
+        "load_manifest",
+        "load_operations_manifest",
+        "load_skill_descriptor",
+        "manifest_matches_discovery",
+        "manifest_skill_dicts_for_prompt",
+        "operation_descriptors_as_json_serializable",
+        "operations_manifest_matches_discovery",
+        "skill_descriptors_as_json_serializable",
+        "split_yaml_frontmatter",
+        "validate_skill_contract_file",
+        "write_operations_manifest",
+        "write_skill_manifest"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.steganography.start_tpm_backend",
+      "invocation": "python -m infrastructure.steganography.start_tpm_backend",
+      "source_path": "infrastructure/steganography/start_tpm_backend.py",
+      "purpose": "Start a software TPM backend for Kmyth seal/unseal on macOS.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.steganography.swtpm_mssim_proxy",
+      "invocation": "python -m infrastructure.steganography.swtpm_mssim_proxy",
+      "source_path": "infrastructure/steganography/swtpm_mssim_proxy.py",
+      "purpose": "TCP proxy that bridges the Microsoft TPM Simulator (mssim) TCTI protocol",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.tools.linking",
+      "invocation": "python -m infrastructure.tools.linking",
+      "source_path": "infrastructure/tools/linking.py",
+      "purpose": "Symlink private lifecycle tools into the template checkout.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.transmission.transmission_page_check",
+      "invocation": "python -m infrastructure.transmission.transmission_page_check",
+      "source_path": "infrastructure/transmission/transmission_page_check.py",
+      "purpose": "Validate transmission bookends occupy exactly one PDF page each.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.validation.cli",
+      "invocation": "python -m infrastructure.validation.cli",
+      "source_path": "infrastructure/validation/cli/__main__.py",
+      "purpose": "Allow `python -m infrastructure.validation.cli`.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.validation.docs.scanner",
+      "invocation": "python -m infrastructure.validation.docs.scanner",
+      "source_path": "infrastructure/validation/docs/scanner.py",
+      "purpose": "Comprehensive documentation scan and improvement analysis.",
+      "subcommands": [],
+      "exports": [
+        "DocumentationScanner",
+        "ScanAccuracyIssue",
+        "CompletenessGap",
+        "DocumentationFile",
+        "LinkIssue",
+        "QualityIssue",
+        "ScanResults"
+      ],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.validation.integrity.check_links",
+      "invocation": "python -m infrastructure.validation.integrity.check_links",
+      "source_path": "infrastructure/validation/integrity/check_links.py",
+      "purpose": "CLI entry point for documentation link and reference audits.",
+      "subcommands": [],
+      "exports": [
+        "main",
+        "run_link_audit"
+      ],
+      "effect": "read_only"
+    },
+    {
+      "module": "infrastructure.validation.integrity.link_validator",
+      "invocation": "python -m infrastructure.validation.integrity.link_validator",
+      "source_path": "infrastructure/validation/integrity/link_validator.py",
+      "purpose": "Link validation utilities for documentation.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    },
+    {
+      "module": "infrastructure.validation.repo.scanner",
+      "invocation": "python -m infrastructure.validation.repo.scanner",
+      "source_path": "infrastructure/validation/repo/scanner.py",
+      "purpose": "Repository-wide accuracy and completeness scan.",
+      "subcommands": [],
+      "exports": [],
+      "effect": "mutating"
+    }
+  ]
+}

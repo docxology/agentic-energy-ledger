@@ -1,0 +1,348 @@
+{
+  "entries": [
+    {
+      "contract_match": true,
+      "path": "output/data/storybook_manifest.json",
+      "sha256": "3af1ca175d98975a2d29348a86015bd294b990fff3f205b074d42c30c08131d4",
+      "size_bytes": 12446,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_contact_sheet.png",
+      "sha256": "4a32476317e8e25bf2f4f720ccce55b5a15afa14738e6ff6210bc528659b09d3",
+      "size_bytes": 981712,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/00_cover.png",
+      "sha256": "6ae237f530856ee829d1f498f40b8e2ef186d28fd43488c321b0c9b89c0638d4",
+      "size_bytes": 93904,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/01_publication_information.png",
+      "sha256": "1785d58d8af2b8f0f28fddbd342268cc4943330ba60bdf0a7f347e9f475b906e",
+      "size_bytes": 116258,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/02_square_house.png",
+      "sha256": "d41025307f1e9276ab675ba79a4fa40a7365618c070eff04d91851c7cd386e56",
+      "size_bytes": 72351,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/03_pointed_house.png",
+      "sha256": "1eeb50e5f73f6c0b41a802a612240fc558ec4feacd627ffbf9b52cabf8f631a5",
+      "size_bytes": 121334,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/04_valley_symbol.png",
+      "sha256": "0a622c842d35e6f2f360c872e4a4a3e0882145446ccf665658b3ab5ec83c7bef",
+      "size_bytes": 98415,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/05_first_connection.png",
+      "sha256": "a534c5f4468d9b6d5bd8cf15725ff59091669e1b88cb5cda3a2aa6402f9611d6",
+      "size_bytes": 84352,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/06_tetra_inside_cube.png",
+      "sha256": "2ffa247304d8f20792ca61403f2b03ef9c74cd0e7b1121440384567da085b648",
+      "size_bytes": 130783,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/07_mirror_families.png",
+      "sha256": "36bcb78d67b00340b3293a1c615746ed0b00b723070e2e5a4db730181f0359a5",
+      "size_bytes": 70798,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/08_bridge_of_edges.png",
+      "sha256": "eafd4a5d3020ecac2c8d21822964dad53a80b728ff032cfe37b5a705b1d2cfe0",
+      "size_bytes": 83349,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/09_shadow_school.png",
+      "sha256": "29ac77d01b37a34644a9723f04409d673053d8adbea9114b8919baccac67c43c",
+      "size_bytes": 85612,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/10_tensegrity_lantern.png",
+      "sha256": "95ffeddafccfb26d0873745c0c8415dc27133cc2cd728ee683512a536a559833",
+      "size_bytes": 129110,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/11_vector_garden.png",
+      "sha256": "b48e214356b348f5903f32a97d86db663cdbbe8990cd1c00dd7959d8d1bbcd17",
+      "size_bytes": 106244,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/12_mega_symbol.png",
+      "sha256": "9f142ef96d3a7644191ef3dc9386bac780b54c43a20c1980458cdd3131fa2101",
+      "size_bytes": 98335,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/storybook_pages/13_shared_home.png",
+      "sha256": "a3b67fafcb1217af27e1d66cea21557fb5b9518dce7a59f6f64cbc7f761de2a2",
+      "size_bytes": 134055,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/pdf/template_storybook_combined.pdf",
+      "sha256": "b746f5c334780fc4f45384f3d4b6f234bafddb9f0c742c8d8ef1b253e8171821",
+      "size_bytes": 44982,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/pdf/the-shape-between.pdf",
+      "sha256": "6accdd75d5ba9661ef15c1be784c2e44ab5646245d93aa1802e41aa2d62900e5",
+      "size_bytes": 1492680,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/reports/manuscript_composition.json",
+      "sha256": "a650891bedb0103173b95bc5958ffa176ef71cea9f6e83b33809bc244923ab90",
+      "size_bytes": 1704,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/reports/storybook_summary.md",
+      "sha256": "a77d15f40d5f088a303407b15456913de04f090f8b1a6c45629b9399d61000b7",
+      "size_bytes": 219,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/reports/test_results.json",
+      "sha256": "0c55714dd04f3a6c7f2cc5c3974e08a9a3bca256bb81fbcf53ce03819e5afd34",
+      "size_bytes": 2164,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/reports/test_results.md",
+      "sha256": "5f5b90b4b46791fe1920e678aa34623a651883f6788b0e897e90d28efd68db45",
+      "size_bytes": 289,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/slides/00_abstract_slides.pdf",
+      "sha256": "31ee3dd6bb3920fb1f6eb4d773a5113c78bd2fa960454a02e7726f4a0497e7d9",
+      "size_bytes": 14068,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/slides/01_introduction_slides.pdf",
+      "sha256": "270e5a396607d0b90811f5ececb5cd3a919ea0dd906edf89ab6ff20fb86f7dc7",
+      "size_bytes": 7698,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/slides/02_architecture_slides.pdf",
+      "sha256": "d7389835dfd28581c45448800c2ed8c7e634c79382629b9f6f029da71ef17938",
+      "size_bytes": 15052,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/slides/03_story_and_graphics_slides.pdf",
+      "sha256": "d9098ef28584de5db056216e337c64d23257529d1afb312bad9ae871f4d961b4",
+      "size_bytes": 12241,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/slides/04_reproducibility_slides.pdf",
+      "sha256": "5e915e2171bd5f3dddf5a52fbe44a379ced2e92b1326fc768109565e927a6da8",
+      "size_bytes": 8007,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/slides/99_references_slides.pdf",
+      "sha256": "942586b8fe93422c8c0f947770f67d7fcfbe153b5e9b353ebe60b576e516118c",
+      "size_bytes": 6865,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/_combined_manuscript.md",
+      "sha256": "9b1e3fe9a6597233b3258ce6a617c1abb921ab29c877aee1373bc6fc9888ae5e",
+      "size_bytes": 6013,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/source-web-fonts.js",
+      "sha256": "0109f374e3beab2adfc6373df6c5ee7126f035c6155c73dbb97c09a41a6b296c",
+      "size_bytes": 1975181,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/favicon.ico",
+      "sha256": "6ca6e9ffbb22550f6d94bf216e743cc7469a7fc50d8dcf0737b11bf800de7dad",
+      "size_bytes": 121,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/index.html",
+      "sha256": "be7fbc314f8ab54e2e343177c26fb6d7f02093d57dd3432ef2d8181c154ac107",
+      "size_bytes": 25831,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__00_abstract.html",
+      "sha256": "c041c3aaddf572962b7e82ca7a28e0c63a74fbf0172fbbe4d27b38e9f9c1e4c3",
+      "size_bytes": 20191,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__01_introduction.html",
+      "sha256": "358dfa8b70512b635daf9fcadbc11f5090a50315821c13ef0a3798744c0daa11",
+      "size_bytes": 19731,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__02_architecture.html",
+      "sha256": "cd63740af538e5af23c62881f2aea9992b30d5b11b380740c9771f631791d7ce",
+      "size_bytes": 19930,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__03_story_and_graphics.html",
+      "sha256": "9f68be0705e82d349d564ce5181f460c569bba436219b518d5e942fb2cf14db1",
+      "size_bytes": 20167,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__04_reproducibility.html",
+      "sha256": "ce785e4953d26c1d0707e96c745b85fd76c98d8d1f82f15b82434307dd756778",
+      "size_bytes": 19557,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__99_references.html",
+      "sha256": "c712df1737b3d84f7ec1f6071381d6e2f917fd814e38a076def948ff7ccec89b",
+      "size_bytes": 19150,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    }
+  ],
+  "inventory_mode": "stable-shippable-output-v1",
+  "issues": []
+}

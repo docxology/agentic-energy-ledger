@@ -1,0 +1,535 @@
+# Research Project Template Configuration
+#
+# This is a comprehensive template for research projects with test-driven development,
+# automated PDF generation, and professional documentation structure.
+#
+# For documentation and usage, see:
+# - README.md - Project overview and quick start
+# - docs/RUN_GUIDE.md - Pipeline and command guide
+# - docs/architecture/two-layer-architecture.md - System design overview
+# - docs/architecture/thin-orchestrator-summary.md - Thin orchestrator pattern
+# - docs/usage/examples-showcase.md - Example projects and workflows
+#
+# Repository: https://github.com/docxology/template
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "research-project-template"
+version = "5.2.0"
+description = "A comprehensive template for research projects with test-driven development, automated PDF generation, and professional documentation structure"
+authors = [{ name = "Research Template Team" }]
+readme = "README.md"
+requires-python = ">=3.14"
+keywords = ["research", "template", "academic", "scientific", "documentation", "pdf-generation", "test-driven-development"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Text Processing :: Markup",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+  # numpy and matplotlib are core because infrastructure/scientific/ uses them for
+  # benchmarking and figure generation — not optional for projects using this template
+  "numpy>=1.22",
+  "pyyaml>=6.0",
+  # Publication placeholder audits need CommonMark block source maps so only
+  # actual code blocks are excluded from fail-closed rendered-text scanning.
+  "markdown-it-py>=4.0.0",
+  # 13.0.0 is the first Pillow release with no open advisory: 12.3.0 carries 130 critical and 598 high alerts in this repository. Do not lower this floor.
+  "pillow>=13.0.0",
+  "matplotlib>=3.7",
+  # Archive rendering canonicalizes PDFs whenever SOURCE_DATE_EPOCH is set.
+  # 6.21.4 is the first pypdf release with no open advisory: the pinned floors carried 18 advisories and 326 open Dependabot alerts in this repository. Do not lower this floor.
+  "pypdf>=6.21.4",
+  # scipy, scikit-learn, wordcloud, rdflib are in [scientific] optional group — install with:
+  # uv sync --group scientific
+  # requests is in the [llm] dep group — install with: uv sync --group llm
+  # defusedxml: infrastructure/search/connectors parses XML/Atom feeds from
+  # external APIs (arXiv, etc.) — the repo's XML parser policy
+  # (tests/infra_tests/validation/test_xml_parser_policy.py) requires
+  # defusedxml over stdlib xml.etree.ElementTree to avoid XXE-class issues.
+  "defusedxml>=0.7.1",
+]
+
+[project.scripts]
+research-template = "infrastructure.orchestration.cli:main"
+
+[project.optional-dependencies]
+scientific = ["pandas>=2.0.0", "rdflib>=7.0.0", 'wordcloud>=1.9.0; python_version < "3.15"', "scikit-learn>=1.3.0"]
+llm = ["requests>=2.31.0"]
+rendering = ["reportlab>=4.0.0", "pdfplumber>=0.11.0"]
+rendering-pptx = ["python-pptx>=1.0.0"]
+dashboard = ["plotly>=5.0.0"]
+dotenv = ["python-dotenv>=1.2.2"]
+steganography = ["cryptography>=50.0.0", "qrcode[pil]>=8.2", "python-barcode>=0.15"]
+# Imported from upstream rather than vendored: the container format is the
+# docxplus project's to specify, and this repository stays the rendering engine.
+# Pinned to the released tag so an export is reproducible.
+docxplus = ["docxplus @ git+https://github.com/docxology/docxplus@v1.0.1"]
+monitoring = ["psutil>=5.9.0"]
+publishing = ["huggingface-hub>=0.35.0", "twine>=5.0.0"]
+deep-research = ["google-genai>=1.0", "openai>=1.60", "python-dotenv>=1.2.2"]
+
+# Repository development groups below are intentionally separate from the
+# installable package extras above. ``uv sync`` uses these groups for CI and
+# contributor tooling; pip users select extras such as ``[rendering]``.
+
+[dependency-groups]
+# Optional scientific computing (used by act_inf_metaanalysis project; not needed for core template)
+scientific = [
+  "scipy>=1.10.0",
+  "pandas>=2.0.0",
+  "rdflib>=7.0.0",
+  'wordcloud>=1.9.0; python_version < "3.15"',
+  "scikit-learn>=1.3.0",
+]
+# Optional LLM integration (requires running Ollama server and requests HTTP library)
+llm = [
+  "requests>=2.31.0",
+]
+# Optional rendering enhancements (lazily imported in manuscript_overview.py and pdf_validator.py)
+rendering = [
+  "reportlab>=4.0.0",
+  "pdfplumber>=0.11.0",
+]
+# Optional dashboard generation (lazily imported in dashboard_generator.py)
+dashboard = [
+  "plotly>=5.0.0",
+]
+# Optional PPTX rendering (infrastructure/rendering/pptx_deck.py; used by
+# template_pitch_deck). Opt-in — not in default-groups — so `uv sync` at repo
+# root does not pull in python-pptx for projects that never touch slide decks.
+rendering-pptx = [
+  "python-pptx>=1.0.0",
+]
+# Optional .env file loading (used in infrastructure/core/credentials.py, gracefully absent)
+dotenv = [
+  "python-dotenv>=1.2.2",
+]
+# Optional barcode generation for steganography module (gracefully absent)
+steganography = [
+  "cryptography>=50.0.0",  # >=50.0.0 fixes PYSEC-2026-3552 (pip-audit gate)
+  "qrcode[pil]>=8.2",
+  "python-barcode>=0.15",
+]
+# Optional resource monitoring (gracefully absent via try/except in logging_utils.py)
+monitoring = [
+  "psutil>=5.9.0",
+]
+# Optional publishing clients: huggingface_hub enables Git-LFS uploads of large/binary
+# artifacts (e.g. PDFs) in infrastructure/publishing/huggingface/adapter.py (the adapter
+# falls back to its dependency-free raw-HTTP path when this group is absent); twine is
+# the upload backend infrastructure/publishing/pypi/upload.py shells out to via
+# `sys.executable -m twine`.
+publishing = [
+  "huggingface-hub>=0.35.0",
+  "twine>=5.0.0",
+]
+# DisCoPy (string diagrams for projects/cognitive_case_diagrams; in default-groups so
+# `uv sync` at repo root matches CI `uv sync --group discopy` and those tests pass locally)
+discopy = [
+    "discopy>=1.0.0",
+    # hypothesis: see [dependency-groups] dev (root pytest loads _hypothesis_pytestplugin)
+]
+# Required by the public template_active_inference exemplar's real simulation,
+# validation-spine, and reproducibility replay tests. Keep this separate from
+# the reusable Layer-1 package extras: opt in with --group active-inference
+# for its owning tests; ordinary core bootstrap does not activate this group.
+active-inference = [
+    "inferactively-pymdp==1.0.5",
+]
+# Opt-in timeseries forecasting benchmarks (tests/integration/test_timeseries_benchmarks.py)
+timeseries-bench = [
+    "statsmodels>=0.14.0",
+    "lightgbm>=4.0.0",
+    "scikit-learn>=1.3.0",  # required by lightgbm.sklearn for bench forecasts
+]
+# Development dependencies (replaces deprecated tool.uv.dev-dependencies)
+dev = [
+    "hypothesis>=6.151.11",
+    "pre-commit>=4.0.0",
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-httpserver>=1.0.8",  # Local HTTP test server for no-mocks policy
+    "pytest-timeout>=2.0",  # Test timeout plugin to prevent hanging tests
+    "mypy>=1.17.1",
+    "pip-audit>=2.0.0",
+    "bandit>=1.7.0",
+    "pytest-asyncio>=1.3.0",
+    "pytest-benchmark>=5.0.0",  # Opt-in performance benches under tests/infra_tests/benchmark/ (see MED6)
+    "iniconfig>=2.3.0",
+    "types-requests>=2.32.4.20260107",
+    "types-pyyaml>=6.0.12.20250915",
+    "ruff>=0.15.21",
+    # Pinned code-health scanner for the supported Python 3.12+ runtime.
+    "desloppify @ git+https://github.com/peteromallet/desloppify.git@19b9ebebcf449dd7074f30a7bdfdcd327d53cff6",
+    "pytest-xdist>=3.5",
+]
+deep-research = [
+    "google-genai>=1.0",
+    "openai>=1.60",
+    # Loads the repo .env (OPENAI_API_KEY / GEMINI_API_KEY) so `providers`,
+    # `submit`, and `run-project` see credentials without a manual `export`.
+    # config.ensure_dotenv_loaded() also has a built-in fallback parser, so the
+    # package still finds keys if this extra is somehow absent.
+    "python-dotenv>=1.2.2",
+]
+# Deterministic runtime and test dependencies for every canonical public
+# exemplar.  Network retrieval, model clients, and publishing remain separate
+# opt-in groups; this group is safe for a fresh offline local readiness run.
+public-exemplars = [
+    {include-group = "scientific"},
+    {include-group = "llm"},
+    {include-group = "monitoring"},
+    {include-group = "rendering-pptx"},
+    "pyyaml>=6.0",
+    "bibtexparser>=1.4.0",
+    "fuzzywuzzy>=0.18.0",
+    "jsonschema>=4.0.0",
+    "jinja2>=3.1.0",
+    "networkx>=3.0",
+    "python-dateutil>=2.8.0",
+    "python-levenshtein>=0.21.0",
+    "seaborn>=0.12.0",
+    "tqdm>=4.65.0",
+    "urllib3>=2.0.0",
+    "nbclient>=0.10.0",
+    "nbformat>=5.10.0",
+    "ipykernel>=6.29.0",
+]
+installed-build = [
+    "hatchling==1.32.4",
+    # 84.1.0 is the first setuptools release with no open advisory: 83.0.0 carries
+    # GHSA-xmj3-9gf7-h52w in every lock this group reaches. Do not lower this pin.
+    "setuptools==84.2.1",
+    "wheel==0.48.0",
+]
+
+[tool.uv]
+# uv-specific configuration
+managed = true  # Use uv's virtual environment management
+package = true  # Install Layer 1 and the research-template console entry point
+default-groups = [
+    "dev",
+    "rendering",
+    "discopy",
+    "steganography",
+    "public-exemplars",
+]
+# pip-api (via pip-audit) pins an older pip; keep the installer above its
+# published security floor as well as the runtime dependency set.
+override-dependencies = [
+    "pip>=26.2",
+    "pip-api>=0.0.35",  # Older vendored parser imports sre_constants, removed in supported Python.
+    "msgpack>=1.2.1",
+]
+
+[tool.uv.workspace]
+# Workspace configuration for multi-project support
+# Supports both standalone projects and nested projects within program directories
+members = []
+exclude = [
+    "projects/*/output",
+    "projects/*/*/output",
+    "output"
+]
+
+[tool.hatch.metadata]
+# The `docxplus` extra points at a git tag rather than PyPI, because docxplus is
+# published on GitHub and Zenodo and not (yet) on the index. Hatchling refuses a
+# PEP 508 direct reference by default — a sensible guard for anything destined for
+# PyPI, and one that has to be waived explicitly rather than worked around.
+allow-direct-references = true
+
+[tool.hatch.build]
+# Kmyth native build products belong to local provider custody, not the SDK.
+exclude = [
+    "/infrastructure/steganography/kmyth/bin",
+    "/infrastructure/steganography/kmyth/lib",
+    "/infrastructure/steganography/kmyth/obj",
+    "/infrastructure/steganography/kmyth/logger/obj",
+    "/infrastructure/steganography/kmyth/utils/obj",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["infrastructure"]
+# Twine 6.2.0's compatibility shim accepts Core Metadata only through 2.4.
+# This package needs no 2.5-only fields, so build both targets at the newest
+# version the release workflow's checker admits.
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+include = [
+    "/infrastructure",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+
+[tool.pytest.ini_options]
+# Pytest configuration (consolidated from pytest.ini)
+# projects/templates/template_code_project/src is the canonical example project; add other project src/ paths here if needed
+pythonpath = [".", "infrastructure", "projects/templates/template_code_project/src"]
+testpaths = ["tests", "tests/integration"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+# Declare strictness before addopts is parsed, including on older pytest versions.
+strict_markers = true
+addopts = "--import-mode=importlib --tb=short --strict-markers -W ignore::pytest.PytestDeprecationWarning --durations=10 -m \"not requires_ollama and not requires_docker and not network and not slow and not bench and not benchmark and not performance and not long_running and not private_project and not external_fixture\""
+timeout = 10  # Timeout individual tests after 10 seconds to prevent hanging
+timeout_method = "thread"  # Use thread-based timeout (safer for network operations)
+markers = [
+    "network: requires explicitly enabled live network access; provider eligibility and credentials must be verified before execution",
+    "requires_ollama: requires a live Ollama server and model; excluded by default and explicitly opt in with -m requires_ollama. See docs/development/optional-dependencies.md",
+    "requires_docker: requires an explicitly prepared Docker daemon; excluded by default",
+    "requires_latex: requires a LaTeX engine (xelatex/pdflatex); SKIPS via skip_if_no_latex when absent. Opt out: -m 'not requires_latex'. See docs/development/optional-dependencies.md",
+    "slow: mark test as slow running",
+    "integration: mark test as integration test",
+    "no_patch_llm_client: marks tests that need real default LLMClient behavior (opts out of autouse fixture)",
+    "bench: performance benchmark tests",
+    "benchmark: opt-in benchmark tests, including pytest-benchmark settings",
+    "performance: opt-in performance suite alias; excluded by default",
+    "long_running: heavy end-to-end test families; excluded by quick and release profiles",
+    "private_project: tests for private sidecar project tooling",
+    "external_fixture: tests requiring downloaded external fixture trees",
+    "requires_gate_artifacts: tests that consume a hydrated project gate-artifact cache",
+]
+# pytest-asyncio configuration
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+
+# Filter specific warnings that may still appear
+# These warnings come from pytest plugins and need explicit filtering
+filterwarnings = [
+    "ignore::DeprecationWarning:pytest_asyncio",
+    "ignore::PendingDeprecationWarning:pytest_asyncio",
+    "ignore::pytest.PytestDeprecationWarning",
+    "ignore::UserWarning",
+    "ignore::FutureWarning",
+    "ignore:The configuration option.*asyncio_default_fixture_loop_scope.*is unset",
+]
+
+[tool.coverage.run]
+# Coverage configuration (consolidated from .coveragerc)
+# Note: Test runners use --cov-datafile flags for isolation:
+#   - Infrastructure tests: --cov-datafile=.coverage.infra
+#   - Project tests: --cov-datafile=.coverage.project
+branch = true
+source = ["infrastructure", "projects/templates/template_code_project/src"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/tmp/*",
+    "*/temp/*",
+    "*/site-packages/*",
+    "projects/templates/template_code_project/src/analysis.py",
+    "projects/templates/template_code_project/src/dashboard.py",
+    # figures.py is the figure-generator extraction split out of analysis.py;
+    # the 6 generate_* functions are exercised only through
+    # scripts/optimization_analysis.py (end-to-end pipeline run), not in the
+    # gate-time unit test suite.
+    "projects/templates/template_code_project/src/figures.py",
+    "/private/var/folders/*",
+]
+
+[tool.coverage.report]
+# fail_under = 70 is a global fallback setting
+# Individual test runs use 60% (infrastructure) and 90% (project) thresholds
+# See AGENTS.md#coverage-system and docs/BUILD_SYSTEM.md for details
+fail_under = 70
+show_missing = true
+precision = 2
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+
+
+
+# ============================================================================
+# Ruff Linter Configuration (v2.6.0)
+# ============================================================================
+
+[tool.ruff]
+# The runtime floor is 3.14 (`requires-python`), but the source stays parseable by
+# pre-3.14 parsers, so the declared target is 3.13. Targeting 3.14 makes `ruff
+# format` rewrite `except (A, B):` to the PEP 758 `except A, B:` form, which
+# contradicts that source-compatibility rule and reflowed 169 files the moment the
+# formatter ran; 3.13 keeps the optional parentheses in place. `requires-python`,
+# the classifiers and the qualification matrix remain the runtime authority.
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.format]
+exclude = ["docs/reference/api-reference.md"]
+
+[tool.ruff.lint]
+select = ["E", "F"]  # T20 print ban is enforced infrastructure-scoped (CI lint job): ruff check --select T20 infrastructure/
+ignore = [
+    "E741",  # Allow short math variable names in scientific code (l, I, O)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"infrastructure/core/logging/*.py" = ["E402"]  # Conditional imports after setup
+"infrastructure/publishing/publish_cli.py" = ["E402", "T201"]  # sys.path manipulation before imports; CLI entrypoint
+"scripts/*" = ["E402", "E501"]  # sys.path before imports; docstring line length
+"projects/*/scripts/**/*.py" = ["E402", "E501"]  # Path bootstrap before imports; long CLI strings
+"projects/*/*/scripts/**/*.py" = ["E402", "E501", "N999"]  # Nested public exemplar stage scripts
+"projects/templates/*/scripts/*.py" = ["E402", "E501", "N999"]  # Direct files in nested script dirs
+"projects/templates/template_eda_notebook/notebooks/*.ipynb" = ["E402"]  # Notebook path bootstrap cell
+"tests/**/*.py" = ["E712", "E402", "E501"]  # Assertions, conditional imports, long fixture payloads
+"projects/*/*/tests/**/*.py" = ["E712", "E402", "E501"]  # templates/<name>/tests: sys.path bootstrap before imports, long fixture payloads
+"__init__.py" = ["F401"]  # Allow re-exports in __init__ files
+# E501 in docstrings/comments (ruff format handles code structure line length)
+"infrastructure/__init__.py" = ["E501"]  # Module inventory docstring
+# T20 (print ban) over infrastructure/: only legitimate CLI entrypoint, gate,
+# and human-report modules may print; library modules route through get_logger.
+"infrastructure/core/runtime/prepared_dispatch.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/project/public_acceptance_auxiliary_cli.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/project/public_acceptance_root.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/project/public_root_case_census.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/project/public_root_runtime_readback.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/publishing/release_acceptance.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/publishing/root_release_artifacts.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/reporting/native_dependency_preparation.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/reporting/native_document_preparation.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/project/pdfium_fixture_preparation.py" = ["T201"]
+"infrastructure/reporting/native_epub_preparation.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/reporting/native_format_acceptance.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/reporting/required_acceptance_aggregate.py" = ["T201"]  # acceptance CLI / human report
+"infrastructure/autoresearch/cli.py" = ["T201"]
+"infrastructure/benchmark/template_harness.py" = ["T201"]
+"infrastructure/core/cli_handlers.py" = ["T201"]
+"infrastructure/core/config/cli.py" = ["T201"]
+"infrastructure/core/health.py" = ["T201"]
+"infrastructure/core/health_benchmark.py" = ["T201"]
+"infrastructure/core/pipeline/hitl_cli.py" = ["T201"]
+"infrastructure/core/pipeline/report_worker.py" = ["T201"]  # supervised report CLI
+"infrastructure/core/pipeline/snapshot.py" = ["T201"]
+"infrastructure/core/pipeline/stage_worker.py" = ["T201"]  # supervised stage CLI
+"infrastructure/core/testing/test_performance.py" = ["T201"]
+"infrastructure/documentation/generate_glossary_cli.py" = ["T201"]
+"infrastructure/fonds/linking.py" = ["T201"]
+"infrastructure/llm/cli/main.py" = ["T201"]
+"infrastructure/methods/cli.py" = ["T201"]
+"infrastructure/orchestration/cli.py" = ["T201"]
+"infrastructure/orchestration/commands.py" = ["T201"]
+"infrastructure/orchestration/interactive.py" = ["T201"]
+"infrastructure/project/copy_exemplar.py" = ["T201"]
+"infrastructure/project/drift/runner.py" = ["T201"]
+"infrastructure/project/linking.py" = ["T201"]
+"infrastructure/project/promotion/cli.py" = ["T201"]
+"infrastructure/project/public_scope.py" = ["T201"]
+"infrastructure/provenance/cli.py" = ["T201"]
+"infrastructure/publishing/archival_cli.py" = ["T201"]
+"infrastructure/publishing/cli.py" = ["T201"]
+"infrastructure/publishing/credential_check.py" = ["T201"]
+"infrastructure/publishing/export_bundle.py" = ["T201"]
+"infrastructure/publishing/metadata/metadata_export_cli.py" = ["T201"]
+"infrastructure/publishing/pypi_release.py" = ["T201"]
+"infrastructure/publishing/repro_bundle.py" = ["T201"]
+"infrastructure/publishing/root_release_contract.py" = ["T201"]
+"infrastructure/publishing/status_report.py" = ["T201"]
+"infrastructure/rendering/_pdf_canonicalization_worker.py" = ["T201"]
+"infrastructure/rendering/cli.py" = ["T201"]
+"infrastructure/rendering/latex_package_validator.py" = ["T201"]
+"infrastructure/reporting/evidence_graph.py" = ["T201"]
+"infrastructure/rules/linking.py" = ["T201"]
+"infrastructure/search/connectors/cli.py" = ["T201"]
+"infrastructure/search/deep_research/cli.py" = ["T201"]
+"infrastructure/search/exa/cli.py" = ["T201"]
+"infrastructure/search/monid/cli.py" = ["T201"]
+"infrastructure/sia/cli.py" = ["T201"]
+"infrastructure/skills/runtime_sync.py" = ["T201"]
+"infrastructure/steganography/start_tpm_backend.py" = ["T201"]
+"infrastructure/tools/linking.py" = ["T201"]
+"infrastructure/transmission/transmission_page_check.py" = ["T201"]
+"infrastructure/validation/cli/main.py" = ["T201"]
+"infrastructure/validation/output/no_mock_audit.py" = ["T201"]
+"infrastructure/validation/plugin_export.py" = ["T201"]
+"infrastructure/validation/security_gate.py" = ["T201"]
+"infrastructure/documentation/counts_doc.py" = ["E501"]  # Long markdown prose lines in the COUNTS.md template literal
+"projects/templates/template_search_project/src/__init__.py" = ["E402"]  # Deferred exports after public __all__
+"infrastructure/core/runtime/checkpoint.py" = ["E501"]
+"infrastructure/core/errors.py" = ["E501"]
+"infrastructure/core/exceptions.py" = ["E501"]
+"infrastructure/core/files/*.py" = ["E501"]
+"infrastructure/core/pipeline/*.py" = ["E501"]
+"infrastructure/llm/*" = ["E501"]
+"infrastructure/project/discovery.py" = ["E501"]
+"infrastructure/publishing/citations.py" = ["E501"]
+"infrastructure/rendering/slides_renderer.py" = ["E501"]
+"infrastructure/reporting/*" = ["E501"]
+"infrastructure/scientific/templates.py" = ["E501"]
+"infrastructure/validation/content/*.py" = ["E501"]
+"projects/*/src/**" = ["E501"]
+".agents/skills/**/*.py" = ["E501", "F841"]
+
+# ============================================================================
+# mypy Type Checking Configuration (v2.7.0)
+# ============================================================================
+
+[tool.mypy]
+python_version = "3.14"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false  # Will tighten per-module as types are narrowed
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+explicit_package_bases = true
+
+# Per-module strict overrides (progressively tightened)
+[[tool.mypy.overrides]]
+module = "infrastructure.core.exceptions"
+disallow_untyped_defs = true
+
+# v2.13.0: Strict overrides for rendering package
+[[tool.mypy.overrides]]
+module = "infrastructure.rendering.*"
+disallow_untyped_defs = true
+
+[tool.bandit]
+# Exclusions for paths (mirrors `exclude_dirs` in `bandit.yaml`). CI and
+# pre-commit use `-c bandit.yaml`; this block keeps ad-hoc `bandit -c pyproject.toml`
+# runs aligned.
+exclude_dirs = [
+    "projects/working",
+    "projects/published",
+    "projects/archive",
+    "projects/other",
+    ".venv",
+    "site-packages",
+    "infrastructure/steganography/kmyth",
+]
+# B101: assert_used — asserts are used as internal invariants in infrastructure code.
+# Suppressing B101 reduces noise without compromising security review of real issues.
+skips = ["B101"]
+
+[tool.template.root_acceptance]
+schema_version = 3
+policy = "infrastructure/config/root-case-policy.json"
+prerequisites = "infrastructure/config/root-case-prerequisites.json"

@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="From Ore to Nine-Nines Purity via Mega-Madlib Token Injection" />
+  <title>Refinement of Gold: A Metallurgical Analogy for Scientific
+Manuscript Composition</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="9" id="sec:scope"><span
+class="header-section-number">9</span> Scope: Related Work and
+Limitations</h1>
+<h2 data-number="9.1" id="scope-limitations"><span
+class="header-section-number">9.1</span> Scope limitations</h2>
+<p>This exemplar demonstrates the gold-refining analogy as a
+<strong>methods paper</strong>. It does not claim:</p>
+<ul>
+<li>Empirical validation of manuscript quality metrics against external
+standards</li>
+<li>Generalizability of specific purity fractions to all scientific
+domains</li>
+<li>That the analogy replaces domain-specific peer review or expert
+judgement</li>
+<li>That reverse assay optimizes cost or scientific value, or that
+multi-objective purity is a validated composite scale</li>
+</ul>
+<h2 data-number="9.2" id="related-work"><span
+class="header-section-number">9.2</span> Related work</h2>
+<p>The mega-madlib token injection pattern follows
+<code>template_madlib</code>’s deterministic lexical composition
+approach <span class="citation" data-cites="template_madlib">(<a
+href="index.html#ref-template_madlib" role="doc-biblioref">Friedman
+2026b</a>)</span>. The pipeline-staging model draws on
+<code>template_code_project</code>’s thin-orchestrator pattern and the
+wider template repository’s validation and rendering infrastructure
+<span class="citation" data-cites="template_repo">(<a
+href="index.html#ref-template_repo" role="doc-biblioref">Friedman
+2026a</a>)</span>. The refinement analogy is novel to this exemplar, but
+the surrounding scholarship is not.</p>
+<p>Analogy theory supplies the first boundary. Structure-mapping treats
+analogy as a transfer of relational organization rather than surface
+resemblance <span class="citation" data-cites="gentner1983structure">(<a
+href="index.html#ref-gentner1983structure" role="doc-biblioref">Gentner
+1983</a>)</span>, while philosophy of science distinguishes positive,
+negative, and still-open analogy regions <span class="citation"
+data-cites="hesse1966models">(<a href="index.html#ref-hesse1966models"
+role="doc-biblioref">Hesse 1966</a>)</span>. The paper therefore claims
+that the refinery stages organize a reproducible manuscript workflow. It
+does not claim that metallurgical purity is an empirical measure of
+prose quality.</p>
+<p>Reproducible-research scholarship supplies the second boundary.
+Literate programming, Sweave, and notebook-based analysis show that
+code, results, and narrative can be co-developed in executable documents
+<span class="citation"
+data-cites="knuth1984literate leisch2002sweave rule2019jupyter">(<a
+href="index.html#ref-knuth1984literate" role="doc-biblioref">Knuth 1984</a>; <a
+href="index.html#ref-leisch2002sweave" role="doc-biblioref">Leisch 2002</a>; <a
+href="index.html#ref-rule2019jupyter" role="doc-biblioref"><span
+class="nocase">Rule et al.</span> 2019</a>)</span>. Research compendia
+and workflow-centric research objects show how code, data, text,
+environment, and provenance can be packaged as durable units <span
+class="citation"
+data-cites="marwick2018packaging belhajjame2015ontologies">(<a
+href="index.html#ref-marwick2018packaging" role="doc-biblioref">Marwick et al.
+2018</a>; <a href="index.html#ref-belhajjame2015ontologies"
+role="doc-biblioref"><span class="nocase">Belhajjame et al.</span>
+2015</a>)</span>. This exemplar extends those ideas to deterministic
+token selection, but it remains an internal consistency and provenance
+demonstration.</p>
+<p>FAIR and PROV supply the third boundary. Rich metadata and provenance
+improve findability, interoperability, reuse, and auditability <span
+class="citation" data-cites="wilkinson2016fair moreau2013prov">(<a
+href="index.html#ref-wilkinson2016fair" role="doc-biblioref"><span
+class="nocase">Wilkinson et al.</span> 2016</a>; <a
+href="index.html#ref-moreau2013prov" role="doc-biblioref"><span
+class="nocase">Moreau et al.</span> 2013</a>)</span>. They do not
+guarantee that a substantive scientific claim is true. The evidence
+ladder in this paper is therefore an honesty device: source-code facts,
+generated metrics, bibliography records, and domain evidence must not be
+collapsed into one undifferentiated support score.</p>
+<p>The metallurgy literature supplies the fourth boundary. This pass
+grounds the source domain primarily in pre-1800 texts: Pliny for metals,
+extraction, and touchstone testing; Biringuccio and Agricola for printed
+descriptions of mining, smelting, parting, and assay; Badcock’s
+<em>Touch-stone</em> and the Goldsmiths’ Company chronology for
+standards, statutes, and marks; and Cramer for eighteenth-century assay
+as a theory/practice discipline <span class="citation"
+data-cites="pliny_natural_history_33 biringuccio_pirotechnia_1540 agricola_de_re_metallica_1556 badcock_touchstone_1678 goldsmiths_hallmarking_history cramer_assaying_metals_1741">(<a
+href="index.html#ref-pliny_natural_history_33" role="doc-biblioref">Pliny the
+Elder c. 77 CE</a>; <a href="index.html#ref-biringuccio_pirotechnia_1540"
+role="doc-biblioref">Biringuccio 1540</a>; <a
+href="index.html#ref-agricola_de_re_metallica_1556" role="doc-biblioref">Agricola
+1556</a>; <a href="index.html#ref-badcock_touchstone_1678" role="doc-biblioref">W.
+B. (William Badcock) 1678</a>; <a
+href="index.html#ref-goldsmiths_hallmarking_history" role="doc-biblioref">The
+Goldsmiths’ Company Assay Office 2026</a>; <a
+href="index.html#ref-cramer_assaying_metals_1741" role="doc-biblioref">Cramer
+1741</a>)</span>. Modern gold-extraction and hallmarking sources remain
+useful as contrast and current vocabulary <span class="citation"
+data-cites="marsden_house_2006 hallmarking_convention_1972 lbma_good_delivery_rules">(<a
+href="index.html#ref-marsden_house_2006" role="doc-biblioref">Marsden and House
+2006</a>; <a href="index.html#ref-hallmarking_convention_1972"
+role="doc-biblioref">Hallmarking Convention 1972</a>; <a
+href="index.html#ref-lbma_good_delivery_rules" role="doc-biblioref">London Bullion
+Market Association 2026</a>)</span>. This paper imports relational
+structure. It does not import market rules, assay tolerances, local
+guild authority, mint authority, or regulatory power into manuscript
+review.</p>
+<p>Structured reporting and open-science standards supply the fifth
+boundary. CONSORT, STROBE, PRISMA, ARRIVE, and EQUATOR show how research
+communities turn recurring omissions into explicit reporting items <span
+class="citation"
+data-cites="schulz2010consort vonelm2007strobe page2021prisma percie_du_sert2020arrive equator_network_reporting_guidelines">(<a
+href="index.html#ref-schulz2010consort" role="doc-biblioref">Schulz et al.
+2010</a>; <a href="index.html#ref-vonelm2007strobe" role="doc-biblioref">Elm et
+al. 2007</a>; <a href="index.html#ref-page2021prisma" role="doc-biblioref">Page et
+al. 2021</a>; <a href="index.html#ref-percie_du_sert2020arrive"
+role="doc-biblioref">Percie du Sert et al. 2020</a>; <a
+href="index.html#ref-equator_network_reporting_guidelines"
+role="doc-biblioref">EQUATOR Network 2026</a>)</span>. The TOP
+Guidelines and UNESCO Recommendation on Open Science broaden that logic
+toward transparency, sharing, accountability, and reproducibility <span
+class="citation" data-cites="nosek2015top unesco2021_open_science">(<a
+href="index.html#ref-nosek2015top" role="doc-biblioref">Nosek et al. 2015</a>; <a
+href="index.html#ref-unesco2021_open_science" role="doc-biblioref">UNESCO
+2021</a>)</span>. This exemplar is guideline-shaped, but it is not a
+replacement for discipline-specific reporting compliance: forks must
+choose the appropriate external checklist and add domain validators
+before claiming compliance with any field standard.</p>
+<p>Executable-publication and software-citation work supply the sixth
+boundary. Executable research compendia, executable papers, and
+analytic-stack metadata show how publication objects can bind narrative,
+code, data, environments, and outputs into a reusable package <span
+class="citation"
+data-cites="nuest2017erc lasser2020executable chen2021metadata">(<a
+href="index.html#ref-nuest2017erc" role="doc-biblioref">Nüst et al. 2017</a>; <a
+href="index.html#ref-lasser2020executable" role="doc-biblioref">Lasser 2020</a>;
+<a href="index.html#ref-chen2021metadata" role="doc-biblioref"><span
+class="nocase">Chen et al.</span> 2021</a>)</span>. Software-citation
+principles add that code and template releases should be credited with
+enough specificity, persistence, and accessibility that readers can
+identify the version used <span class="citation"
+data-cites="smith2016softwarecitation">(<a
+href="index.html#ref-smith2016softwarecitation" role="doc-biblioref">Smith et al.
+2016</a>)</span>. This exemplar aligns with those norms, but it does not
+claim that a regenerated PDF is itself an archival preservation system
+or that a repository URL substitutes for versioned software
+citation.</p>
+<p>Security and supply-chain guidance supply the seventh boundary.
+Zero-trust architecture, SSDF, SLSA, Sigstore, MITRE ATT&amp;CK,
+CycloneDX, SPDX, and Secure by Design each name useful threat or
+provenance surfaces <span class="citation"
+data-cites="nist_sp800_207_zero_trust nist_sp800_218_ssdf slsa_v1_2 sigstore_docs mitre_attack cyclonedx_spec spdx_spec cisa_secure_by_design">(<a
+href="index.html#ref-nist_sp800_207_zero_trust" role="doc-biblioref">National
+Institute of Standards and Technology 2020</a>, <a
+href="index.html#ref-nist_sp800_218_ssdf" role="doc-biblioref">2022</a>; <a
+href="index.html#ref-slsa_v1_2" role="doc-biblioref">Open Source Security
+Foundation 2026</a>; <a href="index.html#ref-sigstore_docs"
+role="doc-biblioref">Sigstore 2026</a>; <a href="index.html#ref-mitre_attack"
+role="doc-biblioref">MITRE 2026</a>; <a href="index.html#ref-cyclonedx_spec"
+role="doc-biblioref">CycloneDX 2026</a>; <a href="index.html#ref-spdx_spec"
+role="doc-biblioref">SPDX 2026</a>; <a href="index.html#ref-cisa_secure_by_design"
+role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
+2026</a>)</span>. This exemplar uses those sources to structure an
+adversarial assay. It does not claim compliance with those standards, it
+does not claim a signed SBOM or provenance bundle, and it does not claim
+a Codex Security or Deep Security Scan has been run.</p>
+<h2 data-number="9.3" id="responsible-forking"><span
+class="header-section-number">9.3</span> Responsible forking</h2>
+<p>A fork must:</p>
+<ol type="1">
+<li>Add domain-specific evidence before making domain claims</li>
+<li>Update lexicon categories to reflect domain vocabulary</li>
+<li>Connect refinery stages to real domain operations</li>
+<li>Add domain validators beyond the exemplar’s generic gates</li>
+<li>Use <code>src/template_gold_refinement/domain_adapter.py</code> and
+<code>docs/domain_fork_guide.md</code> to remap domain metrics and
+boundary notes</li>
+<li>Cite the exact software/template release and environment used for
+the fork</li>
+<li>Update the adversarial security assay when the fork changes threat
+scope or supply-chain evidence</li>
+<li>Regenerate all outputs through the pipeline</li>
+</ol>
+<p>The formalism registry is local to this exemplar. It states how this
+project maps refinery stages, token selection, and evidence gates into
+equations; it does not prove that gold refining is a universal model of
+scientific writing. Domain forks should replace or narrow the formalism
+set before reusing the certification language.</p>
+<p>The same limitation applies to the integrity risk model. The current
+9 dimensions are tuned to a template exemplar: token hydration, figure
+registration, claim support, citation hygiene, render readiness, and
+analogy boundaries. A fork that studies a real domain must add
+domain-specific risks, domain evidence tiers, and validators before
+treating fig. <a href="manuscript__03_results.html#fig:integrity_risk_matrix">11</a> as a
+publication-readiness claim.</p>
+<p>The adversarial assay is similarly local. It records 5 rows that make
+security scope inspectable, but it is not a security attestation. A fork
+that wants secure-by-design, zero-trust, supply-chain, or
+vulnerability-scan claims must add the missing artifacts, validators,
+receipts, and external review before reusing that language.</p>
+<p>The software improvements in this version do not remove these
+limitations. Enforced continuity proves that the configured stages
+connect; reverse assay proves only that a prefix reaches a declared
+numerical target; and <code>PurityVector</code> prevents accidental
+compensatory averaging. None establishes that the chosen targets,
+dimensions, or stage meanings are externally valid.</p>
+</main>
+</body>
+</html>

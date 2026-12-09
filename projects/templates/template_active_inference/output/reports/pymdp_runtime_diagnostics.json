@@ -1,0 +1,315 @@
+{
+  "all_phase_rows_ok": true,
+  "backend_flags": {
+    "jax_default_backend": "cpu",
+    "jax_enable_x64": false,
+    "jax_platforms": "cpu"
+  },
+  "config_hashes": [
+    "133a13df72cfd8d8",
+    "4c585d375bbed97a",
+    "f819ac50a128c239",
+    "ff24e5282c92b96b"
+  ],
+  "construction_count": 4,
+  "inference_step_count": 10,
+  "known_warning_count": 0,
+  "ok": true,
+  "phase_count": 20,
+  "phase_rows": [
+    {
+      "config_hash": "133a13df72cfd8d8",
+      "context": "si_tmaze:state_inference:h2:s0",
+      "evidence": "pymdp.Agent constructed under captured warnings context",
+      "ok": true,
+      "phase": "construction"
+    },
+    {
+      "config_hash": "133a13df72cfd8d8",
+      "context": "si_tmaze:state_inference:h2:s0",
+      "evidence": "inference rollout steps were recorded",
+      "ok": true,
+      "phase": "inference",
+      "step_count": 2
+    },
+    {
+      "backend_flags": {
+        "jax_default_backend": "cpu",
+        "jax_enable_x64": false,
+        "jax_platforms": "cpu"
+      },
+      "context": "si_tmaze:state_inference:h2:s0",
+      "evidence": "jax backend flags captured",
+      "ok": true,
+      "phase": "backend"
+    },
+    {
+      "context": "si_tmaze:state_inference:h2:s0",
+      "evidence": "no policy fallback was observed",
+      "fallback_count": 0,
+      "fallback_observed": false,
+      "fallback_reason": "none",
+      "fallback_reasons": [],
+      "ok": true,
+      "phase": "fallback"
+    },
+    {
+      "category": "none",
+      "context": "si_tmaze:state_inference:h2:s0",
+      "known": true,
+      "message": "no warnings captured",
+      "ok": true,
+      "phase": "warning"
+    },
+    {
+      "config_hash": "ff24e5282c92b96b",
+      "context": "si_tmaze:policy_inference:h2:s0",
+      "evidence": "pymdp.Agent constructed under captured warnings context",
+      "ok": true,
+      "phase": "construction"
+    },
+    {
+      "config_hash": "ff24e5282c92b96b",
+      "context": "si_tmaze:policy_inference:h2:s0",
+      "evidence": "inference rollout steps were recorded",
+      "ok": true,
+      "phase": "inference",
+      "step_count": 2
+    },
+    {
+      "backend_flags": {
+        "jax_default_backend": "cpu",
+        "jax_enable_x64": false,
+        "jax_platforms": "cpu"
+      },
+      "context": "si_tmaze:policy_inference:h2:s0",
+      "evidence": "jax backend flags captured",
+      "ok": true,
+      "phase": "backend"
+    },
+    {
+      "context": "si_tmaze:policy_inference:h2:s0",
+      "evidence": "no policy fallback was observed",
+      "fallback_count": 0,
+      "fallback_observed": false,
+      "fallback_reason": "none",
+      "fallback_reasons": [],
+      "ok": true,
+      "phase": "fallback"
+    },
+    {
+      "category": "none",
+      "context": "si_tmaze:policy_inference:h2:s0",
+      "known": true,
+      "message": "no warnings captured",
+      "ok": true,
+      "phase": "warning"
+    },
+    {
+      "config_hash": "4c585d375bbed97a",
+      "context": "si_tmaze:state_inference:h3:s0",
+      "evidence": "pymdp.Agent constructed under captured warnings context",
+      "ok": true,
+      "phase": "construction"
+    },
+    {
+      "config_hash": "4c585d375bbed97a",
+      "context": "si_tmaze:state_inference:h3:s0",
+      "evidence": "inference rollout steps were recorded",
+      "ok": true,
+      "phase": "inference",
+      "step_count": 3
+    },
+    {
+      "backend_flags": {
+        "jax_default_backend": "cpu",
+        "jax_enable_x64": false,
+        "jax_platforms": "cpu"
+      },
+      "context": "si_tmaze:state_inference:h3:s0",
+      "evidence": "jax backend flags captured",
+      "ok": true,
+      "phase": "backend"
+    },
+    {
+      "context": "si_tmaze:state_inference:h3:s0",
+      "evidence": "no policy fallback was observed",
+      "fallback_count": 0,
+      "fallback_observed": false,
+      "fallback_reason": "none",
+      "fallback_reasons": [],
+      "ok": true,
+      "phase": "fallback"
+    },
+    {
+      "category": "none",
+      "context": "si_tmaze:state_inference:h3:s0",
+      "known": true,
+      "message": "no warnings captured",
+      "ok": true,
+      "phase": "warning"
+    },
+    {
+      "config_hash": "f819ac50a128c239",
+      "context": "si_tmaze:policy_inference:h3:s0",
+      "evidence": "pymdp.Agent constructed under captured warnings context",
+      "ok": true,
+      "phase": "construction"
+    },
+    {
+      "config_hash": "f819ac50a128c239",
+      "context": "si_tmaze:policy_inference:h3:s0",
+      "evidence": "inference rollout steps were recorded",
+      "ok": true,
+      "phase": "inference",
+      "step_count": 3
+    },
+    {
+      "backend_flags": {
+        "jax_default_backend": "cpu",
+        "jax_enable_x64": false,
+        "jax_platforms": "cpu"
+      },
+      "context": "si_tmaze:policy_inference:h3:s0",
+      "evidence": "jax backend flags captured",
+      "ok": true,
+      "phase": "backend"
+    },
+    {
+      "context": "si_tmaze:policy_inference:h3:s0",
+      "evidence": "no policy fallback was observed",
+      "fallback_count": 0,
+      "fallback_observed": false,
+      "fallback_reason": "none",
+      "fallback_reasons": [],
+      "ok": true,
+      "phase": "fallback"
+    },
+    {
+      "category": "none",
+      "context": "si_tmaze:policy_inference:h3:s0",
+      "known": true,
+      "message": "no warnings captured",
+      "ok": true,
+      "phase": "warning"
+    }
+  ],
+  "phase_types": [
+    "backend",
+    "construction",
+    "fallback",
+    "inference",
+    "warning"
+  ],
+  "policy_fallback_count": 0,
+  "policy_fallback_reasons": [],
+  "policy_posterior_available_count": 5,
+  "records": [
+    {
+      "backend_flags": {
+        "jax_default_backend": "cpu",
+        "jax_enable_x64": false,
+        "jax_platforms": "cpu"
+      },
+      "config_hash": "133a13df72cfd8d8",
+      "context": "si_tmaze:state_inference:h2:s0",
+      "inference_mode": "state_inference",
+      "inference_step_count": 2,
+      "known_warning_count": 0,
+      "known_warnings": [],
+      "policy_fallback_count": 0,
+      "policy_fallback_reasons": [],
+      "policy_posterior_available_count": 0,
+      "unexpected_warning_count": 0,
+      "unexpected_warnings": [],
+      "versions": {
+        "inferactively_pymdp": "1.0.5",
+        "jax": "uv.lock Python-marker selection",
+        "jaxlib": "uv.lock Python-marker selection"
+      }
+    },
+    {
+      "backend_flags": {
+        "jax_default_backend": "cpu",
+        "jax_enable_x64": false,
+        "jax_platforms": "cpu"
+      },
+      "config_hash": "ff24e5282c92b96b",
+      "context": "si_tmaze:policy_inference:h2:s0",
+      "inference_mode": "policy_inference",
+      "inference_step_count": 2,
+      "known_warning_count": 0,
+      "known_warnings": [],
+      "policy_fallback_count": 0,
+      "policy_fallback_reasons": [],
+      "policy_posterior_available_count": 2,
+      "unexpected_warning_count": 0,
+      "unexpected_warnings": [],
+      "versions": {
+        "inferactively_pymdp": "1.0.5",
+        "jax": "uv.lock Python-marker selection",
+        "jaxlib": "uv.lock Python-marker selection"
+      }
+    },
+    {
+      "backend_flags": {
+        "jax_default_backend": "cpu",
+        "jax_enable_x64": false,
+        "jax_platforms": "cpu"
+      },
+      "config_hash": "4c585d375bbed97a",
+      "context": "si_tmaze:state_inference:h3:s0",
+      "inference_mode": "state_inference",
+      "inference_step_count": 3,
+      "known_warning_count": 0,
+      "known_warnings": [],
+      "policy_fallback_count": 0,
+      "policy_fallback_reasons": [],
+      "policy_posterior_available_count": 0,
+      "unexpected_warning_count": 0,
+      "unexpected_warnings": [],
+      "versions": {
+        "inferactively_pymdp": "1.0.5",
+        "jax": "uv.lock Python-marker selection",
+        "jaxlib": "uv.lock Python-marker selection"
+      }
+    },
+    {
+      "backend_flags": {
+        "jax_default_backend": "cpu",
+        "jax_enable_x64": false,
+        "jax_platforms": "cpu"
+      },
+      "config_hash": "f819ac50a128c239",
+      "context": "si_tmaze:policy_inference:h3:s0",
+      "inference_mode": "policy_inference",
+      "inference_step_count": 3,
+      "known_warning_count": 0,
+      "known_warnings": [],
+      "policy_fallback_count": 0,
+      "policy_fallback_reasons": [],
+      "policy_posterior_available_count": 3,
+      "unexpected_warning_count": 0,
+      "unexpected_warnings": [],
+      "versions": {
+        "inferactively_pymdp": "1.0.5",
+        "jax": "uv.lock Python-marker selection",
+        "jaxlib": "uv.lock Python-marker selection"
+      }
+    }
+  ],
+  "required_phases": [
+    "backend",
+    "construction",
+    "fallback",
+    "inference",
+    "warning"
+  ],
+  "schema": "template_active_inference.pymdp_runtime_diagnostics.v1",
+  "unexpected_warning_count": 0,
+  "versions": {
+    "inferactively_pymdp": "1.0.5",
+    "jax": "uv.lock Python-marker selection",
+    "jaxlib": "uv.lock Python-marker selection"
+  }
+}
