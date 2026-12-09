@@ -44,6 +44,10 @@ Typed, machine-checkable manuscript contract layer: frozen block model, evidence
 
 Resource pool management for curated fonds (tracked reference datasets, bibliographic collections, and evidence corpora). Fonds mirror `projects/templates/` with git-tracked `templates/*` exemplars and sidecar-linked private lifecycle folders.
 
+### `infrastructure.ledger` (${module_ledger_python_file_count} files)
+
+Agentic energy and information ledger. Counts provider-reported tokens per model per step from session transcripts, converts them to joules with explicit low/central/high uncertainty bands (plus measured local compute), and measures bits of uncertainty reduced about a stated question using entropy reduction and a proper log score. Reports joules per bit against the Landauer limit; the ledger itself is a hash-chained, tamper-evident JSONL file.
+
 ### `infrastructure.llm` (${module_llm_python_file_count} files)
 
 Ollama integrations, sanitization adapters, templated reviewer flows. **Literature ingestion now lives primarily in `search/literature` + citation helpers in `reference/`.**
