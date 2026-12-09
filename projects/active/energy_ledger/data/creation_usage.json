@@ -3150,5 +3150,69 @@
    "output": 648,
    "thinking": 0
   }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChrjsdksJptKzrDs94QjM",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796846145.966,
+  "usage": {
+   "cache_read": 215033,
+   "cache_write": 892,
+   "input": 2,
+   "output": 667,
+   "thinking": 0
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChrjtX8nHuJLCBuKV9w4R",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796846161.129,
+  "usage": {
+   "cache_read": 215925,
+   "cache_write": 727,
+   "input": 4,
+   "output": 4198,
+   "thinking": 886
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChrjzPkhSBM8sAAhwFvG7",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796846233.487,
+  "usage": {
+   "cache_read": 216652,
+   "cache_write": 4550,
+   "input": 1,
+   "output": 85,
+   "thinking": 0
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChrjzUAriksomxY1sjgf8",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796846234.903,
+  "usage": {
+   "cache_read": 221202,
+   "cache_write": 1335,
+   "input": 2,
+   "output": 1149,
+   "thinking": 123
+  }
  }
 ]

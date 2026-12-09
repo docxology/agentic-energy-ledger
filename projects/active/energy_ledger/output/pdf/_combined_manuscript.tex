@@ -254,18 +254,18 @@ reduction and, when ground truth exists, by a proper log score
 joules per bit and its ratio to the Landauer limit \(k_B T \ln 2\)
 \citep{landauer1961irreversibility}.
 
-The first measurement is the ledger's own creation. 197 model requests
-on \breaktt{claude-sonnet-5-5} used 400 uncached input, 457,782
-cache-write, 45,304,886 cache-read and 203,938 output tokens. Under
-assumed per-token energy bands this is 1,088,092 J (302 Wh) central,
-with a band of 122,175 to 10,542,076 J. Asked ``what was the total
+The first measurement is the ledger's own creation. 201 model requests
+on \breaktt{claude-sonnet-5-5} used 409 uncached input, 465,286
+cache-write, 46,173,698 cache-read and 210,037 output tokens. Under
+assumed per-token energy bands this is 1,114,057 J (309 Wh) central,
+with a band of 125,226 to 10,775,152 J. Asked ``what was the total
 energy of creating this repository?'' over four decade-wide bins (prior
-2.00 bits), the propagated belief has entropy 0.90 bits, a gain of 1.10
-bits, or about 987,829 J per bit.
+2.00 bits), the propagated belief has entropy 0.89 bits, a gain of 1.11
+bits, or about 1,002,612 J per bit.
 
 Clock time is recorded alongside order and progress: the session took
-69.5 minutes of wall-clock, 41.2 of them agent-active (59\%), for 197
-requests, about 378 kJ and 24.2 minutes per thousand words of manuscript
+73.3 minutes of wall-clock, 42.7 of them agent-active (58\%), for 201
+requests, about 361 kJ and 23.7 minutes per thousand words of manuscript
 prose. Scoring four questions the work answered gives a nominal 6.2 bits
 (4.0 from measured quantities, 2.2 conditional on assumptions), an upper
 bound because the questions are correlated and their priors were set
@@ -441,6 +441,16 @@ entropy, averaged over the revealed value, is the expected value of
 perfect information in bits. It ranks which coefficient a local
 calibration should pin down first.
 
+\hypertarget{sec:units}{%
+\subsection{Everyday units}\label{sec:units}}
+
+Total joules are also divided by round reference values (gasoline gallon
+equivalent, phone, laptop and electric-car batteries, a boiled litre of
+water, a day of household electricity and of brain activity) so the
+scale is intuitive. The constants are declared in one source file and
+quoted with their basis in the results table; they compare energy
+content only.
+
 \hypertarget{sec:landauer}{%
 \subsection{Joules per bit and the physical floor}\label{sec:landauer}}
 
@@ -473,7 +483,7 @@ MJ). \textbf{Prior} is uniform (2.00 bits).
 \hypertarget{sec:res_tokens}{%
 \subsection{Tokens}\label{sec:res_tokens}}
 
-The creation session spanned 70 minutes and made 197 deduplicated
+The creation session spanned 73 minutes and made 201 deduplicated
 requests across 16 attributed steps on \breaktt{claude-sonnet-5-5}.
 Advisor models configured for the session: \texttt{claude-opus-5-5};
 their tokens are not reported in the transcript usage and are
@@ -506,11 +516,11 @@ e\allowbreak{}n\allowbreak{}e\allowbreak{}r\allowbreak{}g\allowbreak{}y \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-uncached input & 400 & 0.0\% & 0.0\% \\
-cache write & 457,782 & 1.0\% & 5.0\% \\
-cache read & 45,304,886 & 98.6\% & 50.0\% \\
-output (of which thinking: 54,450) & 203,938 & 0.4\% & 45.0\% \\
-\textbf{all categories} & \textbf{45,967,006} & & \\
+uncached input & 409 & 0.0\% & 0.0\% \\
+cache write & 465,286 & 1.0\% & 5.0\% \\
+cache read & 46,173,698 & 98.6\% & 49.7\% \\
+output (of which thinking: 55,459) & 210,037 & 0.4\% & 45.2\% \\
+\textbf{all categories} & \textbf{46,849,430} & & \\
 \end{longtable}
 
 \begin{figure}
@@ -614,17 +624,17 @@ to 262,097 \\
 170,935 & 18,687 to 1,725,159 \\
 15-clock-time-and-information-methods & 13 & 28 & 104,542 & 3,075,050 &
 25,173 & 109,864 & 12,840 to 995,707 \\
-16-manuscript-final-render & 43 & 89 & 53,347 & 8,250,288 & 25,190 &
-165,872 & 17,976 to 1,695,547 \\
+16-manuscript-final-render & 47 & 98 & 60,851 & 9,119,100 & 31,289 &
+191,837 & 21,027 to 1,928,624 \\
 \end{longtable}
 
 \hypertarget{sec:res_energy}{%
 \subsection{Energy}\label{sec:res_energy}}
 
-Under the assumed bands the interval total is 122,175 to 10,542,076 J,
-central 1,088,092 J (33.9 to 2,928 Wh, central 302 Wh). Monte-Carlo
-draws (20,000) give a 95\% interval of 272,952 to 6,241,774 J with
-median 1,647,245 J. Local compute added 700 J (method:
+Under the assumed bands the interval total is 125,226 to 10,775,152 J,
+central 1,114,057 J (34.8 to 2,993 Wh, central 309 Wh). Monte-Carlo
+draws (20,000) give a 95\% interval of 279,588 to 6,372,449 J with
+median 1,686,952 J. Local compute added 700 J (method:
 cpu-time-estimate), which is negligible beside the model-side estimate.
 
 \begin{figure}
@@ -637,13 +647,102 @@ dot.}\label{fig:step_energy}
 }
 \end{figure}
 
+\hypertarget{sec:res_compare}{%
+\subsection{Everyday comparisons}\label{sec:res_compare}}
+
+Joules are hard to feel, so the central estimate is also expressed in
+familiar units. It equals 9.2 thousandths of a US gallon of gasoline,
+about 20.6 smartphone batteries, 5.2 laptop batteries or 119 AA cells,
+3.3 litres of water brought to the boil, 0.5 percent of an electric-car
+pack, or 15 minutes of a US household's electricity. The band spans
+about two orders of magnitude, so these are scale references and not
+precise equivalents.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0833}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0833}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0833}}@{}}
+\caption{The creation expressed in everyday units. Unit values are round
+public reference figures, declared in the source; the band is the
+assumed low-to-high energy range.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+u\allowbreak{}n\allowbreak{}i\allowbreak{}t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+J p\allowbreak{}e\allowbreak{}r
+u\allowbreak{}n\allowbreak{}i\allowbreak{}t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+b\allowbreak{}a\allowbreak{}s\allowbreak{}i\allowbreak{}s
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+l\allowbreak{}o\allowbreak{}w
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}r\allowbreak{}a\allowbreak{}l
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+h\allowbreak{}i\allowbreak{}g\allowbreak{}h
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+u\allowbreak{}n\allowbreak{}i\allowbreak{}t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+J p\allowbreak{}e\allowbreak{}r
+u\allowbreak{}n\allowbreak{}i\allowbreak{}t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+b\allowbreak{}a\allowbreak{}s\allowbreak{}i\allowbreak{}s
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+l\allowbreak{}o\allowbreak{}w
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}r\allowbreak{}a\allowbreak{}l
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+h\allowbreak{}i\allowbreak{}g\allowbreak{}h
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+food Calorie (kcal) & 4,184 & thermochemical kilocalorie & 29.9 & 266 &
+2,575 \\
+AA alkaline cell & 9,400 & about 2.6 Wh of stored energy & 13.3 & 119 &
+1,146 \\
+smartphone battery & 5.4e+04 & about 15 Wh & 2.3 & 20.6 & 200 \\
+laptop battery & 2.16e+05 & about 60 Wh & 0.580 & 5.2 & 49.9 \\
+litre of water boiled & 3.35e+05 & 4186 J/(kg K) x 80 K, 20 to 100 C &
+0.374 & 3.3 & 32.2 \\
+human brain, one day & 1.73e+06 & about 20 W for 24 h & 0.072 & 0.644 &
+6.2 \\
+US household electricity, one day & 1.04e+08 & about 29 kWh per day &
+0.001 & 0.011 & 0.104 \\
+US gallon of gasoline & 1.213e+08 & 33.7 kWh gasoline-gallon equivalent
+(EPA) & 0.001 & 0.009 & 0.089 \\
+electric-car battery pack & 2.16e+08 & about 60 kWh & 5.8e-04 & 0.005 &
+0.050 \\
+\end{longtable}
+
+\begin{figure}
+\hypertarget{fig:comparison}{%
+\centering
+\includegraphics[width=0.9\textwidth,height=0.5\textheight]{../figures/comparison.png}
+\caption{The creation in everyday units on a log axis, with the assumed
+band.}\label{fig:comparison}
+}
+\end{figure}
+
+Gasoline is a useful anchor because it carries chemical, not delivered,
+energy: burning a gallon in a car delivers a fraction of its content as
+motion, whereas the ledger's joules are electricity at the datacenter
+boundary. The comparison is of energy content only.
+
 \hypertarget{sec:res_clock}{%
 \subsection{Clock time and resources}\label{sec:res_clock}}
 
-The session took \textbf{69.5 minutes} of wall-clock. At the default
-threshold 41.2 minutes (59\%) were agent-active; the active fraction is
-48\% at the 60 s threshold and 67\% at 300 s. Central energy over active
-time implies a mean power of 440 W, a model-implied figure.
+The session took \textbf{73.3 minutes} of wall-clock. At the default
+threshold 42.7 minutes (58\%) were agent-active; the active fraction is
+46\% at the 60 s threshold and 68\% at 300 s. Central energy over active
+time implies a mean power of 435 W, a model-implied figure.
 
 \begin{figure}
 \hypertarget{fig:timeline}{%
@@ -721,7 +820,7 @@ r\allowbreak{}e\allowbreak{}q\allowbreak{}.
 14-visuals-authorship-cleanup & manuscript & 8.8 & 8.3 & 94\% & 25 \\
 15-clock-time-and-information-methods & software & 5.8 & 4.2 & 73\% &
 13 \\
-16-manuscript-final-render & manuscript & 26.7 & 9.4 & 35\% & 43 \\
+16-manuscript-final-render & manuscript & 30.4 & 10.9 & 36\% & 47 \\
 \end{longtable}
 
 \begin{longtable}[]{@{}lrrrr@{}}
@@ -748,10 +847,10 @@ kJ & s\allowbreak{}h\allowbreak{}a\allowbreak{}r\allowbreak{}e of kJ \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-planning & 4.0 & 2.2 & 72 & 7\% \\
-software & 16.3 & 12.9 & 441 & 41\% \\
-ops & 9.6 & 5.8 & 161 & 15\% \\
-manuscript & 39.7 & 20.3 & 414 & 38\% \\
+planning & 4.0 & 2.2 & 72 & 6\% \\
+software & 16.3 & 12.9 & 441 & 40\% \\
+ops & 9.6 & 5.8 & 161 & 14\% \\
+manuscript & 43.4 & 21.8 & 440 & 39\% \\
 \end{longtable}
 
 \begin{figure}
@@ -763,21 +862,21 @@ central energy, and model-implied mean power.}\label{fig:resources}
 }
 \end{figure}
 
-\textbf{Cost of a manuscript.} Steps tagged manuscript took 39.7 minutes
-and 414 kJ (38\% of the total). That is a lower bound for producing the
+\textbf{Cost of a manuscript.} Steps tagged manuscript took 43.4 minutes
+and 440 kJ (39\% of the total). That is a lower bound for producing the
 manuscript, since it depends on the software, analysis and operations
 around it; the whole-project figures are the upper bound. The numbered
-sections hold 2,875 words of prose, so the whole project cost 378 kJ and
-24.2 minutes per thousand words, or 15,989 tokens per word.
+sections hold 3,089 words of prose, so the whole project cost 361 kJ and
+23.7 minutes per thousand words, or 15,167 tokens per word.
 
 \hypertarget{sec:res_info}{%
 \subsection{Information}\label{sec:res_info}}
 
 Binning the Monte-Carlo draws gives the posterior in the posterior
-figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.314 for 100 kJ to 1
-MJ and 0.686 above 1 MJ. Entropy falls from 2.00 to 0.90 bits, a gain of
-\textbf{1.10 bits}. This gives \textbf{987,829 J per bit} (band 111,481
-to 9,565,154), about 3.44e+26 times the Landauer floor.
+figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.306 for 100 kJ to 1
+MJ and 0.694 above 1 MJ. Entropy falls from 2.00 to 0.89 bits, a gain of
+\textbf{1.11 bits}. This gives \textbf{1,002,612 J per bit} (band
+113,258 to 9,691,799), about 3.49e+26 times the Landauer floor.
 
 \begin{figure}
 \hypertarget{fig:posterior}{%
@@ -790,7 +889,7 @@ the energy decade.}\label{fig:posterior}
 \end{figure}
 
 A secondary question asks whether output tokens account for more than
-half of the joules. Given the bands the probability is 0.36: cache reads
+half of the joules. Given the bands the probability is 0.37: cache reads
 are so numerous that the answer depends on the ratio of cache-read to
 output coefficients, which the assumed bands do not pin down. Only
 measurement narrows it, as described in the local-LLM calibration
@@ -837,7 +936,7 @@ b\allowbreak{}i\allowbreak{}t\allowbreak{}s
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Q1 & Total energy decade (J) & assumption-conditional & 4 & 1.10 \\
+Q1 & Total energy decade (J) & assumption-conditional & 4 & 1.11 \\
 Q2 & Cache-read share of tokens & measured & 4 & 2.00 \\
 Q3 & Session wall-clock & measured & 4 & 2.00 \\
 Q4 & Agent-active fraction of wall-clock & assumption-conditional & 4 &
@@ -854,11 +953,11 @@ assumption-conditional bits are separate classes.}\label{fig:portfolio}
 \end{figure}
 
 The nominal total is 6.2 bits, 4.0 measured and 2.2 conditional, an
-upper bound. Against it the session cost 175,955 J per nominal bit, or
-5.7 bits per megajoule, 0.09 bits per minute and 2.2 bits per thousand
+upper bound. Against it the session cost 179,873 J per nominal bit, or
+5.6 bits per megajoule, 0.08 bits per minute and 2.0 bits per thousand
 words. These rates compare designs of the same ledger, not research
 projects: the measured questions are near the ceiling by construction,
-so the informative number is the one about the physical quantity, 1.10
+so the informative number is the one about the physical quantity, 1.11
 bits about energy.
 
 \textbf{Which measurement is worth most.} Learning

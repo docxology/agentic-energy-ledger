@@ -23,6 +23,13 @@ FIGURES = (
         "and three panels: clock time by kind, token versus energy share by category, and the belief over total energy.",
     ),
     (
+        "comparison.png",
+        "The creation in everyday energy units",
+        "fig:comparison",
+        "Horizontal range plot on a log axis: for each everyday unit, how many units the creation equals, "
+        "with the assumed low-to-high band and the central estimate.",
+    ),
+    (
         "step_energy.png",
         "Energy of the creation by step",
         "fig:step_energy",
@@ -94,6 +101,7 @@ def main() -> int:
     from energy_ledger.accounting import render_markdown, report_json
     from energy_ledger.creation import analyse
     from energy_ledger.figures import (
+        comparison_figure,
         cover_figure,
         portfolio_figure,
         posterior_figure,
@@ -142,6 +150,7 @@ def main() -> int:
         "repo": cfg["publication"]["github_repository"],
     }
     cover_figure(result, fig / "cover.png", meta)
+    comparison_figure(result, fig / "comparison.png")
     step_energy_figure(result, fig / "step_energy.png")
     token_energy_share_figure(result, fig / "token_energy_share.png")
     timeline_figure(result, fig / "timeline.png")
