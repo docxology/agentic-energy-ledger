@@ -66,6 +66,17 @@ The session took **{{WALL_MIN}} minutes** of wall-clock. At the default threshol
 
 Binning the Monte-Carlo draws gives the posterior in the posterior figure: {{POST_B1}} below 10 kJ, {{POST_B2}} for 10 to 100 kJ, {{POST_B3}} for 100 kJ to 1 MJ and {{POST_B4}} above 1 MJ. Entropy falls from {{PRIOR_BITS}} to {{POST_BITS}} bits, a gain of **{{BITS_GAINED}} bits**. This gives **{{J_PER_BIT}} J per bit** (band {{J_PER_BIT_LOW}} to {{J_PER_BIT_HIGH}}), about {{LANDAUER_RATIO}} times the Landauer floor.
 
+| quantity | value |
+|---|---:|
+| bits gained about the energy decade | {{BITS_GAINED}} bits |
+| energy per bit (central) | {{J_PER_BIT}} J/bit |
+| energy per bit (band) | {{J_PER_BIT_LOW}} to {{J_PER_BIT_HIGH}} J/bit |
+| Landauer floor at 300 K | {{LANDAUER_J}} J/bit |
+| observed / Landauer floor | {{LANDAUER_RATIO}} |
+| bits per megajoule (nominal portfolio) | {{BITS_PER_MJ}} |
+
+: Energy per bit of uncertainty reduced. The first five rows use the energy-decade question; the last uses the nominal four-question portfolio and is an upper bound.
+
 ![Left: Monte-Carlo distribution of total energy with decade edges, median and 95% interval. Right: prior and posterior belief over the energy decade.](../output/figures/posterior.png){#fig:posterior width=100%}
 
 A secondary question asks whether output tokens account for more than half of the joules. Given the bands the probability is {{P_OUTPUT_DOMINATED}}: cache reads are so numerous that the answer depends on the ratio of cache-read to output coefficients, which the assumed bands do not pin down. Only measurement narrows it, as described in the local-LLM calibration section.

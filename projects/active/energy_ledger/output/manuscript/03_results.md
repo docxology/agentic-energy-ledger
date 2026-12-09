@@ -109,11 +109,22 @@ The session took **136.2 minutes** of wall-clock. At the default threshold 43.7 
 
 ![Resources by kind of work: wall-clock and active minutes, central energy, and model-implied mean power.](../figures/resources.png){#fig:resources width=100%}
 
-**Cost of a manuscript.** Steps tagged manuscript took 106.3 minutes and 500 kJ (43% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 3,089 words of prose, so the whole project cost 380 kJ and 44.1 minutes per thousand words, or 16,066 tokens per word.
+**Cost of a manuscript.** Steps tagged manuscript took 106.3 minutes and 500 kJ (43% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 3,177 words of prose, so the whole project cost 370 kJ and 42.9 minutes per thousand words, or 15,621 tokens per word.
 
 ## Information {#sec:res_info}
 
 Binning the Monte-Carlo draws gives the posterior in the posterior figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.287 for 100 kJ to 1 MJ and 0.713 above 1 MJ. Entropy falls from 2.00 to 0.86 bits, a gain of **1.14 bits**. This gives **1,035,057 J per bit** (band 116,804 to 10,017,954), about 3.61e+26 times the Landauer floor.
+
+| quantity | value |
+|---|---:|
+| bits gained about the energy decade | 1.14 bits |
+| energy per bit (central) | 1,035,057 J/bit |
+| energy per bit (band) | 116,804 to 10,017,954 J/bit |
+| Landauer floor at 300 K | 2.871e-21 J/bit |
+| observed / Landauer floor | 3.61e+26 |
+| bits per megajoule (nominal portfolio) | 6.1 |
+
+: Energy per bit of uncertainty reduced. The first five rows use the energy-decade question; the last uses the nominal four-question portfolio and is an upper bound.
 
 ![Left: Monte-Carlo distribution of total energy with decade edges, median and 95% interval. Right: prior and posterior belief over the energy decade.](../figures/posterior.png){#fig:posterior width=100%}
 
@@ -132,7 +143,7 @@ A secondary question asks whether output tokens account for more than half of th
 
 ![Bits per question against each question's ceiling. Measured and assumption-conditional bits are separate classes.](../figures/portfolio.png){#fig:portfolio width=90%}
 
-The nominal total is 7.1 bits, 4.0 measured and 3.1 conditional, an upper bound. Against it the session cost 164,608 J per nominal bit, or 6.1 bits per megajoule, 0.05 bits per minute and 2.3 bits per thousand words. These rates compare designs of the same ledger, not research projects: the measured questions are near the ceiling by construction, so the informative number is the one about the physical quantity, 1.14 bits about energy.
+The nominal total is 7.1 bits, 4.0 measured and 3.1 conditional, an upper bound. Against it the session cost 164,608 J per nominal bit, or 6.1 bits per megajoule, 0.05 bits per minute and 2.2 bits per thousand words. These rates compare designs of the same ledger, not research projects: the measured questions are near the ceiling by construction, so the informative number is the one about the physical quantity, 1.14 bits about energy.
 
 **Which measurement is worth most.** Learning `sonnet/cache_read` exactly adds an expected 0.26 bits about the energy decade, `sonnet/output` adds 0.14, and all other coefficients together 0.01. A local calibration should therefore target those two coefficients first.
 

@@ -15,11 +15,14 @@
     "large language models",
     "agentic workflows",
     "information gain",
+    "uncertainty reduction",
+    "joules per bit",
     "Landauer limit",
     "reproducible research"
   ],
   "access_right": "open",
   "version": "0.1.0",
+  "doi": "10.5281/zenodo.25024886",
   "publication_date": "2026-12-09",
   "related_identifiers": [
     {

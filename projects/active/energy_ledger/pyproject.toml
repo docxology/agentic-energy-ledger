@@ -10,20 +10,33 @@ name = "energy_ledger"
 version = "0.1.0"
 license = {text = "Apache-2.0"}
 description = "Per-step agentic token, model, energy (J) and information (bits) accounting, with local-LLM energy calibration"
+readme = "README.md"
 authors = [
     {name = "Daniel Friedman"}
 ]
-requires-python = ">=3.14"
+keywords = ["energy accounting", "large language models", "agentic workflows", "information gain", "Landauer limit"]
 classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering",
 ]
+requires-python = ">=3.14"
 dependencies = [
-    "research-project-template==5.2.0",
     "numpy>=1.24.0",
     "matplotlib>=3.7.0",
+    "pyyaml>=6.0",
 ]
+
+[project.scripts]
+energy-ledger = "energy_ledger.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/docxology/agentic-energy-ledger"
+DOI = "https://doi.org/10.5281/zenodo.25024886"
+Source = "https://github.com/docxology/agentic-energy-ledger/tree/main/projects/active/energy_ledger"
 
 [project.optional-dependencies]
 dev = [
@@ -77,13 +90,12 @@ exclude_lines = [
 ]
 
 [tool.uv]
-# Inherits workspace settings from root pyproject.toml
+# Project-local environment. The repository-root environment is used only for
+# the vendored rendering/validation pipeline; the library itself has no template
+# dependency.
 
 # Compatibility contract with the vendored template platform used for rendering.
 [tool.template]
 platform_version = "5.2.0"
 tested_python_versions = ["3.14", "3.15"]
 required_unpaid_capabilities = ["local-review", "translation"]
-
-[tool.uv.sources]
-research-project-template = { path = "../../..", editable = true }

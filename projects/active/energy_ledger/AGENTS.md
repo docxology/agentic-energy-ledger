@@ -1,6 +1,6 @@
 # `energy_ledger` — agent notes
 
-Standalone project of the private `docxology/agentic-energy-ledger` repository. Layer 1 (`infrastructure/`, `scripts/`) is the **unmodified** research-project-template used only for rendering/validation; see `STANDALONE.md`. Methods here are intentionally **not** in the template.
+Standalone project of the public `docxology/agentic-energy-ledger` repository (v0.1.0, DOI `10.5281/zenodo.25024886`). Layer 1 (`infrastructure/`, `scripts/`) is the **unmodified** research-project-template used only for rendering/validation; see `STANDALONE.md`. Methods here are intentionally **not** in the template.
 
 * Business logic in `src/energy_ledger/`; `scripts/` are thin orchestrators.
 * No mocks. Tests use synthetic transcripts in `tmp_path` and a real loopback server (`tests/conftest.py`).

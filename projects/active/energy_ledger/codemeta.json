@@ -4,6 +4,7 @@
   "name": "energy_ledger",
   "description": "Joins provider-reported tokens by model, energy in joules with low/central/high bands, wall-clock time, and bits of uncertainty reduced about a stated question, per step. Applied first to its own creation. Hosted-model energy rests on assumed coefficients; a local-LLM calibration protocol is implemented and tested but not yet run on physical hardware.",
   "version": "0.1.0",
+  "identifier": "10.5281/zenodo.25024886",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/agentic-energy-ledger",
   "programmingLanguage": "Python",
@@ -24,6 +25,8 @@
     "large language models",
     "agentic workflows",
     "information gain",
+    "uncertainty reduction",
+    "joules per bit",
     "Landauer limit",
     "reproducible research"
   ],
