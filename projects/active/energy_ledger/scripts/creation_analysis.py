@@ -19,8 +19,9 @@ FIGURES = (
         "cover.png",
         "Cover: the energy and information ledger of its own creation",
         "fig:cover",
-        "Title and author block above five headline numbers (requests, tokens, central energy, wall-clock, bits gained) "
-        "and three panels: clock time by kind, token versus energy share by category, and the belief over total energy.",
+        "Title, author and DOI block above six headline numbers (requests, tokens, central energy, wall-clock, bits "
+        "gained, joules per bit) and three panels: clock time by kind, token versus energy share by category, and the "
+        "belief over total energy.",
     ),
     (
         "comparison.png",
@@ -149,6 +150,7 @@ def main() -> int:
         "date": cfg["paper"]["date"],
         "license": cfg["metadata"]["license"],
         "repo": cfg["publication"]["github_repository"],
+        "doi": cfg["publication"].get("doi", ""),
     }
     cover_figure(result, fig / "cover.png", meta)
     comparison_figure(result, fig / "comparison.png")

@@ -3,6 +3,7 @@ message: If you use this software, please cite it using the metadata from this f
 title: "An Agentic Energy and Information Ledger"
 type: software
 version: 0.1.0
+doi: 10.5281/zenodo.25024886
 date-released: '2026-12-09'
 license: Apache-2.0
 abstract: >-
@@ -18,4 +19,6 @@ keywords:
   - large language models
   - agentic workflows
   - information gain
+  - uncertainty reduction
+  - joules per bit
   - Landauer limit

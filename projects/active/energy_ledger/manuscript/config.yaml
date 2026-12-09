@@ -19,7 +19,7 @@ publication:
   github_repository: "docxology/agentic-energy-ledger"
   repository_url: "https://github.com/docxology/agentic-energy-ledger"
   repository_label: "docxology/agentic-energy-ledger"
-  doi: ""  # set after the Zenodo deposit mints it
+  doi: "10.5281/zenodo.25024886"
   journal: ""
   year: "2026"
 
@@ -28,6 +28,8 @@ keywords:
   - "large language models"
   - "agentic workflows"
   - "information gain"
+  - "uncertainty reduction"
+  - "joules per bit"
   - "Landauer limit"
   - "reproducible research"
 

@@ -341,32 +341,37 @@ def cover_figure(r: CreationResult, out: Path, meta: dict[str, str]) -> Path:
     d = r.default_timing
     fig = plt.figure(figsize=(8.2, 6.4), facecolor="white")
     fig.add_artist(plt.Rectangle((0, 0.70), 1, 0.30, transform=fig.transFigure, color="#0F2A43", zorder=0))
-    fig.text(0.05, 0.925, meta["title"], color="white", fontsize=20, fontweight="bold", va="center")
-    fig.text(0.05, 0.855, meta["subtitle"], color="#CFE3F5", fontsize=9.5, va="center", wrap=True)
-    fig.text(0.05, 0.79, meta["author"], color="white", fontsize=12.5, fontweight="bold", va="center")
-    fig.text(0.05, 0.757, meta["affiliation"], color="#CFE3F5", fontsize=8.5, va="center")
+    fig.text(0.05, 0.935, meta["title"], color="white", fontsize=19.5, fontweight="bold", va="center")
+    fig.text(0.05, 0.868, meta["subtitle"], color="#CFE3F5", fontsize=9.5, va="center", wrap=True)
+    fig.text(0.05, 0.802, meta["author"], color="white", fontsize=12.5, fontweight="bold", va="center")
+    fig.text(0.05, 0.768, meta["affiliation"], color="#CFE3F5", fontsize=8.5, va="center")
     fig.text(
         0.05,
-        0.727,
+        0.738,
         f"v{meta['version']}  ·  {meta['date']}  ·  {meta['license']}  ·  {meta['repo']}",
         color="#CFE3F5",
-        fontsize=8.5,
+        fontsize=8,
         va="center",
     )
+    if meta.get("doi"):
+        fig.text(0.05, 0.710, f"DOI: {meta['doi']}", color="white", fontsize=9.5, fontweight="bold", va="center")
+    jb = r.report.joules_per_bit or {}
+    jpb = jb.get("central")
     tiles = [
         (f"{t.requests}", "model requests"),
         (f"{tokens / 1e6:.1f} M", "tokens"),
         (
             f"{t.joules_central / 1e3:,.0f} kJ",
-            f"central energy ({t.joules_low / 1e3:,.0f} to {t.joules_high / 1e3:,.0f})",
+            f"central ({t.joules_low / 1e3:,.0f}-{t.joules_high / 1e3:,.0f} kJ)",
         ),
-        (f"{d['wall_s'] / 60:.0f} min", f"wall-clock, {d['active_fraction']:.0%} active"),
-        (f"{r.bits_gained:.2f} bits", "gained about total energy"),
+        (f"{d['wall_s'] / 60:.0f} min", f"wall, {d['active_fraction']:.0%} active"),
+        (f"{r.bits_gained:.2f} bits", "gained, total energy"),
+        (f"{jpb / 1e6:.2f} MJ" if jpb else "n/a", "per bit gained"),
     ]
     for i, (big, small) in enumerate(tiles):
-        x = 0.05 + i * 0.19
-        fig.text(x, 0.625, big, fontsize=15, fontweight="bold", color=BLUE if i != 4 else ORANGE, va="center")
-        fig.text(x, 0.585, small, fontsize=7, color="#444444", va="center")
+        x = 0.05 + i * 0.155
+        fig.text(x, 0.625, big, fontsize=13.5, fontweight="bold", color=ORANGE if i >= 4 else BLUE, va="center")
+        fig.text(x, 0.585, small, fontsize=6.5, color="#444444", va="center")
     ax1 = fig.add_axes((0.07, 0.17, 0.24, 0.33))
     kinds = [k for k in KIND_COLOURS if any(x.kind == k for x in r.timings)]
     ax1.barh(
