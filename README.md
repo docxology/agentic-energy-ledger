@@ -5,7 +5,7 @@
 
 Per-step accounting of **agentic tokens by model**, **energy in joules with low/central/high uncertainty bands**, **wall-clock time**, and **bits of uncertainty reduced** about a stated question. The first measurement is the ledger's own creation: the session that built this repository.
 
-**Release:** v0.1.0, DOI [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886). The rendered manuscript is [`projects/active/energy_ledger/output/pdf/energy_ledger_combined.pdf`](projects/active/energy_ledger/output/pdf/energy_ledger_combined.pdf); the release record is [`RELEASE.md`](RELEASE.md).
+**Release:** v0.1.0, DOI [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886), archived at the [Zenodo record](https://zenodo.org/records/25024886). The rendered manuscript is [`projects/active/energy_ledger/output/pdf/energy_ledger_combined.pdf`](projects/active/energy_ledger/output/pdf/energy_ledger_combined.pdf); the release record is [`RELEASE.md`](RELEASE.md).
 
 ## Headline result
 
