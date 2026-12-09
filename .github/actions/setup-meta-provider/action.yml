@@ -1,0 +1,25 @@
+name: Prepare declared Meta provider
+description: Build the genuine noneditable public Meta wheel with the locked root backend and install it into the selected prepared interpreter.
+inputs:
+  python-executable:
+    description: Prepared interpreter that needs the provider; the root interpreter owns the locked build backend.
+    required: false
+    default: .venv/bin/python
+runs:
+  using: composite
+  steps:
+    - name: Build and install the current provider wheel
+      shell: bash
+      env:
+        PROVIDER_PYTHON: ${{ inputs.python-executable }}
+      run: |
+        set -euo pipefail
+        provider_work=$(mktemp -d "$RUNNER_TEMP/template-meta-provider.XXXXXX")
+        provider_source="$provider_work/source"
+        wheels="$provider_work/wheels"
+        .venv/bin/python -B scripts/audit/copy_exemplar.py \
+          --repo-root "$PWD" --source templates/template_literature_meta_analysis \
+          --dest "$provider_source" --project-only
+        uv build --wheel --no-build-isolation --python "$PWD/.venv/bin/python" \
+          --out-dir "$wheels" "$provider_source"
+        uv pip install --python "$PROVIDER_PYTHON" --no-deps --reinstall "$wheels"/*.whl

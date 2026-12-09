@@ -1,0 +1,70 @@
+# Code owners — auto-requested for review on matching paths.
+# GitHub branch protection is configured separately; this file routes reviews.
+# Current protection and sensitive-area review policy: .github/AGENTS.md.
+
+# Default owner for everything in the repo.
+*                       @docxology
+/projects/templates/    @docxology
+
+# Layer-1 infrastructure, orchestration, and the test suite — the
+# security/correctness-critical surface.
+/infrastructure/        @docxology
+/scripts/               @docxology
+/tests/                 @docxology
+
+# CI/CD, release, and repo policy — changes here gate every contributor.
+/.github/               @docxology
+/.gitignore             @docxology
+/.pre-commit-config.yaml @docxology
+/pyproject.toml         @docxology
+/bandit.yaml            @docxology
+
+# Shared agent configuration and top-level instruction-hierarchy docs.
+/.agents/               @docxology
+/AGENTS.md              @docxology
+/README.md              @docxology
+
+# This generated block must remain the final rule-bearing block: GitHub uses
+# the last matching CODEOWNERS rule, so later rules could otherwise override
+# public/sensitive ownership while generator parity still appeared green.
+# BEGIN GENERATED PUBLIC/SENSITIVE OWNERS
+# Public exemplars (derived from PUBLIC_PROJECT_NAMES).
+/projects/templates/template_active_inference/ @docxology
+/projects/templates/template_advanced_literature_review/ @docxology
+/projects/templates/template_autoresearch_project/ @docxology
+/projects/templates/template_autopoiesis/ @docxology
+/projects/templates/template_code_project/ @docxology
+/projects/templates/template_data_descriptor/ @docxology
+/projects/templates/template_eda_notebook/ @docxology
+/projects/templates/template_experiment_tree/ @docxology
+/projects/templates/template_formal/ @docxology
+/projects/templates/template_literature_meta_analysis/ @docxology
+/projects/templates/template_madlib/ @docxology
+/projects/templates/template_newspaper/ @docxology
+/projects/templates/template_pools_rules_tools/ @docxology
+/projects/templates/template_prose_project/ @docxology
+/projects/templates/template_autoscientists/ @docxology
+/projects/templates/template_gold_refinement/ @docxology
+/projects/templates/template_methods_paper/ @docxology
+/projects/templates/template_redacted_report/ @docxology
+/projects/templates/template_registered_report/ @docxology
+/projects/templates/template_search_project/ @docxology
+/projects/templates/template_sia/ @docxology
+/projects/templates/template_storybook/ @docxology
+/projects/templates/template_template/ @docxology
+/projects/templates/template_textbook/ @docxology
+/projects/templates/template_pitch_deck/ @docxology
+# Sensitive areas (derived from sensitive-ownership.yaml).
+/infrastructure/steganography/ @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/infrastructure/publishing/ @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/scripts/publish/ @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/.github/workflows/ @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/rules/templates/*/strong/ @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/infrastructure/core/credentials.py @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/infrastructure/project/git_guards.py @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/scripts/audit/check_tracked_all.py @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/infrastructure/rendering/ @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/infrastructure/llm/ @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/infrastructure/search/ @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+/infrastructure/provenance/ @docxology  # exception: sole maintainer; require green blocking CI and recorded independent adversarial review
+# END GENERATED PUBLIC/SENSITIVE OWNERS

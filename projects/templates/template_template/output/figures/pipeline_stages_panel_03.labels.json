@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "png_sha256": "4abcfb8512fefb4b31f6862ec1b097def4db16eecdeaf05b9c0c9bc9d8280c87",
+  "width_px": 1800,
+  "height_px": 1320,
+  "dpi": 200,
+  "minimum_label_px": 100.0,
+  "text_measurements": [
+    {
+      "text": "Stages 11\u201315 of 17",
+      "bbox_px": [
+        306.5,
+        1188.888889,
+        1493.5,
+        1300.0
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.11111111111109
+    },
+    {
+      "text": "11",
+      "bbox_px": [
+        13.0,
+        984.444444,
+        167.0,
+        1095.555556
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.11111111111111
+    },
+    {
+      "text": "LLM Translations",
+      "bbox_px": [
+        240.664062,
+        984.444444,
+        1159.335938,
+        1095.555556
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.11111111111111
+    },
+    {
+      "text": "llm\nlive",
+      "bbox_px": [
+        1391.5,
+        940.0,
+        1568.5,
+        1140.0
+      ],
+      "font_pixels": 100.0,
+      "minimum_label_px": 100.0
+    },
+    {
+      "text": "12",
+      "bbox_px": [
+        13.0,
+        754.444444,
+        167.0,
+        865.555556
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.11111111111109
+    },
+    {
+      "text": "Copy Outputs",
+      "bbox_px": [
+        320.0,
+        754.444444,
+        1080.0,
+        865.555556
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.11111111111109
+    },
+    {
+      "text": "core",
+      "bbox_px": [
+        1371.601562,
+        760.0,
+        1588.398438,
+        860.0
+      ],
+      "font_pixels": 100.0,
+      "minimum_label_px": 100.0
+    },
+    {
+      "text": "13",
+      "bbox_px": [
+        13.0,
+        524.444444,
+        167.0,
+        635.555556
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.11111111111109
+    },
+    {
+      "text": "Ebook\nGeneration",
+      "bbox_px": [
+        390.5,
+        468.888889,
+        1009.5,
+        691.111111
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.11111111111111
+    },
+    {
+      "text": "core\nebook",
+      "bbox_px": [
+        1327.5,
+        480.0,
+        1632.5,
+        680.0
+      ],
+      "font_pixels": 100.0,
+      "minimum_label_px": 100.0
+    },
+    {
+      "text": "14",
+      "bbox_px": [
+        13.0,
+        294.444444,
+        167.0,
+        405.555556
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.11111111111109
+    },
+    {
+      "text": "docxplus Export",
+      "bbox_px": [
+        253.5,
+        294.444444,
+        1146.5,
+        405.555556
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.11111111111109
+    },
+    {
+      "text": "core\ndocxplus",
+      "bbox_px": [
+        1258.0,
+        250.0,
+        1702.0,
+        450.0
+      ],
+      "font_pixels": 100.0,
+      "minimum_label_px": 100.0
+    },
+    {
+      "text": "15",
+      "bbox_px": [
+        13.0,
+        64.444444,
+        167.0,
+        175.555556
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.1111111111111
+    },
+    {
+      "text": "Metadata\nPackage",
+      "bbox_px": [
+        437.0,
+        8.888889,
+        963.0,
+        231.111111
+      ],
+      "font_pixels": 111.11111111111111,
+      "minimum_label_px": 111.11111111111111
+    },
+    {
+      "text": "core\nmetadata",
+      "bbox_px": [
+        1238.5,
+        20.0,
+        1721.5,
+        220.0
+      ],
+      "font_pixels": 100.0,
+      "minimum_label_px": 100.0
+    }
+  ]
+}

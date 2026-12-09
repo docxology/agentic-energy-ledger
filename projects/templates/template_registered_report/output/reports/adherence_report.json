@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "code": "model_deviation",
+      "message": "executed model linear_model differs from plan",
+      "severity": "warning"
+    }
+  ],
+  "integrity_score": 0.9,
+  "registration_hash": "cf63a01074116ebf1affa907a683221ce628cc740992059d4d8980003955929a",
+  "valid": true
+}

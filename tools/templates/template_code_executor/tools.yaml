@@ -1,0 +1,11 @@
+type: code_executor
+description: "Bounded host code execution with structured child results and inherited-descendant cleanup."
+version: "1.0"
+tags:
+  - curated
+  - exemplar
+creator: "docxology/template"
+license: "CC0-1.0"
+entrypoints:
+  - scripts/run.sh
+  - scripts/validate.sh

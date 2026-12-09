@@ -1,0 +1,67 @@
+{
+  "algorithm": "web-renderer-source-context-v2",
+  "binding_sha256": "7fc65cfd1cac90437c5f51dfc11d999e6018407684ff1ccc67b056d54c693cde",
+  "combined_path": "output/web/_combined_manuscript.md",
+  "combined_sha256": "b940e1e177f281aaa1278696a747dd5b938ee1c37152611e6d561a3bf1d06593",
+  "combined_size_bytes": 30502,
+  "input_root_kind": "source",
+  "ordered_inputs": [
+    {
+      "ordinal": 1,
+      "path": "manuscript/00_abstract.md",
+      "sha256": "59a0cb22b852d3bd96e8da1b319a46cb15ada81904536d7f385313b9c302454d",
+      "size_bytes": 1729
+    },
+    {
+      "ordinal": 2,
+      "path": "manuscript/01_introduction.md",
+      "sha256": "1cbffd19b22e3b50b16a68c8c0225daa1d5c120b469f964642ed9db1e5db5c57",
+      "size_bytes": 3613
+    },
+    {
+      "ordinal": 3,
+      "path": "manuscript/02_methodology.md",
+      "sha256": "648a1ad3a87460bfbc613c53e559cc5baf9c1fbce07c5371493f2dad03da1ded",
+      "size_bytes": 5081
+    },
+    {
+      "ordinal": 4,
+      "path": "manuscript/03_results.md",
+      "sha256": "799a600c317952eaab5965fe3d8e9dc6db2d600535c2bf2f0085adc6efcb802d",
+      "size_bytes": 5431
+    },
+    {
+      "ordinal": 5,
+      "path": "manuscript/04_conclusion.md",
+      "sha256": "46256a10373d5ce3ef383bfebff77db7960c7ac9ddb927fd95250822f391fed7",
+      "size_bytes": 3175
+    },
+    {
+      "ordinal": 6,
+      "path": "manuscript/05_experimental_setup.md",
+      "sha256": "6fd2d85b9722e3e4c348d2fcbaf653205a204bffed69fb625a3d0b30d297b984",
+      "size_bytes": 2953
+    },
+    {
+      "ordinal": 7,
+      "path": "manuscript/06_reproducibility.md",
+      "sha256": "63f7e4d9bcf8a90b6d58647684db4689ce8531541b54a5a739f7037dcedbcab1",
+      "size_bytes": 3115
+    },
+    {
+      "ordinal": 8,
+      "path": "manuscript/07_scope_and_related_work.md",
+      "sha256": "99de6edebb5be13c1b858546a3510219ddddfe024c54ce3221088fc7c357da54",
+      "size_bytes": 2639
+    },
+    {
+      "ordinal": 9,
+      "path": "manuscript/99_references.md",
+      "sha256": "7844eeb01c35af0ad6c7cf5e7174e0985a924bfe088bfca9cdeafb83c025dd35",
+      "size_bytes": 616
+    }
+  ],
+  "ordered_inputs_sha256": "7d4c0b0eeea5b3774d9d1ae81dce84cbda68069c49729b3e030beb22c14570e1",
+  "project": "templates/template_eda_notebook",
+  "schema_version": "template-manuscript-composition-v1"
+}

@@ -1,0 +1,61 @@
+{
+  "algorithm": "web-renderer-source-context-v2",
+  "binding_sha256": "e7615aeebc285fcfeee8d00616c7a8ca4496e8af93e269756e43c3a7428c4be9",
+  "combined_path": "output/web/_combined_manuscript.md",
+  "combined_sha256": "171beefe1dd0e475ffa1d59a086f5bc35643fe781873e1479420f7199eb9e94e",
+  "combined_size_bytes": 20146,
+  "input_root_kind": "source",
+  "ordered_inputs": [
+    {
+      "ordinal": 1,
+      "path": "manuscript/00_abstract.md",
+      "sha256": "8be2b3b806233906468b202bb613df4cf660ae0c62be8df73016bc39429fbc70",
+      "size_bytes": 1449
+    },
+    {
+      "ordinal": 2,
+      "path": "manuscript/01_introduction.md",
+      "sha256": "eae6699217794acb8b6f532c7e35b7cc43c6104252f0c6e3c0796062b1efc2af",
+      "size_bytes": 2212
+    },
+    {
+      "ordinal": 3,
+      "path": "manuscript/02_hypotheses.md",
+      "sha256": "f35db447234545af7299653fc66640fcbb40818d9601f514360bfe91fa90d9b7",
+      "size_bytes": 2104
+    },
+    {
+      "ordinal": 4,
+      "path": "manuscript/03_methods.md",
+      "sha256": "8099897b9332ac22fd809b95f7ee284829e2ddc208757ff23ebf8844f8d37809",
+      "size_bytes": 3308
+    },
+    {
+      "ordinal": 5,
+      "path": "manuscript/04_results.md",
+      "sha256": "372f1c52c7ae353b1628b55e9b66cb27910ef458aa0a6f28dd00d0cf48937602",
+      "size_bytes": 3461
+    },
+    {
+      "ordinal": 6,
+      "path": "manuscript/05_deviations.md",
+      "sha256": "73ec3f7c6650af5ceb4febeca71071adf0dfe42a60057c1f78a0ad666661ec5b",
+      "size_bytes": 2614
+    },
+    {
+      "ordinal": 7,
+      "path": "manuscript/06_discussion.md",
+      "sha256": "12424c8f11a2d7c74e1e4a67436138f820d56c07495ab5fc3954596699fd15d6",
+      "size_bytes": 2475
+    },
+    {
+      "ordinal": 8,
+      "path": "manuscript/99_references.md",
+      "sha256": "5cba1019cd25152ad7b0c3b70b02e17658b4e5f37afc2b703ee2bffe0cca38f8",
+      "size_bytes": 613
+    }
+  ],
+  "ordered_inputs_sha256": "b7884c29101d43447f22e9713407ccca4fd449538721d03de16b785d8274da32",
+  "project": "templates/template_registered_report",
+  "schema_version": "template-manuscript-composition-v1"
+}

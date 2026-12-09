@@ -1,0 +1,63 @@
+{
+  "agent_db_paths": [
+    "agent_0.sqlite3",
+    "agent_1.sqlite3",
+    "agent_2.sqlite3"
+  ],
+  "choice_history": [
+    [
+      "north",
+      "north",
+      "north"
+    ],
+    [
+      "north",
+      "north",
+      "north"
+    ],
+    [
+      "north",
+      "north",
+      "north"
+    ],
+    [
+      "north",
+      "north",
+      "north"
+    ],
+    [
+      "north",
+      "north",
+      "north"
+    ]
+  ],
+  "concentration_history": [
+    {
+      "north": 2.94,
+      "south": 0.0
+    },
+    {
+      "north": 5.821199999999999,
+      "south": 0.0
+    },
+    {
+      "north": 8.644775999999998,
+      "south": 0.0
+    },
+    {
+      "north": 11.411880479999999,
+      "south": 0.0
+    },
+    {
+      "north": 14.1236428704,
+      "south": 0.0
+    }
+  ],
+  "num_agents": 3,
+  "num_ticks": 5,
+  "observation_counts": {
+    "4306067b-9980-46b6-afb7-227258dcd5c4": 35,
+    "5e7aabe6-af70-4eb5-aefa-9efa2bd80b8c": 35,
+    "7479fda6-67d9-4a7b-bdac-bb8fba922275": 35
+  }
+}

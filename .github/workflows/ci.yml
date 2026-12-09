@@ -1,0 +1,482 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      coverage-project:
+        description: Optional exact public qualified name for own release-profile coverage
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: functional-ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_FROZEN: "true"
+  MPLBACKEND: Agg
+
+jobs:
+  actionlint:
+    name: Actionlint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Single source of the ACTIONLINT_REF/VERSION/SHA256 pin and its
+      # checksum-verified installer run (shared with hardening.yml).
+      - uses: ./.github/actions/setup-actionlint
+
+  lint:
+    name: Lint & Type Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-python-env
+      - run: uv sync --locked
+
+      # One step, three concurrent gates: the public Ruff/type gates and the
+      # safety scan launch together, each with its own log, and the step fails
+      # when any of them failed. Previously these ran serially (~151s measured).
+      # The public-source scope producer still runs first and sequentially; the
+      # tracked-tree guards below stay serial and blocking.
+      - name: Restore the type-check cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .mypy_cache
+          key: mypy-${{ runner.os }}-${{ hashFiles('pyproject.toml', 'uv.lock') }}
+          restore-keys: |
+            mypy-${{ runner.os }}-
+      - name: Check public source, types, and unsafe code
+        uses: ./.github/actions/run-public-lint
+        with:
+          safety-scan: "true"
+
+      - name: Guard public data and secrets
+        uses: ./.github/actions/run-tracked-guards
+
+      # Per-exemplar configuration and SDK binding: unknown config blocks, a
+      # missing/incorrect platform pin and a stale generated publication copy.
+      - name: Exemplar configuration contract
+        run: uv run python scripts/audit/check_exemplar_configs.py
+
+      # Root tag/notes/artwork identity plus each exemplar's intended-versus-
+      # published version agreement across pyproject, CITATION, codemeta and
+      # .zenodo.json. A tag-ref manual dispatch must match the declared version.
+      - name: Release version identity
+        env:
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$RELEASE_TAG" ]]; then
+            uv run python scripts/audit/check_release_versions.py --tag "$RELEASE_TAG"
+          else
+            uv run python scripts/audit/check_release_versions.py
+          fi
+
+  detect-projects:
+    name: Public functional test selection
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      infra: ${{ steps.matrix.outputs.infra }}
+      contracts: ${{ steps.matrix.outputs.contracts }}
+      docs_only: ${{ steps.matrix.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: ./.github/actions/setup-python-env
+      - run: uv sync --locked
+      - name: Validate public templates and smoke roster
+        id: matrix
+        env:
+          CI_EVENT: ${{ github.event_name }}
+          CI_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          uv run python scripts/gates/public_capabilities.py --ci-matrix-json > /dev/null
+          uv run python -m infrastructure.core.testing.ci_selection --output functional-selection.json >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: functional-selection
+          path: functional-selection.json
+          if-no-files-found: error
+
+  prepare-linux-documents:
+    name: Prepare one genuine same-run Linux document store
+    needs: [actionlint, lint, detect-projects]
+    runs-on: ubuntu-24.04
+    # Preparation DATA only: 7200s provider operation plus bounded snapshot capture and upload.
+    timeout-minutes: 135
+    outputs:
+      snapshot-id: ${{ steps.snapshot-upload.outputs.artifact-id }}
+      manifest-sha256: ${{ steps.snapshot.outputs.manifest-sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          submodules: true
+          persist-credentials: false
+      - uses: ./.github/actions/setup-python-env
+        with:
+          dependency-group: installed-build
+      - run: uv sync --locked --group installed-build
+      - uses: ./.github/actions/setup-acceptance-documents
+        with:
+          mode: converter
+      - name: Capture the actual root-owned complete store and trust metadata
+        id: snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          preparation_python="$GITHUB_WORKSPACE/.venv/bin/python"
+          report=$(sudo -n --preserve-env=GITHUB_ACTIONS,GITHUB_REPOSITORY,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT \
+            timeout --signal=TERM --kill-after=5s 900s \
+            "$preparation_python" -I -B \
+            "$GITHUB_WORKSPACE/.github/actions/setup-acceptance-documents/nix_store_snapshot.py" \
+            capture "$RUNNER_TEMP/template-linux-document-store" --nix-binary "$(command -v nix)")
+          printf '%s\n' "$report" > "$RUNNER_TEMP/linux-document-store-capture.json"
+          manifest_sha=$("$preparation_python" -I -c \
+            'import json, sys; print(json.load(open(sys.argv[1]))["manifest_sha256"])' \
+            "$RUNNER_TEMP/linux-document-store-capture.json")
+          [[ "$manifest_sha" =~ ^[0-9a-f]{64}$ ]]
+          printf 'manifest-sha256=%s\n' "$manifest_sha" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/linux-document-store-capture.json"
+      - name: Retain the immutable same-run preparation snapshot
+        id: snapshot-upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: functional-linux-document-store-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/template-linux-document-store/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+
+  test-infra:
+    name: "Infrastructure Smoke (${{ matrix.shard }})"
+    needs: [detect-projects, prepare-linux-documents]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      # Independent hosted shards can fill available runner slots without
+      # changing their selections, smoke-execution budgets, or artifact contracts.
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.detect-projects.outputs.infra) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Evidence-class composition resolves a closure that includes the
+          # declared kmyth subtree. Without it the stage closure is unavailable
+          # and every scope-owned class refuses admission, so this shard would
+          # test a checkout shape no release lane ever uses. Match the release,
+          # rebind and native lanes, which all initialize submodules.
+          submodules: true
+      - uses: ./.github/actions/setup-python-env
+        with:
+          dependency-group: installed-build
+      - run: uv sync --locked --group installed-build
+      - uses: ./.github/actions/setup-meta-provider
+      - name: Retrieve only this run's genuine Linux preparation snapshot
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.prepare-linux-documents.outputs.snapshot-id }}
+          path: ${{ runner.temp }}/template-linux-document-store
+      - uses: ./.github/actions/setup-acceptance-documents
+        with:
+          mode: converter
+          nix-store-snapshot: ${{ runner.temp }}/template-linux-document-store
+          nix-store-manifest-sha256: ${{ needs.prepare-linux-documents.outputs.manifest-sha256 }}
+      - name: Prepare genuine PDF raster tools for behavioral controls
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install -y --no-install-recommends poppler-utils
+          pdftoppm -v
+          pdffonts -v
+      - name: Prepare actual TeX for the selected routine compiler controls
+        if: matrix.tex
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install -y --no-install-recommends texlive-xetex lmodern texlive-fonts-recommended
+          xelatex --version
+          kpsewhich article.cls
+          kpsewhich pzdr.tfm
+      - name: Select the installed browser for actual native controls
+        uses: ./.github/actions/check-browser
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: functional-selection
+      - uses: ./.github/actions/setup-ci-execution-user
+      - name: Run exact functional shard with original pytest observations
+        timeout-minutes: 10
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          .venv/bin/python -m infrastructure.core.testing.ci_execution_user run \
+            --state "$RUNNER_TEMP/template-ci-execution/state.json" -- \
+            .venv/bin/python -m infrastructure.core.testing.ci_infra \
+            --plan functional-selection.json --shard "$SHARD" \
+            --directory "output/readiness/functional-infra/shard-$SHARD"
+      - name: Export original readiness bytes for the artifact reader
+        if: always()
+        run: >-
+          .venv/bin/python -m infrastructure.core.testing.ci_execution_user export
+          --state "$RUNNER_TEMP/template-ci-execution/state.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: functional-infra-${{ matrix.shard }}
+          path: ${{ env.TEMPLATE_CI_ARTIFACT_DIRECTORY }}/functional-infra/
+          if-no-files-found: error
+
+  test-contract:
+    name: "Changed contract (${{ matrix.module }})"
+    needs: [detect-projects, prepare-linux-documents]
+    # Documentation-only changes run the documentation shard instead.
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.documents == 'native' && 165 || 120 }}
+    strategy:
+      fail-fast: false
+      # One complete module per lane. Hosted timings for the 27 contract modules
+      # give an LPT makespan of 2626s at 3 lanes, 1337s at 6, and 1031s at 8 —
+      # 8 is the point where the schedule stops improving because the slowest
+      # module (tests/infra_tests/project/test_root_case_lanes.py, 1031s) sets
+      # the floor. Native document preparation has a separate outer allowance.
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.detect-projects.outputs.contracts) }}
+    steps:
+      - name: Explicit no changed deep contract module
+        if: matrix.shard == -1
+        run: echo "No selected deep contract module; full release acceptance remains separate."
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: matrix.shard != -1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: ./.github/actions/setup-python-env
+        if: matrix.shard != -1
+        with:
+          dependency-group: installed-build
+      - run: uv sync --locked --group installed-build
+        if: matrix.shard != -1
+      - uses: ./.github/actions/setup-meta-provider
+        if: matrix.shard != -1
+      - name: Retrieve only this run's genuine Linux preparation snapshot
+        if: matrix.documents != 'none'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.prepare-linux-documents.outputs.snapshot-id }}
+          path: ${{ runner.temp }}/template-linux-document-store
+      - name: Prepare pinned document tools for the selected native consumer
+        if: matrix.documents != 'none'
+        uses: ./.github/actions/setup-acceptance-documents
+        with:
+          mode: ${{ matrix.documents }}
+          nix-store-snapshot: ${{ runner.temp }}/template-linux-document-store
+          nix-store-manifest-sha256: ${{ needs.prepare-linux-documents.outputs.manifest-sha256 }}
+      - name: Prepare actual TeX and PDF readers for selected native contracts
+        if: matrix.tex
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+          xelatex --version
+          bibtex --version
+          kpsewhich plainnat.bst
+          kpsewhich seqsplit.sty
+          kpsewhich lmodern.sty
+          for tool in xdvipdfmx pdffonts pdftotext pdftoppm; do command -v "$tool"; done
+      - name: Select the installed browser for the selected native consumer
+        if: matrix.browser
+        uses: ./.github/actions/check-browser
+      - name: Prepare locked dependencies for the offline installed loader fixture
+        if: matrix.module == 'tests/infra_tests/reporting/test_native_original_launch_correctness.py'
+        timeout-minutes: 10
+        uses: ./.github/actions/setup-native-loader-fixture
+      - name: Prepare hash-required offline cache for the installed credential contract
+        if: >-
+          matrix.module == 'tests/infra_tests/reporting/test_native_hosted_credentials.py' ||
+          matrix.module == 'tests/infra_tests/reporting/test_native_worker_failure_prefix.py'
+        timeout-minutes: 10
+        uses: ./.github/actions/setup-native-offline-cache
+      - name: Prepare full locked project-sync cache for the relocated native contract
+        if: matrix.module == 'tests/infra_tests/reporting/test_native_whole_portability.py'
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          # This fixture consumes registry and VCS metadata through uv sync, not pip export.
+          # Warm its actual Root defaults in a disposable environment before offline execution.
+          unset UV_FROZEN
+          native_contract_scratch=$(mktemp -d "$RUNNER_TEMP/native-contract-warm.XXXXXX")
+          UV_PROJECT_ENVIRONMENT="$native_contract_scratch/venv" \
+            uv sync --locked --group dev --group installed-build --group active-inference --no-python-downloads --python "$PWD/.venv/bin/python"
+          rm -r -- "$native_contract_scratch"
+      - name: Prepare the Active exemplar own locked environment for coverage probes
+        if: >-
+          matrix.module == 'tests/infra_tests/documentation/test_counts_coverage_support.py' ||
+          matrix.module == 'tests/infra_tests/documentation/test_counts_coverage_measurement.py'
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          unset UV_FROZEN
+          # The probes consume this real project environment offline without syncing.
+          # Copied interpreter entries keep nested runtime paths within the checkout.
+          project=projects/templates/template_active_inference
+          .venv/bin/python -m venv --copies "$project/.venv"
+          uv sync --project "$project" --locked --extra dev \
+            --no-python-downloads --python "$PWD/.venv/bin/python"
+
+      - name: Warm locked offline wheels for the relocated-runner contract
+        if: matrix.module == 'tests/infra_tests/documentation/test_counts_refresh.py'
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          # Restoring .venv does not populate the fresh offline fixture's wheel cache.
+          # Match its exact dev-only sync while leaving the restored environment intact.
+          unset UV_FROZEN
+          counts_contract_scratch=$(mktemp -d "$RUNNER_TEMP/counts-contract-warm.XXXXXX")
+          UV_PROJECT_ENVIRONMENT="$counts_contract_scratch/venv" \
+            uv sync --locked --only-group dev --no-install-project \
+              --no-install-package desloppify --no-python-downloads --python .venv/bin/python
+          rm -r -- "$counts_contract_scratch"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: matrix.shard != -1
+        with:
+          name: functional-selection
+      - uses: ./.github/actions/setup-ci-execution-user
+        if: matrix.shard != -1
+      - name: Run one complete changed contract module with declared markers
+        if: matrix.shard != -1
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          .venv/bin/python -m infrastructure.core.testing.ci_execution_user run \
+            --state "$RUNNER_TEMP/template-ci-execution/state.json" -- \
+            .venv/bin/python -m infrastructure.core.testing.ci_infra \
+            --plan functional-selection.json --shard "$SHARD" \
+            --directory "output/readiness/functional-infra/contract-$SHARD"
+      - name: Export original readiness bytes for the artifact reader
+        if: always() && matrix.shard != -1
+        run: >-
+          .venv/bin/python -m infrastructure.core.testing.ci_execution_user export
+          --state "$RUNNER_TEMP/template-ci-execution/state.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && matrix.shard != -1
+        with:
+          name: functional-infra-contract-${{ matrix.shard }}
+          path: ${{ env.TEMPLATE_CI_ARTIFACT_DIRECTORY }}/functional-infra/
+          if-no-files-found: error
+
+  test-project:
+    name: "Project Smoke (${{ matrix.project }})"
+    needs: detect-projects
+    # Documentation-only changes select no exemplar suites: the documentation
+    # contracts already run in the infra and contract jobs.
+    if: needs.detect-projects.outputs.docs_only != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.project == 'templates/template_search_project' && 75 || 10 }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.detect-projects.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-python-env
+        with:
+          dependency-group: installed-build
+      - run: uv sync --locked --group installed-build
+      - name: Build the standalone project wheel
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: uv build --wheel --no-build-isolation --python .venv/bin/python --out-dir "$RUNNER_TEMP/wheels" "projects/$PROJECT"
+      - name: Prepare the declared Meta provider for Advanced Literature Review
+        if: matrix.project == 'templates/template_advanced_literature_review'
+        uses: ./.github/actions/setup-meta-provider
+      - name: Prepare the bibliography converter for Search Project
+        if: matrix.project == 'templates/template_search_project'
+        uses: ./.github/actions/setup-acceptance-documents
+        with:
+          mode: converter
+      - name: Run focused behavioral tests
+        timeout-minutes: 10
+        env:
+          TEMPLATE_CI_JUNIT_DIRECTORY: ${{ runner.temp }}/functional-project
+          PROJECT: ${{ matrix.project }}
+        run: .venv/bin/python scripts/gates/ci_smoke.py --project "$PROJECT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: functional-project-junit-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/functional-project/
+          if-no-files-found: error
+
+  own-exemplar-coverage:
+    name: Requested exemplar coverage
+    if: github.event_name == 'workflow_dispatch' && inputs.coverage-project != ''
+    uses: ./.github/workflows/exemplar-coverage.yml
+    permissions:
+      contents: read
+    with:
+      coverage-project: ${{ inputs.coverage-project }}
+
+  ci-gate:
+    name: CI Gate
+    if: always()
+    needs: [actionlint, lint, detect-projects, prepare-linux-documents, test-infra, test-contract, test-project, own-exemplar-coverage]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every functional job and the declared coverage outcome
+        env:
+          DOCS_ONLY: ${{ needs.detect-projects.outputs.docs_only }}
+          COVERAGE_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.coverage-project != '' }}
+          NEEDS_JSON: ${{ toJson(needs) }}
+        run: |
+          set -euo pipefail
+          case "$COVERAGE_REQUESTED" in
+            true|false) ;;
+            *) echo "coverage request must be the exact declared boolean" >&2; exit 1 ;;
+          esac
+          case "$DOCS_ONLY" in
+            true|false) ;;
+            *) echo "documentation selection must be the exact declared boolean" >&2; exit 1 ;;
+          esac
+          jq -e --arg requested "$COVERAGE_REQUESTED" --arg docs "$DOCS_ONLY" '
+            type == "object"
+            and keys == ["actionlint", "detect-projects", "lint", "own-exemplar-coverage", "prepare-linux-documents", "test-contract", "test-infra", "test-project"]
+            and (del(."own-exemplar-coverage", ."test-project") | all(.[]; .result == "success"))
+            and (."test-project".result == (if $docs == "true" then "skipped" else "success" end))
+            and (."own-exemplar-coverage".result == (if $requested == "true" then "success" else "skipped" end))
+          ' <<< "$NEEDS_JSON"
+          echo "CI Gate passed for the functional jobs and declared coverage request." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-python-env
+      - run: uv sync --locked
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: functional-selection
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: functional-infra-*
+          path: functional-infra-receipts
+      - name: Require complete disjoint functional member receipts
+        run: |
+          .venv/bin/python -m infrastructure.core.testing.ci_infra \
+            --plan functional-selection.json --directory functional-infra-receipts

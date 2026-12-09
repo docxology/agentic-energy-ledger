@@ -1,0 +1,55 @@
+{
+  "algorithm": "web-renderer-source-context-v2",
+  "binding_sha256": "f8eb00bb50d0c47414556c0f6affa83a8c5e134e50a79b7ea69644e24224412e",
+  "combined_path": "output/web/_combined_manuscript.md",
+  "combined_sha256": "559356bc498ca6ebeb24d129562a67c344c2cd5ff6d55e62dba8763ce29d3c8c",
+  "combined_size_bytes": 101102,
+  "input_root_kind": "source",
+  "ordered_inputs": [
+    {
+      "ordinal": 1,
+      "path": "manuscript/00_abstract.md",
+      "sha256": "18d3a38ba5da64399000d70fde9d0d98a22624bff959039c793d4d0fd73b2ded",
+      "size_bytes": 3963
+    },
+    {
+      "ordinal": 2,
+      "path": "manuscript/01_introduction.md",
+      "sha256": "a84923ba7e1eb940670b89463619ab12ac6ff8ebc8a7b65d0c77ed636d4755f0",
+      "size_bytes": 5252
+    },
+    {
+      "ordinal": 3,
+      "path": "manuscript/02_type_architecture.md",
+      "sha256": "03188317323179cfee993aed1098b93238bf6e1c17ffa47590287a13e68f6268",
+      "size_bytes": 13297
+    },
+    {
+      "ordinal": 4,
+      "path": "manuscript/03_storage_as_functor.md",
+      "sha256": "5fe1444caca43afc87a681c073066313d907d98d3dee9da8c2bc1a847fe61231",
+      "size_bytes": 3710
+    },
+    {
+      "ordinal": 5,
+      "path": "manuscript/04_active_inference.md",
+      "sha256": "b0cd429b8448f53578e3db2b8479f259e9ad9f83353f738ff4943baafa257b93",
+      "size_bytes": 5635
+    },
+    {
+      "ordinal": 6,
+      "path": "manuscript/05_results_discussion.md",
+      "sha256": "5f44277edd0d6d1317abc0949584eec743110ca5ed040d3d9a029701a45ab375",
+      "size_bytes": 67079
+    },
+    {
+      "ordinal": 7,
+      "path": "manuscript/99_references.md",
+      "sha256": "5abaacd9073c47791020625fc753aced1cb9674a446d0745b39cd12b0755373a",
+      "size_bytes": 610
+    }
+  ],
+  "ordered_inputs_sha256": "bcca63003b9ab8635e9ba7deb58f839795e67d6bf9f023ef93fdd7febc39463a",
+  "project": "templates/template_formal",
+  "schema_version": "template-manuscript-composition-v1"
+}

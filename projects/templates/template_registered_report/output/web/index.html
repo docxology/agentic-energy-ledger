@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A reproducible exemplar for registered analysis plans" />
+  <title>Registered Report Template: Preregistration, Deviations, and
+Claim Boundaries</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header id="title-block-header">
+<h1 class="title">Registered Report Template: Preregistration,
+Deviations, and Claim Boundaries</h1>
+<p class="subtitle">A reproducible exemplar for registered analysis
+plans</p>
+<p class="author">Daniel Ari Friedman</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#sec:abstract" id="toc-sec:abstract"><span
+class="toc-section-number">1</span> Abstract</a></li>
+<li><a href="#sec:introduction" id="toc-sec:introduction"><span
+class="toc-section-number">2</span> Introduction</a></li>
+<li><a href="#sec:hypotheses" id="toc-sec:hypotheses"><span
+class="toc-section-number">3</span> Preregistered hypotheses</a>
+<ul>
+<li><a href="#confirmatory-hypothesis"
+id="toc-confirmatory-hypothesis"><span
+class="toc-section-number">3.1</span> Confirmatory hypothesis</a></li>
+<li><a href="#registered-outcome-and-exclusion-rule"
+id="toc-registered-outcome-and-exclusion-rule"><span
+class="toc-section-number">3.2</span> Registered outcome and exclusion
+rule</a></li>
+</ul></li>
+<li><a href="#sec:methods" id="toc-sec:methods"><span
+class="toc-section-number">4</span> Methods and analysis plan</a>
+<ul>
+<li><a href="#frozen-registration" id="toc-frozen-registration"><span
+class="toc-section-number">4.1</span> Frozen registration</a></li>
+<li><a href="#registered-analysis-plan"
+id="toc-registered-analysis-plan"><span
+class="toc-section-number">4.2</span> Registered analysis plan</a></li>
+<li><a href="#deterministic-demonstration-data"
+id="toc-deterministic-demonstration-data"><span
+class="toc-section-number">4.3</span> Deterministic demonstration
+data</a></li>
+</ul></li>
+<li><a href="#sec:results" id="toc-sec:results"><span
+class="toc-section-number">5</span> Results</a>
+<ul>
+<li><a href="#confirmatory-outcome-h1-primary_score"
+id="toc-confirmatory-outcome-h1-primary_score"><span
+class="toc-section-number">5.1</span> Confirmatory outcome (H1,
+<code>primary_score</code>)</a></li>
+<li><a href="#claim-boundary" id="toc-claim-boundary"><span
+class="toc-section-number">5.2</span> Claim boundary</a></li>
+<li><a href="#sensitivity-analysis" id="toc-sensitivity-analysis"><span
+class="toc-section-number">5.3</span> Sensitivity analysis</a></li>
+</ul></li>
+<li><a href="#sec:deviations" id="toc-sec:deviations"><span
+class="toc-section-number">6</span> Deviation register</a>
+<ul>
+<li><a href="#demonstration-deviations"
+id="toc-demonstration-deviations"><span
+class="toc-section-number">6.1</span> Demonstration deviations</a></li>
+<li><a href="#reading-the-register" id="toc-reading-the-register"><span
+class="toc-section-number">6.2</span> Reading the register</a></li>
+</ul></li>
+<li><a href="#sec:discussion" id="toc-sec:discussion"><span
+class="toc-section-number">7</span> Discussion</a>
+<ul>
+<li><a href="#what-the-demonstration-does-and-does-not-show"
+id="toc-what-the-demonstration-does-and-does-not-show"><span
+class="toc-section-number">7.1</span> What the demonstration does and
+does not show</a></li>
+<li><a href="#why-the-boundaries-are-enforced-in-code"
+id="toc-why-the-boundaries-are-enforced-in-code"><span
+class="toc-section-number">7.2</span> Why the boundaries are enforced in
+code</a></li>
+<li><a href="#limitations-and-scope"
+id="toc-limitations-and-scope"><span
+class="toc-section-number">7.3</span> Limitations and scope</a></li>
+<li><a href="#using-this-template" id="toc-using-this-template"><span
+class="toc-section-number">7.4</span> Using this template</a></li>
+</ul></li>
+<li><a href="#sec:references" id="toc-sec:references"><span
+class="toc-section-number">8</span> References</a></li>
+</ul>
+</nav>
+<main id="main-content" tabindex="-1">
+
+<h1 data-number="1" id="sec:abstract"><span
+class="header-section-number">1</span> Abstract</h1>
+<p>This document is a <strong>template</strong>, not an empirical study.
+It demonstrates the registered-report workflow end to end: locking a
+preregistration, validating its completeness, executing the registered
+analysis plan against deterministic demonstration data, and reporting
+confirmatory and exploratory claims through an explicit deviation
+ledger. Every quantity reported here is produced by the tested code in
+<code>src/registered_report/</code> and regenerated by
+<code>scripts/generate_figures.py</code>; none is hand-entered or
+illustrative.</p>
+<p>The demonstration binds a single confirmatory hypothesis (H1) to one
+registered outcome (<code>primary_score</code>) analysed by a two-sided
+label-permutation test. Run on a seeded two-group dataset
+(<code>seed = 20260709</code>, <code>n = 24</code> per group), the
+registered test yields an observed mean difference of <code>1.003</code>
+with a two-sided permutation p-value of <code>0.0005</code>
+(<code>0</code> of <code>2000</code> shuffles at least as extreme),
+significant at the preregistered <code>alpha = 0.05</code>. A
+deliberately introduced secondary endpoint and an alternative model are
+carried only as <strong>documented deviations</strong>, keeping the
+confirmatory claim boundary intact, and a preregistered sensitivity
+analysis on the primary outcome is validated and reported alongside the
+confirmatory result. The purpose is to give forks a working, auditable
+skeleton in which planned analyses, frozen hypotheses, deviations, and
+post-run claims are separable and machine-checkable.</p>
+
+<hr />
+
+<h1 data-number="2" id="sec:introduction"><span
+class="header-section-number">2</span> Introduction</h1>
+<p>A registered report separates <em>what a study commits to</em> from
+<em>what the data later show</em>. Hypotheses, outcomes, exclusion
+rules, and the analysis plan are locked and time-stamped before results
+are observed; only then is the analysis run and interpreted. This
+ordering is the structural defence against the degrees-of-freedom
+problems that inflate false-positive rates in flexible analyses <span
+class="citation" data-cites="simmons2011false">(<a
+href="#ref-simmons2011false" role="doc-biblioref">Simmons et al.
+2011</a>)</span> and motivates the broader preregistration and
+research-transparency movement <span class="citation"
+data-cites="nosek2018preregistration munafo2017manifesto chambers2013registered">(<a
+href="#ref-nosek2018preregistration" role="doc-biblioref">Nosek et al.
+2018</a>; <a href="#ref-munafo2017manifesto" role="doc-biblioref">Munafò
+et al. 2017</a>; <a href="#ref-chambers2013registered"
+role="doc-biblioref">Chambers 2013</a>)</span>.</p>
+<p>This template operationalises that discipline as tested code rather
+than prose convention. The <code>registered_report</code> package
+freezes a registration payload under a content hash, validates that the
+required preregistration sections are present and well formed, and —
+after execution — compares the analysis that was actually run against
+the plan that was locked. Any departure must appear in a
+<strong>deviation ledger</strong> with a rationale before it can be
+reported, and confirmatory claims are kept mechanically distinct from
+exploratory ones.</p>
+<p>To make the workflow concrete and reproducible, the template ships a
+<strong>deterministic demonstration study</strong>. It contains no real
+empirical data: a seeded generator synthesises a two-group dataset, and
+the registered label-permutation test is executed against it. Because
+both the data and the permutation schedule are seeded, every figure and
+every number in this document is byte-stable and is regenerated on
+demand from <code>scripts/generate_figures.py</code>. Readers forking
+this template should replace the demonstration fixture in
+<code>data/example_registration.json</code> and the synthetic data
+generator with their own registration and real data collection, keeping
+the same lock-validate-execute-compare structure.</p>
+<p>The remainder of this report states the preregistered hypotheses
+(Section <a href="#sec:hypotheses">3</a>), describes the frozen methods
+and analysis plan (Section <a href="#sec:methods">4</a>), reports the
+confirmatory outcome bound to the executed analysis (Section <a
+href="#sec:results">5</a>), records deviations (Section <a
+href="#sec:deviations">6</a>), and discusses scope and boundaries
+(Section <a href="#sec:discussion">7</a>).</p>
+
+<hr />
+
+<h1 data-number="3" id="sec:hypotheses"><span
+class="header-section-number">3</span> Preregistered hypotheses</h1>
+<p>The registration in <code>data/example_registration.json</code>
+declares its hypotheses, outcomes, exclusion rules, and analysis plan
+before any result is observed. It is frozen under a SHA-256 content hash
+recorded in <code>output/reports/frozen_registration.json</code>; the
+validator in
+<code>registered_report.protocol.validate_registration</code> confirms
+the payload carries every required section with no structural
+findings.</p>
+<h2 data-number="3.1" id="confirmatory-hypothesis"><span
+class="header-section-number">3.1</span> Confirmatory hypothesis</h2>
+<ul>
+<li><strong>H1</strong> — <em>The proposed condition improves the
+primary score.</em> This is the sole confirmatory hypothesis. It maps to
+the registered outcome <code>primary_score</code>, measured as a mean
+score difference and analysed with a two-sided label-permutation test at
+<code>alpha = 0.05</code>.</li>
+</ul>
+<p>Each registered hypothesis is bound to exactly one registered outcome
+and one registered analysis. fig. <a href="#fig:hypothesis_map">1</a>
+renders that binding directly from the frozen registration via
+<code>hypothesis_outcome_map</code>, so the figure cannot silently drift
+from the locked plan.</p>
+<figure id="fig:hypothesis_map">
+<a class="figure-full-size-link" href="../figures/hypothesis_map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 1, Registered hypothesis-to-outcome-to-analysis mapping for the demonstration registration."><img src="../figures/hypothesis_map.png"
+alt="A four-column mapping contains 1 registered hypothesis row(s) (H1), linking each claim to its outcome, measure, and planned analysis." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 1: Registered
+hypothesis-to-outcome-to-analysis mapping for the demonstration
+registration. Each row is generated by
+<code>hypothesis_outcome_map(registration)</code> in
+<code>src/registered_report/demo_study.py</code>: hypothesis H1 links to
+the <code>primary_score</code> outcome, the
+<code>mean score difference</code> measure, and the
+<code>two-sided permutation test</code> analysis. Only registered
+hypotheses appear; exploratory endpoints are excluded by
+construction.</figcaption>
+</figure>
+<h2 data-number="3.2" id="registered-outcome-and-exclusion-rule"><span
+class="header-section-number">3.2</span> Registered outcome and
+exclusion rule</h2>
+<ul>
+<li><strong>Primary outcome</strong> <code>primary_score</code> — mean
+score difference between the proposed and reference conditions,
+evaluated by a two-sided permutation test.</li>
+<li><strong>Exclusion rule</strong> — records missing the primary
+outcome are excluded <em>before</em> group assignment is inspected, so
+exclusion decisions cannot depend on the observed effect.</li>
+</ul>
+<p>No secondary outcome is preregistered. Any additional endpoint
+introduced during analysis is therefore exploratory and must be recorded
+in the deviation ledger (Section <a href="#sec:deviations">6</a>) rather
+than presented as a confirmatory finding.</p>
+
+<hr />
+
+<h1 data-number="4" id="sec:methods"><span
+class="header-section-number">4</span> Methods and analysis plan</h1>
+<p>The method is the registered-report workflow itself, implemented as
+tested code. It has four locked stages that complete before any result
+is observed, followed by two interpretation stages that run only after
+the deviation ledger is built. fig. <a href="#fig:analysis_dag">2</a>
+shows this ordering and the lock boundary it protects.</p>
+<figure id="fig:analysis_dag">
+<a class="figure-full-size-link" href="../figures/analysis_dag.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 2, Registered-report analysis workflow, rendered from analysis_plan_stages() in…"><img src="../figures/analysis_dag.png"
+alt="6 ordered workflow boxes run from registration freeze through interpretation; a dashed results-revealed boundary separates 4 locked stages from the post-results stages." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 2: Registered-report analysis
+workflow, rendered from <code>analysis_plan_stages()</code> in
+<code>src/registered_report/demo_study.py</code>. The four blue stages —
+freeze registration, validate completeness, collect/simulate data, and
+execute the registered analysis — lock before results are revealed
+(dashed boundary). The two purple stages — compare to plan and build the
+deviation ledger, then interpret confirmatory claims — run only
+afterwards. The <code>locks_before_results</code> flag on each stage is
+what enforces the boundary in code.</figcaption>
+</figure>
+<h2 data-number="4.1" id="frozen-registration"><span
+class="header-section-number">4.1</span> Frozen registration</h2>
+<p><code>freeze_registration</code> requires the declared current schema
+for a new draft, deep-copies its content, and stamps a canonical SHA-256
+hash over the sorted-key JSON encoding. An already frozen record retains
+its original schema, content and hash after verification.
+<code>persist_frozen_registration</code> creates a new record
+exclusively, preserves an identical existing record, and refuses
+replacement of changed frozen intent or writes through symlinked paths.
+<code>validate_registration</code> then checks that <code>title</code>,
+<code>version</code>, <code>hypotheses</code>, <code>outcomes</code>,
+<code>exclusion_rules</code>, and <code>analysis_plan</code> are
+present; that each hypothesis has a unique <code>id</code> and a
+<code>claim</code>; that each outcome names a <code>measure</code> and
+<code>analysis</code>; that <code>analysis_plan.primary_model</code> and
+<code>seed</code> are set; and that registered-report stage and
+ethics-review metadata are supplied. For the demonstration registration
+this validation returns no findings.</p>
+<h2 data-number="4.2" id="registered-analysis-plan"><span
+class="header-section-number">4.2</span> Registered analysis plan</h2>
+<p>The analysis plan is fixed before execution:</p>
+<ul>
+<li><strong>Primary model</strong> — a two-sided label-permutation test
+on the group mean difference.</li>
+<li><strong>Significance threshold</strong> —
+<code>alpha = 0.05</code>.</li>
+<li><strong>Seed</strong> — <code>20260709</code>, used for both data
+synthesis and the permutation schedule so the result is
+reproducible.</li>
+<li><strong>Permutations</strong> — <code>2000</code> label shuffles;
+the two-sided p-value uses the add-one correction
+<code>(k + 1) / (permutations + 1)</code> and is therefore strictly
+positive.</li>
+</ul>
+<h2 data-number="4.3" id="deterministic-demonstration-data"><span
+class="header-section-number">4.3</span> Deterministic demonstration
+data</h2>
+<p>Because this is a template, the “data collection” stage is a seeded
+synthetic generator (<code>generate_demo_dataset</code>),
+<strong>not</strong> a real study. It draws <code>n = 24</code> control
+observations from <code>Normal(0, 1)</code> and <code>n = 24</code>
+treatment observations from <code>Normal(0.8, 1)</code> using a single
+seeded generator, so the entire dataset is a pure function of the plan
+seed. <code>run_registered_analysis</code> reads the seed and
+<code>alpha</code> back out of the frozen plan and executes the
+registered permutation test against this dataset, guaranteeing the
+executed analysis honours the locked plan. The executed summary is
+written to <code>output/data/demo_analysis.json</code> and is the single
+source of truth for every number in Section <a
+href="#sec:results">5</a>.</p>
+<p>Forks replace this generator with genuine data collection while
+keeping the same <code>run_registered_analysis</code> contract, so the
+confirmatory analysis remains bound to the frozen plan rather than to
+post-hoc choices.</p>
+
+<hr />
+
+<h1 data-number="5" id="sec:results"><span
+class="header-section-number">5</span> Results</h1>
+<p>Results are interpreted only after the registered analysis has run
+and the deviation ledger (Section <a href="#sec:deviations">6</a>) has
+classified any departures from the plan. Every value below is read from
+<code>output/data/demo_analysis.json</code>, which is regenerated by
+<code>scripts/generate_figures.py</code> from the tested
+<code>run_registered_analysis</code> function; the sensitivity row in
+the final subsection is read from the frozen registration’s
+<code>sensitivity_analyses</code>, the same source
+<code>build_review_packet</code> consumes.</p>
+<h2 data-number="5.1" id="confirmatory-outcome-h1-primary_score"><span
+class="header-section-number">5.1</span> Confirmatory outcome (H1,
+<code>primary_score</code>)</h2>
+<p>On the deterministic demonstration data, the registered two-sided
+permutation test returns:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control mean</td>
+<td><code>-0.178991</code></td>
+</tr>
+<tr>
+<td>Treatment mean</td>
+<td><code>0.823948</code></td>
+</tr>
+<tr>
+<td>Observed mean difference</td>
+<td><code>1.002940</code></td>
+</tr>
+<tr>
+<td>Permutations</td>
+<td><code>2000</code></td>
+</tr>
+<tr>
+<td>Shuffles with absolute difference ≥ observed</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>Two-sided permutation p-value</td>
+<td><code>0.0005</code></td>
+</tr>
+<tr>
+<td>Preregistered <code>alpha</code></td>
+<td><code>0.05</code></td>
+</tr>
+<tr>
+<td>Confirmatory decision</td>
+<td>significant</td>
+</tr>
+</tbody>
+</table></div>
+<p>The observed difference of <code>1.003</code> lies far in the right
+tail of the permutation null distribution: none of the <code>2000</code>
+label shuffles produced a mean difference as extreme, so the
+add-one-corrected p-value is <code>0.0005</code>, below the
+preregistered <code>alpha = 0.05</code>. H1 is therefore
+<strong>supported</strong> as a confirmatory result. fig. <a
+href="#fig:permutation_result">3</a> shows the observed statistic
+against the null it was tested against.</p>
+<figure id="fig:permutation_result">
+<a class="figure-full-size-link" href="../figures/permutation_result.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, Registered permutation test on the deterministic demonstration data, rendered by…"><img src="../figures/permutation_result.png"
+alt="A histogram shows 2,000 seeded permutation differences; the observed treatment-control difference is 1.003, with two-sided p=0.0005, which crosses the registered alpha=0.050 threshold." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 3: Registered permutation test on
+the deterministic demonstration data, rendered by
+<code>plot_permutation_result</code> from
+<code>permutation_null_distribution</code> and
+<code>run_permutation_test</code>. The histogram is the
+label-permutation null distribution of the treatment-minus-control mean
+difference (<code>2000</code> seeded shuffles); the solid red line marks
+the observed difference of <code>1.003</code> and the dotted line its
+mirror image. The annotation reports <code>n = 24</code> per group,
+<code>0</code> shuffles at least as extreme, a two-sided p-value of
+<code>0.0005</code>, and <code>alpha = 0.05</code>. The observed
+statistic sits outside the entire null, which is why the primary
+confirmatory claim holds.</figcaption>
+</figure>
+<h2 data-number="5.2" id="claim-boundary"><span
+class="header-section-number">5.2</span> Claim boundary</h2>
+<p>The registration preregisters exactly one confirmatory outcome. The
+review packet built by <code>build_review_packet</code> records
+<code>primary_score</code> as the sole confirmatory outcome and returns
+an integrity score of <code>1.0</code> for a plan-faithful execution.
+Any other endpoint examined during analysis is exploratory and is
+reported under Section <a href="#sec:deviations">6</a>, never here. This
+separation is enforced in code, not merely asserted in prose.</p>
+<h2 data-number="5.3" id="sensitivity-analysis"><span
+class="header-section-number">5.3</span> Sensitivity analysis</h2>
+<p>The frozen registration declares one preregistered sensitivity
+analysis, and <code>validate_sensitivity_table</code> checks every
+declared row against the registered outcomes and primary model before
+the review packet is built:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Analysis</th>
+<th>Target</th>
+<th>Model</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label_permutation_sensitivity</code></td>
+<td><code>primary_score</code></td>
+<td><code>permutation_test</code></td>
+<td>robust</td>
+</tr>
+</tbody>
+</table></div>
+<p>The row targets the registered primary outcome with the registered
+primary model and a supported decision, so
+<code>validate_sensitivity_table</code> returns no findings for it and
+<code>output/reports/sensitivity_findings.json</code> records an empty
+findings list. The same row is carried verbatim into the review packet
+(<code>build_review_packet</code> reads
+<code>sensitivity_analyses</code> from the frozen plan), so the
+sensitivity check is visible in source, tests, review packets, and this
+manuscript — never invented after results are known.</p>
+
+<hr />
+
+<h1 data-number="6" id="sec:deviations"><span
+class="header-section-number">6</span> Deviation register</h1>
+<p>A registered report must state, explicitly, every way the executed
+analysis departed from the frozen plan. This template treats that
+register as a first-class artifact: <code>build_deviation_ledger</code>
+produces one row per executed outcome and model, classifying each as
+<code>ok</code> (registered), <code>warning</code> (an unregistered
+element carried with a documented rationale), or <code>error</code> (an
+unregistered element with no rationale).
+<code>compare_analysis_to_registration</code> downgrades a documented
+model change from <code>error</code> to <code>warning</code> and refuses
+to accept any deviation whose <code>rationale</code> is empty.</p>
+<h2 data-number="6.1" id="demonstration-deviations"><span
+class="header-section-number">6.1</span> Demonstration deviations</h2>
+<p>To exercise the machinery, the demonstration executes a deliberately
+plan-divergent analysis: it adds a <code>secondary_score</code> endpoint
+and swaps the registered <code>permutation_test</code> for a
+<code>linear_model</code>, each accompanied by a rationale. The
+resulting ledger is:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<thead>
+<tr>
+<th>Order</th>
+<th>Kind</th>
+<th>Target</th>
+<th>Registered</th>
+<th>Documented</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>outcome</td>
+<td><code>primary_score</code></td>
+<td>yes</td>
+<td>—</td>
+<td><code>ok</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>outcome</td>
+<td><code>secondary_score</code></td>
+<td>no</td>
+<td>yes</td>
+<td><code>warning</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>model</td>
+<td><code>linear_model</code></td>
+<td>no</td>
+<td>yes</td>
+<td><code>warning</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Because both departures are documented, the review packet remains
+valid: it reports <code>primary_score</code> as the only confirmatory
+outcome, <code>secondary_score</code> as exploratory, and an integrity
+score of <code>0.9</code> (a single <code>0.10</code> warning penalty
+against a perfect plan). Had either deviation lacked a rationale, the
+same code would have raised a blocking
+<code>deviation_without_rationale</code> or
+<code>unregistered_outcome</code> error, and the packet would be
+invalid. fig. <a href="#fig:deviation_timeline">4</a> plots this
+register along the registered-to-executed axis.</p>
+<figure id="fig:deviation_timeline">
+<a class="figure-full-size-link" href="../figures/deviation_timeline.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Preregistration-versus-executed deviation ledger timeline, rendered by…"><img src="../figures/deviation_timeline.png"
+alt="A horizontal timeline contains 3 decision events: 1 registered, 2 documented deviation(s), and 0 undocumented deviation(s)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 4: Preregistration-versus-executed
+deviation ledger timeline, rendered by
+<code>plot_deviation_timeline</code> from
+<code>build_deviation_ledger</code> and <code>deviation_timeline</code>.
+Each marker is a ledger row coloured by severity: the registered
+<code>primary_score</code> outcome is green (<code>ok</code>), while the
+added <code>secondary_score</code> endpoint and the
+<code>linear_model</code> substitution are amber (<code>warning</code>,
+documented deviations). No marker is red because every departure carries
+a rationale. An undocumented departure would appear in red and
+invalidate the review packet.</figcaption>
+</figure>
+<h2 data-number="6.2" id="reading-the-register"><span
+class="header-section-number">6.2</span> Reading the register</h2>
+<p>The register limits the confirmatory claim in Section <a
+href="#sec:results">5</a> to the registered <code>primary_score</code>
+outcome. It labels <code>secondary_score</code> as exploratory and
+excludes it from confirmatory interpretation.</p>
+<p>If the executed analysis diverges from the plan, extend the ledger
+and preserve the frozen registration.</p>
+
+<hr />
+
+<h1 data-number="7" id="sec:discussion"><span
+class="header-section-number">7</span> Discussion</h1>
+<h2 data-number="7.1"
+id="what-the-demonstration-does-and-does-not-show"><span
+class="header-section-number">7.1</span> What the demonstration does and
+does not show</h2>
+<p>The demonstration shows that the registered analysis, run against
+seeded data with a genuine effect (<code>Normal(0.8, 1)</code> treatment
+versus <code>Normal(0, 1)</code> control), recovers a significant
+confirmatory result: an observed mean difference of <code>1.003</code>
+with a two-sided permutation p-value of <code>0.0005</code>. It does
+<strong>not</strong> show anything about any real-world phenomenon. The
+data are synthetic and the effect is injected by construction; the
+number exists to prove that the locked plan, when executed, produces an
+auditable statistic — not to support a scientific claim. This is the
+honest reading of a template: the value is a property of the code path,
+not evidence about the world.</p>
+<h2 data-number="7.2" id="why-the-boundaries-are-enforced-in-code"><span
+class="header-section-number">7.2</span> Why the boundaries are enforced
+in code</h2>
+<p>Prose conventions for “confirmatory versus exploratory” are easy to
+blur once results are in view. Here the boundary is a function contract:
+<code>compare_analysis_to_registration</code> refuses unregistered
+outcomes without a documented deviation,
+<code>build_deviation_ledger</code> assigns a severity to every executed
+element, and <code>build_review_packet</code> partitions confirmatory
+from exploratory outcomes deterministically. The content hash on the
+frozen registration makes silent edits to the locked plan detectable
+(<code>hash_mismatch</code>). Together these turn registered-report
+discipline into checks that fail loudly rather than guidance that can be
+quietly ignored.</p>
+<h2 data-number="7.3" id="limitations-and-scope"><span
+class="header-section-number">7.3</span> Limitations and scope</h2>
+<ul>
+<li>The demonstration uses a single hypothesis and a single confirmatory
+outcome; real registrations will declare several, and the same helpers
+scale to them.</li>
+<li>A permutation test is used because it is exact, deterministic, and
+dependency-free; forks may register any primary model by naming it in
+the plan.</li>
+<li>Ethics-review and registered-report-stage metadata in the fixture
+are synthetic (<code>status: exempt</code>,
+<code>authority: synthetic-fixture-review</code>) and must be replaced
+with real values before any submission.</li>
+</ul>
+<h2 data-number="7.4" id="using-this-template"><span
+class="header-section-number">7.4</span> Using this template</h2>
+<p>Fork with <code>scripts/audit/copy_exemplar.py</code>, replace
+<code>data/example_registration.json</code> with your own
+preregistration, swap the synthetic generator in
+<code>src/registered_report/demo_study.py</code> for real data
+collection, record stage and ethics metadata, and rerun the tests and
+figure generation. Keep confirmatory claims tied to registered outcomes,
+record every departure in the deviation ledger, and never let post-run
+result prose rewrite the preregistered intent.</p>
+
+<hr />
+
+<h1 data-number="8" id="sec:references"><span
+class="header-section-number">8</span> References</h1>
+<p>The bibliography lives in <a
+href="https://github.com/docxology/template/blob/main/projects/templates/template_registered_report/manuscript/references.bib"><code>manuscript/references.bib</code></a> and is
+read by Pandoc during PDF rendering. Every <code>[@key]</code> citation
+in the manuscript is resolved against that file, so the reference list
+below is generated from the cited entries rather than maintained by
+hand.</p>
+<p>To validate that <code>references.bib</code> is syntactically clean
+and has the required fields per entry type, run from the repository
+root:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> infrastructure.reference.citation.cli validate <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    projects/templates/template_registered_report/manuscript/references.bib <span class="at">--strict</span></span></code></pre></div>
+
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-chambers2013registered" class="csl-entry" role="listitem">
+Chambers, Christopher D. 2013. <span>“Registered Reports: A New
+Publishing Initiative at Cortex.”</span> <em>Cortex</em> 49 (3): 609–10.
+<a
+href="https://doi.org/10.1016/j.cortex.2012.12.016">https://doi.org/10.1016/j.cortex.2012.12.016</a>.
+</div>
+<div id="ref-munafo2017manifesto" class="csl-entry" role="listitem">
+Munafò, Marcus R., Brian A. Nosek, Dorothy V. M. Bishop, et al. 2017.
+<span>“A Manifesto for Reproducible Science.”</span> <em>Nature Human
+Behaviour</em> 1 (1): 0021. <a
+href="https://doi.org/10.1038/s41562-016-0021">https://doi.org/10.1038/s41562-016-0021</a>.
+</div>
+<div id="ref-nosek2018preregistration" class="csl-entry"
+role="listitem">
+Nosek, Brian A., Charles R. Ebersole, Alexander C. DeHaven, and David T.
+Mellor. 2018. <span>“The Preregistration Revolution.”</span>
+<em>Proceedings of the National Academy of Sciences</em> 115 (11):
+2600–2606. <a
+href="https://doi.org/10.1073/pnas.1708274114">https://doi.org/10.1073/pnas.1708274114</a>.
+</div>
+<div id="ref-simmons2011false" class="csl-entry" role="listitem">
+Simmons, Joseph P., Leif D. Nelson, and Uri Simonsohn. 2011.
+<span>“False-Positive Psychology: Undisclosed Flexibility in Data
+Collection and Analysis Allows Presenting Anything as
+Significant.”</span> <em>Psychological Science</em> 22 (11): 1359–66. <a
+href="https://doi.org/10.1177/0956797611417632">https://doi.org/10.1177/0956797611417632</a>.
+</div>
+</div>
+</main>
+</body>
+</html>

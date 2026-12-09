@@ -1,0 +1,1395 @@
+name: Platform required acceptance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: platform-required-acceptance-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  UV_FROZEN: "true"
+  MPLBACKEND: Agg
+  OLLAMA_SKIP_TEST_MODEL_PULL: "1"
+
+jobs:
+  root-original:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.14", "3.15"]
+        include:
+          - runner: ubuntu-24.04
+            host: linux
+          - runner: macos-latest
+            host: darwin
+        runner: [ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: ${{ matrix.host == 'linux' && 200 || 180 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: ./.github/actions/setup-python-env
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Prepare selected locked environment
+        run: uv sync --locked --inexact --group dev --group installed-build --group active-inference --group timeseries-bench --group rendering-pptx --python '${{ matrix.python }}'
+      - name: Prepare the genuine locked Active coverage environment
+        timeout-minutes: 10
+        run: |
+          .venv/bin/python -m venv --copies --without-pip projects/templates/template_active_inference/.venv
+          uv sync --project projects/templates/template_active_inference --locked --extra dev --python .venv/bin/python
+      - name: Prepare exact Source-locked PDFium wheel fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          wheel=$(.venv/bin/python -B -m infrastructure.project.pdfium_fixture_preparation \
+            --repo-root "$PWD" --temporary-root "$RUNNER_TEMP")
+          echo "TEMPLATE_TEST_PDFIUM_WHEEL=$wheel" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-acceptance-fixtures
+      - uses: ./.github/actions/setup-docs-lint
+      - uses: ./.github/actions/setup-acceptance-documents
+      - name: Prepare source-locked browser math dependencies
+        run: .venv/bin/python -m infrastructure.reporting.native_dependency_preparation --repo-root .
+      - name: Prepare locked dependencies for the Linux-only installed loader fixture
+        if: runner.os == 'Linux'
+        timeout-minutes: 10
+        uses: ./.github/actions/setup-native-loader-fixture
+      - uses: ./.github/actions/setup-acceptance-model
+      - name: Populate the locked Root collection fixture cache
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          interpreter="$PWD/.venv/bin/python"
+          fixture=$(mktemp -d "$RUNNER_TEMP/template-root-collection-cache.XXXXXX")
+          trap 'rm -r -- "$fixture"' EXIT
+          unset UV_FROZEN UV_OFFLINE UV_NO_SYNC VIRTUAL_ENV
+          UV_CACHE_DIR=$(uv cache dir)
+          export UV_CACHE_DIR
+          UV_PROJECT_ENVIRONMENT="$fixture/prepare" uv sync --project "$PWD" --locked --no-python-downloads \
+            --only-group dev --no-install-project --no-install-package desloppify --python "$interpreter"
+          echo "UV_CACHE_DIR=$UV_CACHE_DIR" >> "$GITHUB_ENV"
+      - name: Prepare the pinned Lean toolchain for the Root build contract
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/shell/prepare_ci_lean.sh
+          (
+            cd projects/templates/template_active_inference/lean
+            ELAN_HOME="$HOME/.elan" "$HOME/.elan/bin/lake" --version
+          )
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: ./.github/actions/setup-ci-execution-user
+        if: runner.os == 'Linux'
+      - name: Nominate the pinned Elan default in the Root execution account
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          select_default=(bash -s)
+          if [ "$RUNNER_OS" = Linux ]; then
+            select_default=(.venv/bin/python -m infrastructure.core.testing.ci_execution_user run
+              --state "$RUNNER_TEMP/template-ci-execution/state.json" -- "${select_default[@]}")
+          fi
+          "${select_default[@]}" <<'SELECT_LEAN_DEFAULT'
+          set -euo pipefail
+          test -z "${ELAN_TOOLCHAIN:-}"
+          pin=$(< projects/templates/template_active_inference/lean/lean-toolchain)
+          test "$pin" = "$(< projects/templates/template_formal/formal/lean/lean-toolchain)"
+          slot=${pin//\//--}
+          slot=${slot//:/---}
+          elan_home=${ELAN_HOME:-$HOME/.elan}
+          compiler="$elan_home/toolchains/$slot"
+          test "$(command -v elan)" = "$elan_home/bin/elan"
+          test -x "$compiler/bin/lean"
+          test -x "$compiler/bin/lake"
+          elan default "$pin"
+          pinless=$(mktemp -d "$RUNNER_TEMP/root-elan-default.XXXXXX")
+          trap 'rm -r -- "$pinless"' EXIT
+          (
+            cd "$pinless"
+            test "$(elan which lean)" = "$compiler/bin/lean"
+            test "$(elan which lake)" = "$compiler/bin/lake"
+          )
+          SELECT_LEAN_DEFAULT
+      - name: Verify the locked Root collection fixture offline
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          verify_command=(bash -s)
+          if [ "$RUNNER_OS" = Linux ]; then
+            verify_command=(.venv/bin/python -m infrastructure.core.testing.ci_execution_user run
+              --state "$RUNNER_TEMP/template-ci-execution/state.json" -- "${verify_command[@]}")
+          fi
+          "${verify_command[@]}" <<'VERIFY_ROOT_CACHE'
+          set -euo pipefail
+          fixture=$(mktemp -d "$RUNNER_TEMP/template-root-collection-cache.XXXXXX")
+          trap 'rm -r -- "$fixture"' EXIT
+          unset UV_FROZEN VIRTUAL_ENV
+          .venv/bin/python -m venv --without-pip --symlinks "$fixture/verify"
+          UV_PROJECT_ENVIRONMENT="$fixture/verify" uv sync --project "$PWD" --locked --offline --no-python-downloads \
+            --only-group dev --no-install-project --no-install-package desloppify --python "$fixture/verify/bin/python"
+          VERIFY_ROOT_CACHE
+      - name: Original complete Root observation
+        continue-on-error: true
+        env:
+          HOST: ${{ matrix.host }}
+          MINOR: ${{ matrix.python }}
+        run: |
+          set -euo pipefail
+          root_command=(.venv/bin/python -m infrastructure.project.public_acceptance_root
+            --python "$MINOR=$PWD/.venv/bin/python" --mode live
+            --evidence-dir "output/readiness/root-$HOST-$MINOR")
+          if [ "$RUNNER_OS" = Linux ]; then
+            exec .venv/bin/python -m infrastructure.core.testing.ci_execution_user run \
+              --state "$RUNNER_TEMP/template-ci-execution/state.json" -- "${root_command[@]}"
+          fi
+          exec "${root_command[@]}"
+      - name: Original macOS process and rendering obligations
+        if: matrix.host == 'darwin' && matrix.python == '3.14'
+        continue-on-error: true
+        run: >-
+          .venv/bin/python -m infrastructure.project.public_acceptance_auxiliary_cli
+          --gate root:macos:process --gate root:macos:rendering
+          --evidence-dir output/readiness/auxiliary-darwin
+      - name: Stop only the owned model daemon and descendants
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import json, os, signal, subprocess, time
+          from pathlib import Path
+          def members(group):
+              rows = subprocess.check_output(["ps", "-axo", "pid=,pgid=,lstart=,stat="], text=True)
+              result = {}
+              for line in rows.splitlines():
+                  fields = line.split()
+                  if len(fields) >= 8 and int(fields[1]) == group and not fields[7].startswith("Z"):
+                      result[int(fields[0])] = " ".join(fields[2:7])
+              return result
+          directory = os.environ.get("TEMPLATE_ACCEPTANCE_MODEL_DIRECTORY")
+          owner = Path(directory) / "daemon-owner.json" if directory else None
+          if owner is not None and owner.is_file():
+              record = json.loads(owner.read_text())
+              group = record["pid"]
+              known = {int(pid): birth for pid, birth in record["members"].items()}
+              current = members(group)
+              if current:
+                  assert any(current.get(pid) == birth for pid, birth in known.items()), "Refuse an unverified or reused process group"
+                  known.update(current)
+                  os.killpg(group, signal.SIGTERM)
+                  deadline = time.monotonic() + 5
+                  while members(group) and time.monotonic() < deadline:
+                      time.sleep(0.1)
+                  current = members(group)
+                  if current:
+                      assert any(current.get(pid) == birth for pid, birth in known.items()), "Refuse a reused group during cleanup"
+                      os.killpg(group, signal.SIGKILL)
+                      deadline = time.monotonic() + 5
+                      while members(group) and time.monotonic() < deadline:
+                          time.sleep(0.1)
+                  assert not members(group), "Owned daemon descendants remain alive"
+              (Path(directory) / "daemon-cleanup.json").write_text(json.dumps({"owned_group": group, "live_members_remaining": members(group), "original_exit": 0}))
+          PYTHON
+      - name: Export original Linux readiness bytes for the artifact reader
+        if: always() && runner.os == 'Linux'
+        run: >-
+          .venv/bin/python -m infrastructure.core.testing.ci_execution_user export
+          --state "$RUNNER_TEMP/template-ci-execution/state.json"
+      - name: Export original macOS readiness bytes for the artifact reader
+        if: always() && runner.os == 'macOS'
+        run: |
+          .venv/bin/python -B - <<'PYTHON'
+          import hashlib, json, os, tempfile, time
+          from pathlib import Path
+          from infrastructure.core.testing._ci_execution_files import _export
+
+          deadline = time.monotonic() + 120
+          destination = Path(tempfile.mkdtemp(
+              prefix="template-ci-macos-artifacts-",
+              dir=Path(os.environ["RUNNER_TEMP"]).resolve(strict=True),
+          ))
+          excluded = []
+          total = _export(Path.cwd() / "output/readiness", destination, deadline, exclusions=excluded)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+              output.write(f"TEMPLATE_CI_ARTIFACT_DIRECTORY={destination}\n")
+          print(json.dumps({
+              "transport_bytes": total,
+              "excluded_pytest_scratch": len(excluded),
+              "exclusions_sha256": hashlib.sha256(json.dumps(excluded).encode()).hexdigest(),
+              "runtime_acceptance": False,
+          }))
+          PYTHON
+      - name: Retain original source audit
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: required-source-root-${{ runner.os }}-${{ matrix.python }}
+          # Anchor ZIP paths at readiness, then include only this cell's original.
+          path: |
+            ${{ env.TEMPLATE_CI_ARTIFACT_DIRECTORY || 'output/readiness' }}/
+            !${{ env.TEMPLATE_CI_ARTIFACT_DIRECTORY || 'output/readiness' }}/**
+            ${{ env.TEMPLATE_CI_ARTIFACT_DIRECTORY || 'output/readiness' }}/root-${{ matrix.host }}-${{ matrix.python }}/
+          if-no-files-found: error
+          retention-days: 1
+      - name: Retain original designated macOS auxiliary audit
+        if: always() && matrix.host == 'darwin' && matrix.python == '3.14'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: required-source-auxiliary-darwin
+          path: output/readiness/auxiliary-darwin/
+          if-no-files-found: error
+          retention-days: 1
+
+  common-original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: ./.github/actions/setup-acceptance-fixtures
+      - uses: ./.github/actions/setup-python-env
+      - name: Prepare both supported locked environments
+        shell: bash
+        run: |
+          for minor in 3.14 3.15; do
+            UV_PROJECT_ENVIRONMENT="output/runtime-envs/$minor" uv sync --locked --group dev --group installed-build --group active-inference --python "$minor"
+          done
+      - uses: ./.github/actions/setup-docs-lint
+      - uses: ./.github/actions/setup-acceptance-documents
+        with:
+          python-executable: output/runtime-envs/3.14/bin/python
+      - name: Prepare source-locked browser math dependencies
+        run: output/runtime-envs/3.14/bin/python -m infrastructure.reporting.native_dependency_preparation --repo-root .
+      - name: Prepare pinned Lean and TLC before formal observations
+        timeout-minutes: 20
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bash scripts/shell/prepare_ci_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          for pin in projects/templates/template_active_inference/lean/lean-toolchain projects/templates/template_formal/formal/lean/lean-toolchain; do
+            "$HOME/.elan/bin/elan" toolchain install "$(tr -d '[:space:]' < "$pin")"
+          done
+          sudo apt-get -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 install -y --no-install-recommends default-jre-headless
+          java -version
+      - name: Warm exact locked offline wheel dependencies for every scope and minor
+        timeout-minutes: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          for variable in "${!UV_@}" "${!PIP_@}"; do unset "$variable"; done
+          unset PYTHONPATH PYTHONHOME VIRTUAL_ENV
+          # Derived wheels stay under fresh job-owner cache custody; the locked
+          # Source archive hash is not a mutable derived-wheel integrity proof.
+          cache=$(mktemp -d "$RUNNER_TEMP/acceptance-installed-cache.XXXXXX")
+          chmod 700 "$cache"
+          export UV_CACHE_DIR="$cache" UV_LINK_MODE=copy
+          echo "UV_CACHE_DIR=$cache" >> "$GITHUB_ENV"
+          build_requirements=$(mktemp "$RUNNER_TEMP/acceptance-build-requirements.XXXXXX")
+          uv export --directory "$GITHUB_WORKSPACE" --locked --only-group installed-build --no-emit-project --no-emit-local --no-header --no-annotate --output-file "$build_requirements"
+          read -r -a projects <<< "$(output/runtime-envs/3.14/bin/python -m infrastructure.project.public_scope project-names)"
+          for minor in 3.14 3.15; do
+            interpreter="$GITHUB_WORKSPACE/output/runtime-envs/$minor/bin/python"
+            for scope in root "${projects[@]}"; do
+              metadata="$GITHUB_WORKSPACE"
+              if [ "$scope" != root ]; then metadata="$GITHUB_WORKSPACE/projects/$scope"; fi
+              requirements=$(mktemp "$RUNNER_TEMP/acceptance-requirements.XXXXXX")
+              environment=$(mktemp -d "$RUNNER_TEMP/acceptance-dependency-cache.XXXXXX")
+              uv export --directory "$metadata" --locked --no-default-groups --no-emit-project --no-emit-local --no-header --no-annotate --output-file "$requirements"
+              "$interpreter" -m infrastructure.project.locked_dependency_export --metadata-root "$metadata" --requirements "$requirements" --minor "$minor"
+              uv venv --no-project --no-python-downloads --python "$interpreter" "$environment"
+              uv pip sync --no-config --no-build --require-hashes --python "$environment/bin/python" "$build_requirements"
+              uv pip install --no-config --no-build-isolation --no-deps --require-hashes --python "$environment/bin/python" --target "$environment/prepared-dependencies" --requirements "$requirements"
+              rm -r "$environment"
+              rm "$requirements"
+            done
+          done
+          rm "$build_requirements"
+      - name: Prepare exact immutable SIA sandbox image
+        timeout-minutes: 10
+        shell: bash
+        env:
+          SIA_SANDBOX_IMAGE: python@sha256:51dafde81dbdb6ebde285137a295cf18a47ca95234fe388a343719cb97305b3d
+        run: |
+          set -euo pipefail
+          docker pull "$SIA_SANDBOX_IMAGE"
+          image=$(docker image inspect --format '{{.Id}}' "$SIA_SANDBOX_IMAGE")
+          echo "TEMPLATE_ACCEPTANCE_SIA_IMAGE_ID=$image" >> "$GITHUB_ENV"
+          echo "TEMPLATE_SIA_TEST_IMAGE=$image" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-acceptance-model
+      - name: Complete installed and export matrix
+        id: installed
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -o noclobber
+          mkdir -p output/readiness/common-cli-originals
+          original_status=0
+          output/runtime-envs/3.14/bin/python -m infrastructure.project.public_acceptance_auxiliary_cli \
+            --installed --installed-workers 3 \
+            --installed-interpreter "3.14=$PWD/output/runtime-envs/3.14/bin/python" \
+            --installed-interpreter "3.15=$PWD/output/runtime-envs/3.15/bin/python" \
+            --evidence-dir output/readiness/installed \
+            > output/readiness/common-cli-originals/installed.stdout \
+            2> output/readiness/common-cli-originals/installed.stderr || original_status=$?
+          printf '%s\n' "$original_status" > output/readiness/common-cli-originals/installed.exit-code
+          printf 'Installed/export matrix original exit: %s; receipt: output/readiness/installed/receipt.json\n' "$original_status"
+          sha256sum output/readiness/common-cli-originals/installed.{stdout,stderr,exit-code}
+          exit "$original_status"
+      - name: Verify every original installed cell before dependent work
+        run: >-
+          output/runtime-envs/3.14/bin/python -m infrastructure.reporting.original_job_outcome
+          --kind installed --receipt output/readiness/installed/receipt.json
+      - name: Admit installed dependency providers and execute complete runtime matrix
+        id: runtime_matrix
+        shell: bash
+        run: |
+          output/runtime-envs/3.14/bin/python -m infrastructure.project.public_acceptance_auxiliary_cli \
+            --prepare-runtime-providers --installed-receipt output/readiness/installed/receipt.json \
+            > output/readiness/runtime-provider-input.json
+          output/runtime-envs/3.14/bin/python - <<'PYTHON'
+          import hashlib, json, subprocess, sys
+          from pathlib import Path
+          providers = json.loads(Path("output/readiness/runtime-provider-input.json").read_text())
+          wheels = [str(Path.cwd() / binding["path"]) for binding in providers["providers"].values()]
+          for minor in ("3.14", "3.15"):
+              interpreter = Path.cwd() / f"output/runtime-envs/{minor}/bin/python"
+              if wheels:
+                  subprocess.run(["uv", "pip", "install", "--offline", "--no-deps", "--python", str(interpreter), *wheels], check=True)
+          command = [sys.executable, "scripts/gates/public_readiness.py", "--acceptance-matrix", "--project-workers", "3"]
+          for minor in ("3.14", "3.15"):
+              command += ["--python", f"{minor}={Path.cwd()}/output/runtime-envs/{minor}/bin/python"]
+          command += providers["provider_wheel_arguments"]
+          command += ["--evidence-dir", "output/readiness/projects"]
+          originals = Path("output/readiness/common-cli-originals")
+          originals.mkdir(exist_ok=True)
+          stdout, stderr = originals / "runtime.stdout", originals / "runtime.stderr"
+          with stdout.open("xb") as output, stderr.open("xb") as errors:
+              original_status = subprocess.run(command, check=False, stdout=output, stderr=errors).returncode
+          status = originals / "runtime.exit-code"
+          with status.open("x") as output:
+              output.write(f"{original_status}\n")
+          print(f"Runtime matrix original exit: {original_status}; receipt: output/readiness/projects/receipt.json")
+          for path in (stdout, stderr, status):
+              with path.open("rb") as stream:
+                  digest = hashlib.file_digest(stream, "sha256").hexdigest()
+              print(f"{digest}  {path}")
+          raise SystemExit(original_status)
+          PYTHON
+      - name: Independently admit original Root export before transfer
+        id: export_prepare
+        run: |
+          output/runtime-envs/3.14/bin/python -m infrastructure.project.public_acceptance_auxiliary_cli \
+            --prepare-transfer --export-receipt output/readiness/installed/receipt.json \
+            > output/readiness/export-upload-input.json
+          output/runtime-envs/3.14/bin/python -c 'import json,os;from pathlib import Path;v=json.loads(Path("output/readiness/export-upload-input.json").read_text());Path(os.environ["GITHUB_OUTPUT"]).open("a").write("upload_path="+v["upload_path"]+"\n")'
+      - name: Actual public Root export upload
+        id: export_upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: root-candidate-export
+          path: ${{ steps.export_prepare.outputs.upload_path }}
+          if-no-files-found: error
+          retention-days: 1
+      - name: Actual same artifact download
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ steps.export_upload.outputs.artifact-id }}
+          path: output/readiness/sandbox-download
+      - name: Independently verify actual API and retrieved bytes
+        env:
+          UPLOAD_OUTPUTS: ${{ toJSON(steps.export_upload.outputs) }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          output/runtime-envs/3.14/bin/python -c 'import os;from pathlib import Path;Path("output/readiness/export-upload-outputs.json").write_text(os.environ["UPLOAD_OUTPUTS"])'
+          output/runtime-envs/3.14/bin/python -m infrastructure.project.public_acceptance_auxiliary_cli \
+            --emit-transfer --export-receipt output/readiness/installed/receipt.json \
+            --upload-outputs output/readiness/export-upload-outputs.json \
+            --downloaded-directory output/readiness/sandbox-download \
+            --repository "$GITHUB_REPOSITORY" --github-run-id "$GITHUB_RUN_ID" \
+            --source-commit "$GITHUB_SHA" --evidence-dir output/readiness/sandbox-transfer
+      - name: Stop only the owned model daemon and descendants
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import json, os, signal, subprocess, time
+          from pathlib import Path
+          def members(group):
+              rows = subprocess.check_output(["ps", "-axo", "pid=,pgid=,lstart=,stat="], text=True)
+              result = {}
+              for line in rows.splitlines():
+                  fields = line.split()
+                  if len(fields) >= 8 and int(fields[1]) == group and not fields[7].startswith("Z"):
+                      result[int(fields[0])] = " ".join(fields[2:7])
+              return result
+          directory = os.environ.get("TEMPLATE_ACCEPTANCE_MODEL_DIRECTORY")
+          owner = Path(directory) / "daemon-owner.json" if directory else None
+          if owner is not None and owner.is_file():
+              record = json.loads(owner.read_text())
+              group = record["pid"]
+              known = {int(pid): birth for pid, birth in record["members"].items()}
+              current = members(group)
+              if current:
+                  assert any(current.get(pid) == birth for pid, birth in known.items()), "Refuse an unverified or reused process group"
+                  known.update(current)
+                  os.killpg(group, signal.SIGTERM)
+                  deadline = time.monotonic() + 5
+                  while members(group) and time.monotonic() < deadline:
+                      time.sleep(0.1)
+                  current = members(group)
+                  if current:
+                      assert any(current.get(pid) == birth for pid, birth in known.items()), "Refuse a reused group during cleanup"
+                      os.killpg(group, signal.SIGKILL)
+                      deadline = time.monotonic() + 5
+                      while members(group) and time.monotonic() < deadline:
+                          time.sleep(0.1)
+                  assert not members(group), "Owned daemon descendants remain alive"
+              (Path(directory) / "daemon-cleanup.json").write_text(json.dumps({"owned_group": group, "live_members_remaining": members(group), "original_exit": 0}))
+          PYTHON
+      - name: Retain original source audit
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: required-source-common
+          # Retain common-cli-originals/*.stdout, *.stderr and *.exit-code with
+          # the unchanged installed/projects receipts and original member roots.
+          path: output/readiness/
+          if-no-files-found: error
+          retention-days: 1
+      - name: Summarize the failed common runtime matrix
+        id: runtime_diagnostic
+        if: ${{ !cancelled() && steps.runtime_matrix.outcome == 'failure' }}
+        continue-on-error: true
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          output/runtime-envs/3.14/bin/python -B - <<'PYTHON'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          from infrastructure.core.files.secure_write import atomic_write_text_confined
+          from infrastructure.project.public_capabilities import CANONICAL_CI_PYTHON_VERSIONS
+          from infrastructure.project.public_scope import PUBLIC_PROJECT_NAMES
+          from infrastructure.reporting.readiness_receipts import SCHEMA_VERSION
+          from infrastructure.reporting.release_readiness_snapshot import SnapshotReader
+
+          reader = SnapshotReader(Path.cwd())
+          originals = "output/readiness/common-cli-originals"
+
+          def read_original(path, limit=2 * 1024 * 1024):
+              try:
+                  return reader.read(path, max_bytes=limit)
+              except (OSError, ValueError):
+                  return None
+
+          def as_object(value):
+              return value if isinstance(value, dict) else {}
+
+          def json_report(snapshot):
+              try:
+                  return snapshot.json_object() if snapshot is not None else {}
+              except (ValueError, RecursionError):
+                  return {}
+
+          def status(value):
+              return value if value in ("pass", "fail", "blocked") else "unknown"
+
+          def exit_code(value):
+              return value if type(value) is int and -255 <= value <= 255 else None
+
+          receipt = read_original("output/readiness/projects/receipt.json")
+          streams = {name: read_original(f"{originals}/runtime.{name}") for name in ("stdout", "stderr")}
+          streams["exit-code"] = read_original(f"{originals}/runtime.exit-code", limit=32)
+          exit_record = streams["exit-code"]
+          original_exit = (
+              exit_code(int(exit_record.content))
+              if exit_record is not None and re.fullmatch(rb"-?[0-9]{1,3}\n", exit_record.content)
+              else None
+          )
+          report = json_report(receipt)
+          stdout_report = json_report(streams["stdout"])
+          stdout_matches = (
+              stdout_report.get("receipt") == {"path": receipt.relative, "sha256": receipt.sha256}
+              and original_exit is not None
+              and exit_code(stdout_report.get("exit_code")) == original_exit
+              if receipt is not None and streams["stdout"] is not None
+              else None
+          )
+          matrix = as_object(report.get("matrix"))
+          gates = as_object(report.get("gates"))
+          expected = {(scope, minor) for scope in PUBLIC_PROJECT_NAMES for minor in CANONICAL_CI_PYTHON_VERSIONS}
+          rows = matrix.get("results")
+          if not isinstance(rows, list) or len(rows) != len(expected):
+              rows = []
+          keys = {
+              (row.get("project"), row.get("python_version"))
+              for row in rows
+              if isinstance(row, dict)
+              and isinstance(row.get("project"), str) and isinstance(row.get("python_version"), str)
+          }
+          if (
+              report.get("schema_version") != SCHEMA_VERSION
+              or report.get("roster") != list(PUBLIC_PROJECT_NAMES)
+              or keys != expected
+          ):
+              rows = []
+
+          # Translate only known Source diagnostics. Provider messages, paths and
+          # raw streams stay exclusively in the existing original artifact.
+          reason_codes = {
+              "selected tool unavailable": "runtime-unavailable",
+              "selected runtime probe failed or mismatched": "runtime-probe-failed",
+              "fresh complete cell evidence is unavailable or custody mismatched": "cell-evidence-unavailable",
+              "full collection failed or was empty": "collection-failed-or-empty",
+              "runtime tests failed, skipped or deselected; whole acceptance cannot pass": "test-outcomes-failed",
+              "source, deliverables, interpreter or test stack changed during runtime cell": "runtime-custody-changed",
+              "runtime cell custody recheck failed": "runtime-custody-recheck-failed",
+              "runtime cell deadline exhausted after final custody": "runtime-deadline-exhausted",
+          }
+          unpassed = []
+          for row in rows:
+              scope, minor = row["project"], row["python_version"]
+              outcomes = {
+                  kind: status(as_object(gates.get(f"{scope}:{kind}:{minor}")).get("status"))
+                  for kind in ("runtime", "coverage")
+              }
+              cell_status = status(row.get("status"))
+              if cell_status == "pass" and all(value == "pass" for value in outcomes.values()):
+                  continue
+              diagnostic = row.get("diagnostic")
+              coverage = row.get("coverage_percent")
+              unpassed.append({
+                  "project": scope,
+                  "python_version": minor,
+                  "status": cell_status,
+                  **outcomes,
+                  "execution_exit_code": exit_code(row.get("execution_exit_code")),
+                  "coverage_percent": coverage if type(coverage) in (int, float) and 0 <= coverage <= 100 else None,
+                  "reason": reason_codes.get(diagnostic) if isinstance(diagnostic, str) else None,
+              })
+
+          if not reader.unchanged():
+              raise SystemExit("Original runtime diagnostic inputs changed during readback.")
+          source_current = matrix.get("source_current") if rows else None
+          summary = {
+              "schema_version": "template-failed-runtime-summary-v1",
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "source_commit": os.environ["GITHUB_SHA"],
+              "original_exit_code": original_exit,
+              "original_receipt_sha256": receipt.sha256 if receipt else None,
+              "original_stdout_matches_receipt_and_exit": stdout_matches,
+              "stream_sha256": {name: item.sha256 if item else None for name, item in streams.items()},
+              "source_current": source_current if type(source_current) is bool else None,
+              "expected_cells": len(expected),
+              "observed_cells": len(rows),
+              "unpassed_cells": unpassed,
+              "release_acceptance_granted": False,
+          }
+          report_bytes = json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n"
+          if len(report_bytes.encode()) > 64 * 1024:
+              raise SystemExit("Runtime diagnostic exceeds its byte budget.")
+          target = Path(os.environ["RUNNER_TEMP"])
+          atomic_write_text_confined(target, target / "template-failed-runtime-summary.json", report_bytes, mode=0o600)
+
+          print(f"Common runtime diagnostic: original exit {original_exit}, {len(rows)}/{len(expected)} receipt cells, "
+                f"source current {summary['source_current']}.")
+          for cell in unpassed:
+              print(f"{cell['project']} {cell['python_version']}: {cell['status']} "
+                    f"(runtime {cell['runtime']}, coverage {cell['coverage']}, exit {cell['execution_exit_code']}, "
+                    f"reason {cell['reason'] or 'unclassified'})")
+          PYTHON
+      - name: Retain the small common runtime failure summary
+        if: ${{ !cancelled() && steps.runtime_matrix.outcome == 'failure' && steps.runtime_diagnostic.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: failed-runtime-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/template-failed-runtime-summary.json
+          if-no-files-found: error
+          retention-days: 30
+
+  auxiliary-plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: ./.github/actions/setup-acceptance-fixtures
+      - uses: ./.github/actions/setup-python-env
+      - name: Derive complete auxiliary project matrix from Source
+        id: plan
+        run: |
+          set -euo pipefail
+          matrix=$(.venv/bin/python -m infrastructure.project.public_acceptance_auxiliary_cli --matrix-json)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  auxiliary-original:
+    needs: auxiliary-plan
+    name: auxiliary-original (${{ matrix.cell }})
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.auxiliary-plan.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    # Cold document preparation took 93 minutes. The auxiliary command retains
+    # its 30-minute limit, with time for other setup and evidence retention.
+    timeout-minutes: ${{ matrix.formal && 170 || 150 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: ./.github/actions/setup-acceptance-fixtures
+      - uses: ./.github/actions/setup-python-env
+      - name: Prepare the locked auxiliary environment
+        run: uv sync --locked --inexact --group dev --group installed-build --group active-inference --group timeseries-bench --group rendering-pptx
+      - name: Populate the locked build-tool cache for offline auxiliary fixtures
+        run: |
+          set -euo pipefail
+          unset UV_FROZEN
+          auxiliary_build_cache=$(mktemp -d "$RUNNER_TEMP/template-auxiliary-build-cache.XXXXXX")
+          # Offline fixtures resolve hashed registry requirements. A restored
+          # environment or URL-based lock sync alone does not prepare that cache.
+          uv export --locked --only-group installed-build --no-emit-project --no-emit-local \
+            --no-header --no-annotate --output-file "$auxiliary_build_cache/build.txt"
+          uv export --project projects/templates/template_autoresearch_project --locked \
+            --no-default-groups --no-emit-project --no-emit-local --no-header --no-annotate \
+            --output-file "$auxiliary_build_cache/runtime.txt"
+          for kind in build runtime; do
+            uv venv --no-project --no-python-downloads --python .venv/bin/python "$auxiliary_build_cache/$kind"
+            uv pip sync --no-config --no-build --require-hashes \
+              --python "$auxiliary_build_cache/$kind/bin/python" "$auxiliary_build_cache/$kind.txt"
+          done
+          rm -r -- "$auxiliary_build_cache"
+      - uses: ./.github/actions/setup-meta-provider
+      - uses: ./.github/actions/setup-docs-lint
+      - uses: ./.github/actions/setup-acceptance-documents
+      - name: Prepare source-locked browser math dependencies
+        run: .venv/bin/python -m infrastructure.reporting.native_dependency_preparation --repo-root .
+      - name: Prepare pinned formal tools
+        if: matrix.formal
+        timeout-minutes: 20
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bash scripts/shell/prepare_ci_lean.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          for pin in projects/templates/template_active_inference/lean/lean-toolchain projects/templates/template_formal/formal/lean/lean-toolchain; do
+            "$HOME/.elan/bin/elan" toolchain install "$(tr -d '[:space:]' < "$pin")"
+          done
+      - name: Prepare the declared Java launcher
+        run: sudo apt-get -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 install -y --no-install-recommends default-jre-headless
+      - name: Prepare the exact immutable SIA sandbox image
+        if: matrix.docker
+        timeout-minutes: 10
+        shell: bash
+        env:
+          SIA_SANDBOX_IMAGE: python@sha256:51dafde81dbdb6ebde285137a295cf18a47ca95234fe388a343719cb97305b3d
+        run: |
+          set -euo pipefail
+          docker pull "$SIA_SANDBOX_IMAGE"
+          image=$(docker image inspect --format '{{.Id}}' "$SIA_SANDBOX_IMAGE")
+          echo "TEMPLATE_ACCEPTANCE_SIA_IMAGE_ID=$image" >> "$GITHUB_ENV"
+          echo "TEMPLATE_SIA_TEST_IMAGE=$image" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-acceptance-model
+        if: matrix.model
+      - uses: ./.github/actions/setup-ci-execution-user
+        with:
+          docker: ${{ matrix.docker }}
+      - name: Complete source-owned auxiliary project selection
+        id: auxiliary
+        continue-on-error: true
+        run: >-
+          .venv/bin/python -m infrastructure.core.testing.ci_execution_user run
+          --state "$RUNNER_TEMP/template-ci-execution/state.json" --
+          .venv/bin/python -m infrastructure.project.public_acceptance_auxiliary_cli
+          --matrix-cell "${{ matrix.cell }}" --local-model smollm2:1.7b --docker-image-id "$TEMPLATE_ACCEPTANCE_SIA_IMAGE_ID"
+          --auxiliary-workers 1
+          --timeout-seconds 1800 --evidence-dir "output/readiness/auxiliary-linux/${{ matrix.cell }}"
+      - name: Fail promptly for any unpassed project auxiliary obligation
+        id: auxiliary_outcome
+        if: always()
+        run: >-
+          .venv/bin/python -m infrastructure.core.testing.ci_execution_user run
+          --state "$RUNNER_TEMP/template-ci-execution/state.json" --
+          .venv/bin/python -m infrastructure.reporting.original_job_outcome
+          --kind auxiliary --receipt "output/readiness/auxiliary-linux/${{ matrix.cell }}/receipt.json"
+      - name: Stop only the owned model daemon and descendants
+        if: always()
+        shell: bash
+        run: &stop_owned_acceptance_model |
+          python - <<'PYTHON'
+          import json, os, signal, subprocess, time
+          from pathlib import Path
+          def members(group):
+              rows = subprocess.check_output(["ps", "-axo", "pid=,pgid=,lstart=,stat="], text=True)
+              result = {}
+              for line in rows.splitlines():
+                  fields = line.split()
+                  if len(fields) >= 8 and int(fields[1]) == group and not fields[7].startswith("Z"):
+                      result[int(fields[0])] = " ".join(fields[2:7])
+              return result
+          directory = os.environ.get("TEMPLATE_ACCEPTANCE_MODEL_DIRECTORY")
+          owner = Path(directory) / "daemon-owner.json" if directory else None
+          if owner is not None and owner.is_file():
+              record = json.loads(owner.read_text())
+              group = record["pid"]
+              known = {int(pid): birth for pid, birth in record["members"].items()}
+              current = members(group)
+              if current:
+                  assert any(current.get(pid) == birth for pid, birth in known.items()), "Refuse an unverified or reused process group"
+                  known.update(current)
+                  os.killpg(group, signal.SIGTERM)
+                  deadline = time.monotonic() + 5
+                  while members(group) and time.monotonic() < deadline:
+                      time.sleep(0.1)
+                  current = members(group)
+                  if current:
+                      assert any(current.get(pid) == birth for pid, birth in known.items()), "Refuse a reused group during cleanup"
+                      os.killpg(group, signal.SIGKILL)
+                      deadline = time.monotonic() + 5
+                      while members(group) and time.monotonic() < deadline:
+                          time.sleep(0.1)
+                  assert not members(group), "Owned daemon descendants remain alive"
+              (Path(directory) / "daemon-cleanup.json").write_text(json.dumps({"owned_group": group, "live_members_remaining": members(group), "original_exit": 0}))
+          PYTHON
+      - name: Export original Linux readiness bytes for the artifact reader
+        if: always()
+        run: >-
+          .venv/bin/python -m infrastructure.core.testing.ci_execution_user export
+          --state "$RUNNER_TEMP/template-ci-execution/state.json"
+      - name: Retain original auxiliary audit
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: required-source-auxiliary-linux-${{ matrix.cell }}
+          path: ${{ env.TEMPLATE_CI_ARTIFACT_DIRECTORY }}/auxiliary-linux/${{ matrix.cell }}/
+          # Portable pipeline custody includes hidden original execution/cache bytes.
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+      - name: Summarize the failed literature original without provider contents
+        id: arl_diagnostic
+        if: ${{ !cancelled() && matrix.cell == 'template_advanced_literature_review' && steps.auxiliary_outcome.outcome == 'failure' && (steps.auxiliary.outcome == 'success' || steps.auxiliary.outcome == 'failure') }}
+        continue-on-error: true
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          .venv/bin/python -B - <<'PYTHON'
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          from infrastructure.core.files.secure_write import atomic_write_text_confined, read_bytes_confined
+          from infrastructure.project.public_acceptance_literature_group import CAPABILITIES, CELL, GATES, SCOPE
+          from infrastructure.reporting.release_readiness_snapshot import json_object_from_bytes
+
+          gate_names = (f"{SCOPE}:pipeline", f"{SCOPE}:domain", *GATES)
+          export = Path(os.environ["TEMPLATE_CI_ARTIFACT_DIRECTORY"])
+          original = export / "auxiliary-linux" / CELL
+
+          def read_json(path, max_bytes=2 * 1024 * 1024, *, wrap_attempts=False):
+              try:
+                  content = read_bytes_confined(export, path, max_bytes=max_bytes)
+                  document = b'{"attempts":' + content + b'}' if wrap_attempts else content
+                  return json_object_from_bytes(document), hashlib.sha256(content).hexdigest()
+              except (OSError, ValueError, RecursionError):
+                  return {}, None
+
+          def as_object(value):
+              return value if isinstance(value, dict) else {}
+
+          def as_list(value):
+              return value if isinstance(value, list) else []
+
+          def as_choice(value, allowed):
+              return value if type(value) is type(allowed[0]) and value in allowed else None
+
+          def http_status(value):
+              return value if type(value) is int and 100 <= value <= 599 else None
+
+          report, receipt_digest = read_json(original / "receipt.json")
+          report_gates = as_object(report.get("gates"))
+          summary = {
+              "schema_version": "template-failed-auxiliary-summary-v1",
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "source_commit": os.environ["GITHUB_SHA"],
+              "cell": CELL,
+              "original_receipt_sha256": receipt_digest,
+              "exit_code": as_choice(report.get("exit_code"), (0, 1, 75)),
+              "source_current": as_choice(report.get("source_current"), (True, False)),
+              "deadline_exhausted": as_choice(report.get("deadline_exhausted"), (True, False)),
+              "release_acceptance_granted": False,
+              "gates": [],
+          }
+          for index, name in enumerate(gate_names):
+              member = original / f"{index:03d}" / "gate.json"
+              gate, digest = read_json(member)
+              reference = as_object(report_gates.get(name))
+              matched = digest is not None and gate.get("gate") == name and digest == reference.get("artifact_sha256")
+              details = as_object(gate.get("details")) if matched else {}
+              summary["gates"].append({
+                  "gate": name,
+                  "status": as_choice(reference.get("status"), ("pass", "fail", "blocked")),
+                  "gate_sha256": digest if matched else None,
+                  "execution_exit_code": as_choice(details.get("execution_exit_code"), (0, 1, 75, 124)),
+              })
+
+          gate_directory = original / f"{gate_names.index(GATES[0]):03d}"
+          retained = gate_directory / "literature-originals"
+          custody, _ = read_json(gate_directory / "literature-originals.json")
+          native, native_digest = read_json(retained / "receipt.json")
+          if native_digest is not None and native_digest == as_object(custody.get("original_receipt")).get("sha256"):
+              issue_codes = {
+                  "unpaid worker unavailable or deadline exceeded; execution.json retains diagnostics": "worker-unavailable-or-timeout",
+                  "bounded configured OpenAlex discovery retained no citation-complete records": "openalex-no-complete-citations",
+                  "none of the bounded retrieved candidates supplied identity-bound CC-BY-4.0 full text": "no-licensed-fulltext",
+                  "source or consumed artifact changed during acceptance": "source-or-consumed-evidence-changed",
+                  **dict.fromkeys((
+                      "LiteratureFailed: PMC ID Converter did not return one exact DOI record",
+                      "LiteratureFailed: PMC ID Converter returned a malformed DOI record",
+                      "LiteratureFailed: PMC ID Converter record does not identify the selected DOI",
+                      "LiteratureFailed: PMC ID Converter returned a malformed PMCID",
+                  ), "pmc-id-binding-invalid"),
+                  **dict.fromkeys((
+                      "LiteratureFailed: PMC Open Archives returned unsafe or malformed XML",
+                      "LiteratureFailed: PMC Open Archives response is not OAI-PMH",
+                      "LiteratureFailed: PMC Open Archives did not return one record",
+                      "LiteratureFailed: PMC Open Archives header does not identify the selected PMCID",
+                      "LiteratureFailed: PMC Open Archives metadata does not contain one JATS article",
+                      "LiteratureFailed: PMC Open Archives JATS article lacks unique article metadata",
+                      "LiteratureFailed: PMC Open Archives JATS article does not identify the selected PMCID",
+                      "LiteratureFailed: PMC Open Archives JATS article does not identify the selected DOI",
+                      "LiteratureFailed: PMC Open Archives JATS article lacks a unique body",
+                  ), "pmc-oai-record-invalid"),
+              }
+              issues = as_list(native.get("issues"))
+              results = as_object(native.get("producer_results"))
+              literature = {
+                  "original_receipt_sha256": native_digest,
+                  "status": as_choice(native.get("status"), ("passed", "failed", "blocked")),
+                  "issues_count": len(issues),
+                  "issue_codes": [issue_codes[issue] for issue in issues[:8] if isinstance(issue, str) and issue in issue_codes],
+                  "producer_statuses": {
+                      name: as_choice(as_object(results.get(name)).get("status"), ("passed", "failed", "blocked"))
+                      for name in CAPABILITIES
+                  },
+                  "http": [],
+              }
+              summary["literature"] = literature
+              files = as_object(custody.get("files"))
+              attempts_member = "fulltext_attempts.json"
+              if attempts_member in files:
+                  attempt_document, digest = read_json(
+                      retained / attempts_member, max_bytes=64 * 1024, wrap_attempts=True
+                  )
+                  if digest is not None and digest == as_object(files[attempts_member]).get("sha256"):
+                      pmc_attempt_codes = {
+                          "PMC ID Converter returned no record for the selected DOI": "pmc-id-unavailable",
+                          "PMC ID Converter returned no PMCID for the selected DOI": "pmc-id-unavailable",
+                          "PMC Open Archives supplied no full-text record for the selected PMCID": "pmc-oai-unavailable",
+                          "PMC Open Archives record is deleted": "pmc-oai-unavailable",
+                          "full-text XML does not supply explicit CC-BY-4.0 license evidence": "pmc-oai-license-missing",
+                          "unpaid worker unavailable or deadline exceeded; execution.json retains diagnostics":
+                              "pmc-worker-unavailable-or-timeout",
+                      }
+                      for row in as_list(attempt_document.get("attempts"))[:15]:
+                          attempt = as_object(row)
+                          reason = attempt.get("reason")
+                          if (
+                              attempt.get("provider") == "ncbi-pmc-oai"
+                              and attempt.get("status") == "blocked"
+                              and isinstance(reason, str)
+                          ):
+                              code = pmc_attempt_codes.get(reason)
+                              if code and code not in literature["issue_codes"]:
+                                  literature["issue_codes"].append(code)
+              http_path = re.compile(
+                  r"(phase_[0-2]_retrieval(?:_doi_[0-2])?|fulltext_[0-2]_(?:[0-9]{1,2}|lookup|xml|pmc_id|pmc_oai))/http\.json"
+              )
+              matching = [name for name in sorted(files) if http_path.fullmatch(name)]
+              for name in matching[:40]:
+                  http, digest = read_json(retained / name, max_bytes=64 * 1024)
+                  if digest is None or digest != as_object(files[name]).get("sha256"):
+                      continue
+                  literature["http"].append({
+                      "operation": name.split("/")[0],
+                      "status": as_choice(http.get("status"), ("passed", "incomplete", "blocked")),
+                      "http_status": http_status(http.get("status_code")),
+                      "attempt_http_statuses": [
+                          http_status(as_object(item).get("status_code")) for item in as_list(http.get("attempts"))[:3]
+                      ],
+                      "publisher_challenge": as_choice(http.get("diagnostic"), (
+                          "publisher requires a JavaScript client challenge", "publisher requires a Radware browser CAPTCHA",
+                      )),
+                  })
+
+          report_bytes = json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n"
+          if len(report_bytes.encode()) > 64 * 1024:
+              raise SystemExit("Auxiliary diagnostic exceeds its byte budget.")
+          target = Path(os.environ["RUNNER_TEMP"])
+          atomic_write_text_confined(target, target / "template-failed-auxiliary-summary.json", report_bytes, mode=0o600)
+          PYTHON
+      - name: Retain the small literature failure summary
+        if: ${{ !cancelled() && steps.arl_diagnostic.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: failed-auxiliary-summary-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.cell }}
+          path: ${{ runner.temp }}/template-failed-auxiliary-summary.json
+          if-no-files-found: error
+          retention-days: 7
+
+  # Historical roster-wide diagnostics remain available with sharding disabled.
+  # A full roster has not been qualified within this single launcher clock.
+  native-original:
+    if: vars.NATIVE_SHARDING_CELLS != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-acceptance-fixtures
+      - uses: ./.github/actions/setup-python-env
+        with:
+          python-version: "3.14.4"
+      # The roster-wide lane prepares every public exemplar and installs each one's
+      # own lock, so a Root-only warm cannot serve it either. With no `matrix-cell`
+      # the readiness action derives the full roster after its own `uv sync`, which
+      # is the only point where an interpreter exists.
+      - uses: ./.github/actions/setup-native-installed-readiness
+      - name: Strict source publication precheck
+        # Refuse invalid source, methods, evidence, figures and artifacts first.
+        # This is not the rendered-provenance gate: the native worker admits
+        # current rendered evidence before stages and audits it again afterward.
+        run: >-
+          .venv/bin/python -m infrastructure.validation.cli publication-audit --all-public
+          --strict --require-figure-accessibility --format markdown
+      - name: Original authenticated installed native format inventory
+        id: native
+        run: >-
+          .venv/bin/python -m infrastructure.reporting.native_installed_launcher --mode original
+          --source-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA"
+          --source-identity "$(.venv/bin/python -c 'from pathlib import Path;from infrastructure.reporting.readiness_receipts import source_fingerprint;print(source_fingerprint(Path.cwd()))')"
+          --python "$GITHUB_WORKSPACE/.venv/bin/python" --uv "$(command -v uv)"
+          --expected-platform Linux --timeout 14400
+          --mermaid-package-root "$GITHUB_WORKSPACE/node_modules/@mermaid-js/mermaid-cli"
+          --mermaid-dependency-root "$GITHUB_WORKSPACE/node_modules"
+          --mermaid-node-executable "$(command -v node)"
+          --mermaid-chrome-executable "$CHROME_EXECUTABLE_PATH"
+          --office-font-directory /usr/share/fonts/truetype
+          --office-font-directory "/usr/local/share/fonts/template-acceptance-juliamono"
+          --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID"
+          --current-root "$RUNNER_TEMP/template-native-original-root"
+          --scratch "$RUNNER_TEMP/template-native-original-scratch"
+          --epubcheck-jar "$TEMPLATE_NATIVE_EPUBCHECK" --java-executable "$TEMPLATE_NATIVE_JAVA"
+      - name: Retain exact independently admitted native shards
+        uses: ./.github/actions/upload-readiness-shards
+        with:
+          repo-root: ${{ runner.temp }}/template-native-original-root
+          directory: ${{ runner.temp }}/template-native-original-root/output/readiness/native-transport
+          kind: native
+          # This roster lane's only output is the release artifact, and every one
+          # of this workflow's 31 failures retained its transport correctly and
+          # then expired after one day before anyone read it. The refusal that
+          # blocks every release has therefore never been diagnosed. Thirty days
+          # covers a release cycle; per-cell primary indexes and shards also
+          # explicitly request thirty days. Retrieval still checks actual expiry.
+          retention-days: 30
+      - name: Preserve failed original raw and Code evidence
+        if: always() && steps.native.outcome == 'failure'
+        run: >-
+          .venv/bin/python -m infrastructure.reporting.native_failed_transport
+          --repo-root "$GITHUB_WORKSPACE" --mirror "$RUNNER_TEMP/template-native-original-root"
+          --scratch "$RUNNER_TEMP/template-native-original-scratch"
+          --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --revision "$GITHUB_SHA"
+      - name: Retain bounded failed-native diagnostics without acceptance
+        if: always() && steps.native.outcome == 'failure'
+        uses: ./.github/actions/upload-readiness-shards
+        with:
+          repo-root: ${{ github.workspace }}
+          directory: ${{ github.workspace }}/output/readiness/failed-native-transport
+          kind: failed-native
+          # Failure evidence, not a primary acceptance index. Every one of this
+          # workflow's 31 failures retained its transport and then expired after
+          # one day before anyone read it, so the refusal that blocks every
+          # release has never been diagnosed. Thirty days covers a release cycle;
+          # primary per-cell indexes keep their one-day default.
+          retention-days: 30
+
+
+  # Current hosted acceptance uses the complete Source-owned sharded lane.
+  # The roster-wide diagnostic job is outside complete.needs.
+  native-plan:
+    if: vars.NATIVE_SHARDING_CELLS == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: ./.github/actions/setup-acceptance-fixtures
+      - uses: ./.github/actions/setup-python-env
+      - name: Derive the complete public project matrix from Source
+        id: plan
+        run: |
+          set -euo pipefail
+          # This planner uses runner Python and does not require a cached project environment.
+          matrix=$(python -B -c '
+          from infrastructure.reporting.native_cell_selection import native_cell_matrix_json
+          print(native_cell_matrix_json())
+          ')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  native-linux-documents:
+    name: Prepare a genuine same-run Linux document store for Search
+    if: vars.NATIVE_SHARDING_CELLS == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    outputs:
+      snapshot-id: ${{ steps.snapshot-upload.outputs.artifact-id }}
+      snapshot-sha256: ${{ steps.snapshot-upload.outputs.artifact-digest }}
+      manifest-sha256: ${{ steps.snapshot.outputs.manifest-sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: true
+      - uses: ./.github/actions/setup-python-env
+        with:
+          dependency-group: installed-build
+      - run: uv sync --locked --group installed-build
+      - uses: ./.github/actions/setup-acceptance-documents
+        with:
+          mode: converter
+      - name: Capture the actual root-owned complete store and trust metadata
+        id: snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          preparation_python="$GITHUB_WORKSPACE/.venv/bin/python"
+          report=$(sudo -n --preserve-env=GITHUB_ACTIONS,GITHUB_REPOSITORY,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT \
+            timeout --signal=TERM --kill-after=5s 900s \
+            "$preparation_python" -I -B \
+            "$GITHUB_WORKSPACE/.github/actions/setup-acceptance-documents/nix_store_snapshot.py" \
+            capture "$RUNNER_TEMP/template-native-linux-store" --nix-binary "$(command -v nix)")
+          echo "$report"
+          manifest_sha=$(jq -er .manifest_sha256 <<< "$report")
+          [[ "$manifest_sha" =~ ^[0-9a-f]{64}$ ]]
+          printf 'manifest-sha256=%s\n' "$manifest_sha" >> "$GITHUB_OUTPUT"
+      - name: Retain the immutable same-run preparation snapshot for Search
+        id: snapshot-upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: required-native-linux-store-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/template-native-linux-store/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+
+  native-original-cell:
+    needs: [native-plan, native-linux-documents]
+    name: native-original-cell (${{ matrix.cell }})
+    # A failed preparation blocks the selected consumers at artifact admission. Other original cells still provide evidence.
+    if: ${{ !cancelled() && vars.NATIVE_SHARDING_CELLS == 'true' && needs.native-plan.result == 'success' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.native-plan.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    # 14,400 s launcher clock plus preparation and transport margin. One project
+    # measured 10,264.8 s without completing in run 41539538215.
+    timeout-minutes: 320
+    env:
+      USE_SAME_RUN_LINUX_STORE: >-
+        ${{ contains(fromJSON('["template_search_project", "template_code_project", "template_madlib", "template_literature_meta_analysis"]'), matrix.cell) && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-acceptance-fixtures
+      - uses: ./.github/actions/setup-python-env
+        with:
+          python-version: "3.14.4"
+      - name: Verify the exact same-attempt Linux preparation artifact
+        if: env.USE_SAME_RUN_LINUX_STORE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOT_ID: ${{ needs.native-linux-documents.outputs.snapshot-id }}
+          SNAPSHOT_SHA256: ${{ needs.native-linux-documents.outputs.snapshot-sha256 }}
+          SNAPSHOT_MANIFEST_SHA256: ${{ needs.native-linux-documents.outputs.manifest-sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SNAPSHOT_ID" =~ ^[1-9][0-9]{0,18}$ ]]
+          [[ "$SNAPSHOT_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$SNAPSHOT_MANIFEST_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          test ! -e "$RUNNER_TEMP/template-native-linux-store"
+          test ! -L "$RUNNER_TEMP/template-native-linux-store"
+          gh api --hostname github.com "repos/$GITHUB_REPOSITORY/actions/artifacts/$SNAPSHOT_ID" |
+            jq -e '
+              (.id | tostring) == env.SNAPSHOT_ID
+              and .name == ("required-native-linux-store-" + env.GITHUB_SHA + "-" + env.GITHUB_RUN_ID + "-" + env.GITHUB_RUN_ATTEMPT)
+              and .digest == ("sha256:" + env.SNAPSHOT_SHA256)
+              and .expired == false
+              and (.workflow_run.id | tostring) == env.GITHUB_RUN_ID
+              and (.workflow_run.repository_id | tostring) == env.GITHUB_REPOSITORY_ID
+              and (.workflow_run.head_repository_id | tostring) == env.GITHUB_REPOSITORY_ID
+              and .workflow_run.head_sha == env.GITHUB_SHA'
+      - name: Retrieve only the admitted same-attempt Linux preparation
+        if: env.USE_SAME_RUN_LINUX_STORE == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.native-linux-documents.outputs.snapshot-id }}
+          path: ${{ runner.temp }}/template-native-linux-store
+          digest-mismatch: error
+      # Offline cache scopes are derived inside the readiness action, after its own
+      # `uv sync`. Resolving them in a workflow step here needs an interpreter that
+      # does not exist yet: run 41952164694 died at `.venv/bin/python: No such file
+      # or directory` (exit 127) on all 25 cells. The action takes `matrix-cell`
+      # for exactly this, so warming and preparation share one predicate without a
+      # step ordering that cannot work.
+      - uses: ./.github/actions/setup-native-installed-readiness
+        with:
+          matrix-cell: ${{ matrix.cell }}
+          nix-store-snapshot: ${{ env.USE_SAME_RUN_LINUX_STORE == 'true' && format('{0}/template-native-linux-store', runner.temp) || '' }}
+          nix-store-manifest-sha256: ${{ env.USE_SAME_RUN_LINUX_STORE == 'true' && needs.native-linux-documents.outputs.manifest-sha256 || '' }}
+      - name: Release the downloaded preparation copy before native allocation
+        if: env.USE_SAME_RUN_LINUX_STORE == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          snapshot="$RUNNER_TEMP/template-native-linux-store"
+          test -d "$snapshot"
+          test ! -L "$snapshot"
+          rm -r -- "$snapshot"
+      - name: Prepare the exact immutable SIA sandbox image
+        if: matrix.cell == 'template_sia'
+        timeout-minutes: 10
+        shell: bash
+        env:
+          SIA_SANDBOX_IMAGE: python@sha256:51dafde81dbdb6ebde285137a295cf18a47ca95234fe388a343719cb97305b3d
+        run: |
+          set -euo pipefail
+          docker pull "$SIA_SANDBOX_IMAGE"
+          image=$(docker image inspect --format '{{.Id}}' "$SIA_SANDBOX_IMAGE")
+          echo "TEMPLATE_SIA_TEST_IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Keep the declared capacity before native allocation
+        uses: ./.github/actions/reclaim-native-runner-capacity
+      - name: Prepare the pinned local model for the AutoScientists native suite
+        if: matrix.cell == 'template_autoscientists'
+        uses: ./.github/actions/setup-acceptance-model
+      - name: Original authenticated installed native format inventory (one project)
+        id: native
+        run: >-
+          .venv/bin/python -m infrastructure.reporting.native_installed_launcher --mode original
+          --matrix-cell "${{ matrix.cell }}"
+          --source-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA"
+          --source-identity "$(.venv/bin/python -c 'from pathlib import Path;from infrastructure.reporting.readiness_receipts import source_fingerprint;print(source_fingerprint(Path.cwd()))')"
+          --python "$GITHUB_WORKSPACE/.venv/bin/python" --uv "$(command -v uv)"
+          --expected-platform Linux --timeout 14400
+          --mermaid-package-root "$GITHUB_WORKSPACE/node_modules/@mermaid-js/mermaid-cli"
+          --mermaid-dependency-root "$GITHUB_WORKSPACE/node_modules"
+          --mermaid-node-executable "$(command -v node)"
+          --mermaid-chrome-executable "$CHROME_EXECUTABLE_PATH"
+          --office-font-directory /usr/share/fonts/truetype
+          --office-font-directory "/usr/local/share/fonts/template-acceptance-juliamono"
+          --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID"
+          --current-root "$RUNNER_TEMP/template-native-original-root"
+          --scratch "$RUNNER_TEMP/template-native-original-scratch"
+          --epubcheck-jar "$TEMPLATE_NATIVE_EPUBCHECK" --java-executable "$TEMPLATE_NATIVE_JAVA"
+      - name: Stop only the owned AutoScientists model daemon and descendants
+        if: always() && matrix.cell == 'template_autoscientists'
+        shell: bash
+        run: *stop_owned_acceptance_model
+      - name: Retain exact independently admitted native shards (one project)
+        uses: ./.github/actions/upload-readiness-shards
+        with:
+          repo-root: ${{ runner.temp }}/template-native-original-root
+          directory: ${{ runner.temp }}/template-native-original-root/output/readiness/native-cell-transports/${{ matrix.cell }}
+          kind: native
+          cell: ${{ matrix.cell }}
+          retention-days: 30
+      - name: Preserve failed original raw and Code evidence
+        if: always() && steps.native.outcome == 'failure'
+        run: >-
+          .venv/bin/python -m infrastructure.reporting.native_failed_transport
+          --repo-root "$GITHUB_WORKSPACE" --mirror "$RUNNER_TEMP/template-native-original-root"
+          --scratch "$RUNNER_TEMP/template-native-original-scratch"
+          --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --revision "$GITHUB_SHA"
+      - name: Retain bounded failed-native diagnostics without acceptance
+        if: always() && steps.native.outcome == 'failure'
+        uses: ./.github/actions/upload-readiness-shards
+        with:
+          repo-root: ${{ github.workspace }}
+          directory: ${{ github.workspace }}/output/readiness/failed-native-transport
+          kind: failed-native
+          # Failure evidence, not a primary acceptance index. Every one of this
+          # workflow's 31 failures retained its transport and then expired after
+          # one day before anyone read it, so the refusal that blocks every
+          # release has never been diagnosed. Thirty days covers a release cycle;
+          # primary per-cell indexes and shards also explicitly request thirty days.
+          retention-days: 30
+
+  complete:
+    needs: [root-original, common-original, auxiliary-original, native-plan, native-original-cell]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 320
+    steps:
+      - name: Require successful native cell production
+        env:
+          NATIVE_JOB_RESULT: ${{ needs.native-original-cell.result }}
+        run: |
+          set -euo pipefail
+          if [ "$NATIVE_JOB_RESULT" != "success" ]; then
+            echo "::error::native cell lane result is '$NATIVE_JOB_RESULT', not success"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-acceptance-fixtures
+      - uses: ./.github/actions/setup-python-env
+        with:
+          python-version: "3.14.4"
+      - name: Read same-run original common DATA
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: required-source-common
+          path: output/readiness
+      - name: Read same-run original macOS auxiliary DATA
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: required-source-auxiliary-darwin
+          path: output/readiness/auxiliary-darwin
+      - uses: ./.github/actions/setup-native-installed-readiness
+      - name: Require the complete native cell union before any admission
+        # This names-only precheck precedes independent authenticated admission.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_MATRIX: ${{ needs.native-plan.outputs.matrix }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" \
+            --jq '.artifacts[].name' > "$RUNNER_TEMP/native-artifacts.txt"
+          env -u GH_TOKEN python -B -c '
+          import sys
+          from infrastructure.reporting.native_cell_selection import check_native_artifact_listing
+          raise SystemExit(check_native_artifact_listing(*sys.argv[1:]))
+          ' "$NATIVE_MATRIX" "$RUNNER_TEMP/native-artifacts.txt"
+      - name: Independently admit complete candidate through fresh installed Source
+        id: reader
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          .venv/bin/python -m infrastructure.reporting.native_installed_launcher --mode reader --native-cell-union
+          --source-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA"
+          --source-identity "$(.venv/bin/python -c 'from pathlib import Path;from infrastructure.reporting.readiness_receipts import source_fingerprint;print(source_fingerprint(Path.cwd()))')"
+          --python "$GITHUB_WORKSPACE/.venv/bin/python" --uv "$(command -v uv)"
+          --expected-platform Linux --timeout 14400
+          --mermaid-package-root "$GITHUB_WORKSPACE/node_modules/@mermaid-js/mermaid-cli"
+          --mermaid-dependency-root "$GITHUB_WORKSPACE/node_modules"
+          --mermaid-node-executable "$(command -v node)"
+          --mermaid-chrome-executable "$CHROME_EXECUTABLE_PATH"
+          --office-font-directory /usr/share/fonts/truetype
+          --office-font-directory "/usr/local/share/fonts/template-acceptance-juliamono"
+          --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID"
+          --current-root "$RUNNER_TEMP/template-native-reader-root"
+          --scratch "$RUNNER_TEMP/template-native-reader-scratch" --stage-bundle
+          --epubcheck-jar "$TEMPLATE_NATIVE_EPUBCHECK" --java-executable "$TEMPLATE_NATIVE_JAVA"
+          --receipt output/readiness/projects/receipt.json
+          --receipt output/readiness/installed/receipt.json
+          --receipt output/readiness/sandbox-transfer/receipt.json
+          --auxiliary-receipt darwin=output/readiness/auxiliary-darwin/receipt.json
+          --root-receipt linux/3.14=output/readiness/root-linux-3.14/receipt.json
+          --root-receipt linux/3.15=output/readiness/root-linux-3.15/receipt.json
+          --root-receipt darwin/3.14=output/readiness/root-darwin-3.14/receipt.json
+          --root-receipt darwin/3.15=output/readiness/root-darwin-3.15/receipt.json
+      - name: Complete passed exact-SHA candidate transport only
+        id: candidate_transport
+        uses: ./.github/actions/upload-readiness-shards
+        with:
+          repo-root: ${{ runner.temp }}/template-native-reader-root
+          directory: ${{ runner.temp }}/template-native-reader-root/output/readiness/candidate-transport
+          kind: candidate
+      - name: Preserve failed reader raw and Code evidence
+        if: always() && steps.reader.outcome == 'failure'
+        run: >-
+          .venv/bin/python -m infrastructure.reporting.native_failed_transport
+          --repo-root "$GITHUB_WORKSPACE" --mirror "$RUNNER_TEMP/template-native-reader-root"
+          --scratch "$RUNNER_TEMP/template-native-reader-scratch" --kind failed-reader
+          --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --revision "$GITHUB_SHA"
+      - name: Retain bounded failed-reader diagnostics without acceptance
+        id: diagnostic_transport
+        if: always() && steps.reader.outcome == 'failure'
+        uses: ./.github/actions/upload-readiness-shards
+        with:
+          repo-root: ${{ github.workspace }}
+          directory: ${{ github.workspace }}/output/readiness/failed-reader-transport
+          kind: failed-reader
+          # Failure evidence for the release-critical reader lane: the same
+          # one-day expiry is why the refusal behind 31 failed releases has no
+          # readable trace. Keep it past a release cycle.
+          retention-days: 30
+      - name: Summarize required acceptance outcomes
+        if: always()
+        shell: bash
+        env:
+          NEEDS_JSON: ${{ toJson(needs) }}
+          READER_OUTCOME: ${{ steps.reader.outcome }}
+          CANDIDATE_TRANSPORT: ${{ steps.candidate_transport.outcome }}
+          DIAGNOSTIC_TRANSPORT: ${{ steps.diagnostic_transport.outcome }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC2016 # Backticks in printf formats are literal Markdown.
+          {
+            printf '### Required acceptance\n\nSource: `%s` · job: `%s`\n\n' "$GITHUB_SHA" "$JOB_STATUS"
+            printf '| Operation | Outcome |\n| --- | --- |\n'
+            jq -r 'to_entries[] | "| Original observation job: " + .key + " | " + .value.result + " |"' <<< "$NEEDS_JSON"
+            printf '| Fresh installed candidate readback | %s |\n' "${READER_OUTCOME:-not run}"
+            printf '| Passed candidate transport | %s |\n' "${CANDIDATE_TRANSPORT:-not run}"
+            printf '| Failed-reader diagnostic transport | %s |\n\n' "${DIAGNOSTIC_TRANSPORT:-not run}"
+            printf 'Original job outcomes are diagnostic; the fresh installed reader admits the complete candidate. Failed-reader diagnostics do not constitute acceptance.\n\n'
+            printf '[Retained run artifacts](https://github.com/%s/actions/runs/%s)\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,1528 @@
+{
+  "all_claim_lanes_valid": true,
+  "all_figures_have_claim_lanes": true,
+  "all_figures_mapped": true,
+  "allowed_claim_lanes": [
+    "analytical",
+    "formal",
+    "pymdp",
+    "release",
+    "scope",
+    "semantic",
+    "visualization"
+  ],
+  "claim_lane_coverage": {
+    "analytical": 6,
+    "formal": 9,
+    "pymdp": 7,
+    "release": 2,
+    "scope": 2,
+    "semantic": 7,
+    "visualization": 1
+  },
+  "figure_count": 23,
+  "rows": [
+    {
+      "axis_channel_mapping": {
+        "channel": "status",
+        "x": "contract_obligation",
+        "y": "artifact"
+      },
+      "caption": "Artifact contract map: {{artifact_contract_row_count}} generated artifact rows with complete contract status {{artifact_contract_complete}} and copied-output parity complete {{artifact_contract_copied_parity_complete}}. Cycle rows are explicit in `output/data/artifact_contract_index.json`.",
+      "claim_lane_count": 2,
+      "claim_lanes": [
+        "release",
+        "semantic"
+      ],
+      "dimensions": {
+        "height": 3702,
+        "width": 2281
+      },
+      "figure_id": "artifact_contract_map",
+      "image_sha256": "5c6cd5e4033791f29952776d48ba0c3c420bb833dc7870b03c4b7bc37a94c499",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "appendix_full_sheaf",
+        "methods_sheaf"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "formal",
+        "pymdp",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "animation",
+        "animation_delta",
+        "artifact_diffoscope",
+        "artifact_license",
+        "assumption_index",
+        "benchmark",
+        "causal_ablation",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "gnn",
+        "interop",
+        "layers",
+        "lean",
+        "manuscript_staleness",
+        "model_checking",
+        "ontology",
+        "proof_extraction",
+        "prose",
+        "provenance",
+        "pymdp",
+        "release_bundle",
+        "release_notes",
+        "replay_matrix",
+        "scholarship",
+        "security_posture",
+        "sensitivity",
+        "simulation",
+        "state_space_catalog",
+        "theorem_traceability",
+        "uncertainty",
+        "visualization"
+      ],
+      "source_artifact": "output/data/artifact_contract_index.json",
+      "source_artifacts": [
+        "output/data/artifact_contract_index.json",
+        "output/reports/release_bundle_manifest.json",
+        "output/data/artifact_provenance.json",
+        "output/reports/security_posture_audit.json"
+      ],
+      "source_claim_lanes": [
+        "release",
+        "semantic"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$",
+        "$",
+        "$"
+      ],
+      "sources": [
+        "output/data/artifact_contract_index.json",
+        "output/reports/release_bundle_manifest.json",
+        "output/data/artifact_provenance.json",
+        "output/reports/security_posture_audit.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "effect",
+        "x": "lambda",
+        "y": "perturbation"
+      },
+      "caption": "Causal-ablation heatmap: {{ablation_sensitivity_row_count}} source-backed rows joined to sensitivity and uncertainty artifacts; all effects source-backed: {{ablation_sensitivity_source_backed}}.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "analytical"
+      ],
+      "dimensions": {
+        "height": 772,
+        "width": 1327
+      },
+      "figure_id": "causal_ablation_heatmap",
+      "image_sha256": "4706a4b65b153e0bf5013bc71a016027925e6003267e3562cfba046c20864562",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "appendix_full_sheaf"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "formal",
+        "pymdp",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "animation",
+        "animation_delta",
+        "artifact_diffoscope",
+        "artifact_license",
+        "assumption_index",
+        "benchmark",
+        "causal_ablation",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "gnn",
+        "interop",
+        "lean",
+        "manuscript_staleness",
+        "model_checking",
+        "ontology",
+        "proof_extraction",
+        "prose",
+        "provenance",
+        "pymdp",
+        "release_bundle",
+        "release_notes",
+        "replay_matrix",
+        "scholarship",
+        "security_posture",
+        "sensitivity",
+        "simulation",
+        "state_space_catalog",
+        "theorem_traceability",
+        "uncertainty",
+        "visualization"
+      ],
+      "source_artifact": "output/data/causal_ablation_matrix.json",
+      "source_artifacts": [
+        "output/data/causal_ablation_matrix.json",
+        "output/reports/ablation_sensitivity_report.json"
+      ],
+      "source_claim_lanes": [
+        "analytical"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "output/data/causal_ablation_matrix.json",
+        "output/reports/ablation_sensitivity_report.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Cue-then-reward T-maze where epistemic value is strictly necessary. Left: the cue carries {{cue_information_gain_formatted}} nats of information and the cue-sampling agent reaches reward with a measured advantage of {{cue_behavioral_advantage_formatted}} nats over a greedy agent. Right: flat Expected Free Energy scores the cue-first and greedy policies identically ({{cue_flat_efe_indistinguishable}}), so the sophisticated observation- conditioned evaluator is what makes information-seeking required. Closed form (no sampling).",
+      "claim_lane_count": 2,
+      "claim_lanes": [
+        "formal",
+        "pymdp"
+      ],
+      "dimensions": {
+        "height": 619,
+        "width": 1502
+      },
+      "figure_id": "cue_tmaze_advantage",
+      "image_sha256": "e6b41ad66afdd23fee15232771c1438554f7c7f4e486c5151a449ff881c7dcc9",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "results_si_tmaze"
+      ],
+      "section_claim_lanes": [
+        "pymdp",
+        "visualization"
+      ],
+      "section_tracks": [
+        "prose",
+        "pymdp",
+        "visualization"
+      ],
+      "source_artifact": "src/simulation/cue_tmaze_model.py",
+      "source_artifacts": [
+        "src/simulation/cue_tmaze_model.py",
+        "src/simulation/efe_decomposition.py"
+      ],
+      "source_claim_lanes": [
+        "formal",
+        "pymdp"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "src/simulation/cue_tmaze_model.py",
+        "src/simulation/efe_decomposition.py"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Dirichlet model learning: KL$(A_{\\text{true}} \\,\\|\\, A_{\\text{learned}})$ versus concentration-update step. The expected likelihood $E[A] = pA / \\sum_o pA$ converges monotonically to the true generative likelihood; the run reaches the convergence tolerance at step {{dirichlet_steps_to_converge}} with final KL {{dirichlet_final_kl_formatted}} nats. Deterministic (no sampling), so the curve is byte-reproducible.",
+      "claim_lane_count": 2,
+      "claim_lanes": [
+        "formal",
+        "pymdp"
+      ],
+      "dimensions": {
+        "height": 557,
+        "width": 1100
+      },
+      "figure_id": "dirichlet_convergence",
+      "image_sha256": "bab9fcffaefbfa2804dea6497a3605dc08b0232708dc5881f7982ae8ebec7050",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "results_si_tmaze"
+      ],
+      "section_claim_lanes": [
+        "pymdp",
+        "visualization"
+      ],
+      "section_tracks": [
+        "prose",
+        "pymdp",
+        "visualization"
+      ],
+      "source_artifact": "src/simulation/dirichlet_learning.py",
+      "source_artifacts": [
+        "src/simulation/dirichlet_learning.py",
+        "src/simulation/tmaze_model.py"
+      ],
+      "source_claim_lanes": [
+        "formal",
+        "pymdp"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "src/simulation/dirichlet_learning.py",
+        "src/simulation/tmaze_model.py"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Closed-form Expected Free Energy decomposition over the finite T-maze policies. Left: $G(\\pi)$ = risk + ambiguity (stacked), with the goal-seeking minimiser marked. Right: the pragmatic and epistemic values, which sum to $-G(\\pi)$. Both forms are computed in closed form (no sampling) and satisfy risk + ambiguity + pragmatic + epistemic = 0 to machine precision.",
+      "claim_lane_count": 2,
+      "claim_lanes": [
+        "formal",
+        "pymdp"
+      ],
+      "dimensions": {
+        "height": 622,
+        "width": 1503
+      },
+      "figure_id": "efe_decomposition",
+      "image_sha256": "2d7c1691270df5f33ad4296ceb7446bf2b11deebb33f2f841effe5995f80383b",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "results_si_tmaze"
+      ],
+      "section_claim_lanes": [
+        "pymdp",
+        "visualization"
+      ],
+      "section_tracks": [
+        "prose",
+        "pymdp",
+        "visualization"
+      ],
+      "source_artifact": "src/simulation/efe_decomposition.py",
+      "source_artifacts": [
+        "src/simulation/efe_decomposition.py",
+        "src/simulation/tmaze_model.py"
+      ],
+      "source_claim_lanes": [
+        "formal",
+        "pymdp"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "src/simulation/efe_decomposition.py",
+        "src/simulation/tmaze_model.py"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Free energy of the entangled posterior relative to the mean-field prior across the hyperparameter sweep (grid points {{param_sweep_grid_points}}); relative to the entangled prior, the same posterior has identically zero free energy.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "formal"
+      ],
+      "dimensions": {
+        "height": 622,
+        "width": 1023
+      },
+      "figure_id": "free_energy_curve",
+      "image_sha256": "cb0461f21980879d99148d57ce43e76500386822ddd5eb74b312aea3bc5d4e82",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "results_free_energy"
+      ],
+      "section_claim_lanes": [
+        "visualization"
+      ],
+      "section_tracks": [
+        "prose",
+        "visualization"
+      ],
+      "source_artifact": "src/analytical/decomposition.py",
+      "source_artifacts": [
+        "src/analytical/decomposition.py"
+      ],
+      "source_claim_lanes": [
+        "formal"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$"
+      ],
+      "sources": [
+        "src/analytical/decomposition.py"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "GNN $\\leftrightarrow$ ontology concordance for the Bernoulli\u2013Ising toy ({{gnn_spec_version}}).",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "formal"
+      ],
+      "dimensions": {
+        "height": 717,
+        "width": 1451
+      },
+      "figure_id": "gnn_ontology_concordance",
+      "image_sha256": "ed3c7b5c7c23106316090bce47ced3947be076c7fe376a09268f8435df0f4327",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "methods_analytical"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "pymdp",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "assumption_index",
+        "formalism",
+        "gnn",
+        "ontology",
+        "prose",
+        "simulation",
+        "visualization"
+      ],
+      "source_artifact": "gnn",
+      "source_artifacts": [
+        "gnn",
+        "manuscript/sections/imrad"
+      ],
+      "source_claim_lanes": [
+        "formal"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "gnn",
+        "manuscript/sections/imrad"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Invariant dashboard: {{invariants_passed}} / {{invariants_total}} merged analytical and simulation checks from the validation registry.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "analytical"
+      ],
+      "dimensions": {
+        "height": 842,
+        "width": 1433
+      },
+      "figure_id": "invariant_dashboard",
+      "image_sha256": "520ed06a0e695b17a05ca83de802ac4ca762232c216fdd3170b19b2c29f3d08c",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "results_invariants"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "pymdp",
+        "release",
+        "visualization"
+      ],
+      "section_tracks": [
+        "benchmark",
+        "causal_ablation",
+        "prose",
+        "replay_matrix",
+        "sensitivity",
+        "simulation",
+        "state_space_catalog",
+        "uncertainty",
+        "visualization"
+      ],
+      "source_artifact": "output/reports/invariants.json",
+      "source_artifacts": [
+        "output/reports/invariants.json"
+      ],
+      "source_claim_lanes": [
+        "analytical"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$"
+      ],
+      "sources": [
+        "output/reports/invariants.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "x": "lambda",
+        "y": "mutual_information"
+      },
+      "caption": "Closed-form $I(\\lambda)$ and an independent exact recomputation via total correlation for the symmetric Bernoulli-Ising toy across {{param_sweep_grid_points}} grid points up to $\\lambda_{\\max}$ = {{lambda_max}}; grid maximum {{ising_mi_saturation}} nats. Both estimators are deterministic (no sampling), so the right panel is a cross-implementation agreement check (max residual {{sweep_max_residual}} nats), not a sampling residual.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "analytical"
+      ],
+      "dimensions": {
+        "height": 590,
+        "width": 1423
+      },
+      "figure_id": "ising_mi_curve",
+      "image_sha256": "8e145438472637b45a2a27288fd239ce66b849c0f4d1ee568e482d2ad4dc38ab",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "appendix_full_sheaf",
+        "methods_analytical",
+        "results_mi_sweep"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "formal",
+        "pymdp",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "animation",
+        "animation_delta",
+        "artifact_diffoscope",
+        "artifact_license",
+        "assumption_index",
+        "benchmark",
+        "causal_ablation",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "gnn",
+        "interop",
+        "lean",
+        "manuscript_staleness",
+        "model_checking",
+        "ontology",
+        "proof_extraction",
+        "prose",
+        "provenance",
+        "pymdp",
+        "release_bundle",
+        "release_notes",
+        "replay_matrix",
+        "scholarship",
+        "security_posture",
+        "sensitivity",
+        "simulation",
+        "state_space_catalog",
+        "theorem_traceability",
+        "uncertainty",
+        "visualization"
+      ],
+      "source_artifact": "output/data/parameter_sweep.csv",
+      "source_artifacts": [
+        "output/data/parameter_sweep.csv"
+      ],
+      "source_claim_lanes": [
+        "analytical"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$"
+      ],
+      "sources": [
+        "output/data/parameter_sweep.csv"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Lean formalization boundary: module witnesses checked by lake build.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "formal"
+      ],
+      "dimensions": {
+        "height": 2239,
+        "width": 1454
+      },
+      "figure_id": "lean_boundary_status",
+      "image_sha256": "3f07ea0a94dbbee54db2c4fac57697bb1f53168a8d7627d9494dbec62ad07ac4",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "methods_lean"
+      ],
+      "section_claim_lanes": [
+        "formal",
+        "visualization"
+      ],
+      "section_tracks": [
+        "lean",
+        "model_checking",
+        "proof_extraction",
+        "prose",
+        "theorem_traceability",
+        "visualization"
+      ],
+      "source_artifact": "lean/TemplateActiveInference",
+      "source_artifacts": [
+        "lean/TemplateActiveInference"
+      ],
+      "source_claim_lanes": [
+        "formal"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$"
+      ],
+      "sources": [
+        "lean/TemplateActiveInference"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Multi-track architecture: analytical, pymdp, and sheaf composition lanes mapped to {{pipeline_track_count}} pipeline gates and {{sheaf_track_count}} composable fragment types.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "semantic"
+      ],
+      "dimensions": {
+        "height": 1165,
+        "width": 1870
+      },
+      "figure_id": "multi_track_architecture",
+      "image_sha256": "2f7181e1dd75be842adc6b9be4a9e7e07ffd66a0b0b996bb676574feb275d0f8",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "intro_contributions"
+      ],
+      "section_claim_lanes": [
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "ontology",
+        "prose",
+        "visualization"
+      ],
+      "source_artifact": "tracks.yaml",
+      "source_artifacts": [
+        "tracks.yaml",
+        "manuscript/sheaf/tracks.yaml"
+      ],
+      "source_claim_lanes": [
+        "semantic"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "tracks.yaml",
+        "manuscript/sheaf/tracks.yaml"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Precision sweep over the closed-form T-maze policy posterior $q(\\pi)\\propto\\exp(-\\gamma G)$ across {{precision_gamma_grid_points}} grid points up to $\\gamma$={{precision_gamma_max}}. Entropy falls from $\\ln 4$ to the $\\ln|\\Pi^\\star|$ floor ({{precision_optimal_set_size}} tied optima, second action irrelevant under the absorbing goal); the optimal-set mass crosses {{precision_selection_threshold}} at $\\gamma$={{precision_gamma_deterministic}}. Entropy at $\\gamma$=1 is {{precision_entropy_at_gamma_one_formatted}} nats. Computed in closed form (no sampling).",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "formal"
+      ],
+      "dimensions": {
+        "height": 623,
+        "width": 1183
+      },
+      "figure_id": "precision_sweep",
+      "image_sha256": "ada3c32d4f8a374cdc91b56ed63bd337dead480fc33527a9f546ec80902b43b5",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "results_si_tmaze"
+      ],
+      "section_claim_lanes": [
+        "pymdp",
+        "visualization"
+      ],
+      "section_tracks": [
+        "prose",
+        "pymdp",
+        "visualization"
+      ],
+      "source_artifact": "src/simulation/precision_sweep.py",
+      "source_artifacts": [
+        "src/simulation/precision_sweep.py",
+        "src/simulation/efe_decomposition.py"
+      ],
+      "source_claim_lanes": [
+        "formal"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "src/simulation/precision_sweep.py",
+        "src/simulation/efe_decomposition.py"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Scholarship source map: {{scholarship_source_count}} source rows across {{scholarship_method_role_count}} method roles and {{scholarship_source_family_count}} source families. Connected status: {{scholarship_sources_connected}}; row evidence rederived: {{scholarship_rows_rederived}}.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "scope"
+      ],
+      "dimensions": {
+        "height": 1649,
+        "width": 1929
+      },
+      "figure_id": "scholarship_source_map",
+      "image_sha256": "59dfde8afbf6efd32842976dd29c9d9b192d56b89766bed44213fa3bd024543b",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "appendix_full_sheaf",
+        "methods_sheaf"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "formal",
+        "pymdp",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "animation",
+        "animation_delta",
+        "artifact_diffoscope",
+        "artifact_license",
+        "assumption_index",
+        "benchmark",
+        "causal_ablation",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "gnn",
+        "interop",
+        "layers",
+        "lean",
+        "manuscript_staleness",
+        "model_checking",
+        "ontology",
+        "proof_extraction",
+        "prose",
+        "provenance",
+        "pymdp",
+        "release_bundle",
+        "release_notes",
+        "replay_matrix",
+        "scholarship",
+        "security_posture",
+        "sensitivity",
+        "simulation",
+        "state_space_catalog",
+        "theorem_traceability",
+        "uncertainty",
+        "visualization"
+      ],
+      "source_artifact": "output/data/scholarship_source_matrix.json",
+      "source_artifacts": [
+        "output/data/scholarship_source_matrix.json",
+        "manuscript/references.bib"
+      ],
+      "source_claim_lanes": [
+        "scope"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "output/data/scholarship_source_matrix.json",
+        "manuscript/references.bib"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "status",
+        "x": "security_evidence",
+        "y": "control"
+      },
+      "caption": "Security posture map: {{security_posture_control_count}} controls, {{security_posture_enforced_count}} enforced and {{security_posture_deferred_count}} scoped as deferred; secret findings: {{security_posture_secret_finding_count}}; high-risk gaps: {{security_posture_high_risk_gap_count}}.",
+      "claim_lane_count": 3,
+      "claim_lanes": [
+        "release",
+        "scope",
+        "semantic"
+      ],
+      "dimensions": {
+        "height": 1045,
+        "width": 2019
+      },
+      "figure_id": "security_posture_map",
+      "image_sha256": "f8df4980d42904988676846030c8d3028a4a206f191f52bd427d158b48e15787",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "appendix_full_sheaf",
+        "methods_sheaf"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "formal",
+        "pymdp",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "animation",
+        "animation_delta",
+        "artifact_diffoscope",
+        "artifact_license",
+        "assumption_index",
+        "benchmark",
+        "causal_ablation",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "gnn",
+        "interop",
+        "layers",
+        "lean",
+        "manuscript_staleness",
+        "model_checking",
+        "ontology",
+        "proof_extraction",
+        "prose",
+        "provenance",
+        "pymdp",
+        "release_bundle",
+        "release_notes",
+        "replay_matrix",
+        "scholarship",
+        "security_posture",
+        "sensitivity",
+        "simulation",
+        "state_space_catalog",
+        "theorem_traceability",
+        "uncertainty",
+        "visualization"
+      ],
+      "source_artifact": "output/reports/security_posture_audit.json",
+      "source_artifacts": [
+        "output/reports/security_posture_audit.json",
+        "output/reports/blocked_scope_manifest.json"
+      ],
+      "source_claim_lanes": [
+        "release",
+        "scope",
+        "semantic"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "output/reports/security_posture_audit.json",
+        "output/reports/blocked_scope_manifest.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Semantic gluing graph: configured producers, generated evidence artifacts, and validation consumers for the multi-track sheaf certificate.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "semantic"
+      ],
+      "dimensions": {
+        "height": 941,
+        "width": 1614
+      },
+      "figure_id": "semantic_gluing_graph",
+      "image_sha256": "9bb2000801dfc552068a4109a89dc4398e8a5f1a6756aadabc0f913c19c37b79",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "methods_sheaf"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "artifact_diffoscope",
+        "artifact_license",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "layers",
+        "manuscript_staleness",
+        "prose",
+        "provenance",
+        "release_bundle",
+        "scholarship",
+        "security_posture",
+        "visualization"
+      ],
+      "source_artifact": "output/data/validation_dependency_graph.json",
+      "source_artifacts": [
+        "output/data/validation_dependency_graph.json",
+        "output/data/sheaf_gluing_certificate.json",
+        "output/data/evidence_field_index.json"
+      ],
+      "source_claim_lanes": [
+        "semantic"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$",
+        "$"
+      ],
+      "sources": [
+        "output/data/validation_dependency_graph.json",
+        "output/data/sheaf_gluing_certificate.json",
+        "output/data/evidence_field_index.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "coverage_status",
+        "x": "section",
+        "y": "track"
+      },
+      "caption": "Sheaf track coverage matrix: {{imrad_manifest_rows}} IMRAD rows \u00d7 {{sheaf_track_count}} fragment columns. Black = present (P), white = absent (\u2014), gray = missing (M). Counts: {{coverage_present}} present / {{coverage_bound}} bound / {{coverage_missing}} missing. Generated from `output/data/sheaf_coverage_matrix.json`.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "semantic"
+      ],
+      "dimensions": {
+        "height": 1430,
+        "width": 5032
+      },
+      "figure_id": "sheaf_coverage_heatmap",
+      "image_sha256": "967c5f5f9c25e617329f36d794424230e5cfc37c86c39de316176c7c2db8a5e7",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "appendix_full_sheaf",
+        "coverage_page"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "formal",
+        "pymdp",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "animation",
+        "animation_delta",
+        "artifact_diffoscope",
+        "artifact_license",
+        "assumption_index",
+        "benchmark",
+        "causal_ablation",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "gnn",
+        "interop",
+        "lean",
+        "manuscript_staleness",
+        "model_checking",
+        "ontology",
+        "proof_extraction",
+        "prose",
+        "provenance",
+        "pymdp",
+        "release_bundle",
+        "release_notes",
+        "replay_matrix",
+        "scholarship",
+        "security_posture",
+        "sensitivity",
+        "simulation",
+        "state_space_catalog",
+        "theorem_traceability",
+        "uncertainty",
+        "visualization"
+      ],
+      "source_artifact": "output/data/sheaf_coverage_matrix.json",
+      "source_artifacts": [
+        "output/data/sheaf_coverage_matrix.json"
+      ],
+      "source_claim_lanes": [
+        "semantic"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$"
+      ],
+      "sources": [
+        "output/data/sheaf_coverage_matrix.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Sheaf layers overview: registry stack (compose order, renderer ids) and IMRAD binding heatmap for {{sheaf_track_count}} fragment types across {{imrad_manifest_rows}} manifest rows ({{coverage_present}} present / {{coverage_bound}} bound / {{coverage_missing}} missing), generated from `output/data/sheaf_coverage_matrix.json`.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "semantic"
+      ],
+      "dimensions": {
+        "height": 1959,
+        "width": 2371
+      },
+      "figure_id": "sheaf_layers_overview",
+      "image_sha256": "44a406e9113e8ccdf46fda1e8fa87c9c453db67b9af914e88368b996aa82ce31",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "methods_sheaf"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "artifact_diffoscope",
+        "artifact_license",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "layers",
+        "manuscript_staleness",
+        "prose",
+        "provenance",
+        "release_bundle",
+        "scholarship",
+        "security_posture",
+        "visualization"
+      ],
+      "source_artifact": "output/data/sheaf_coverage_matrix.json",
+      "source_artifacts": [
+        "output/data/sheaf_coverage_matrix.json"
+      ],
+      "source_claim_lanes": [
+        "semantic"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$"
+      ],
+      "sources": [
+        "output/data/sheaf_coverage_matrix.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "x": "step",
+        "y": "belief_entropy"
+      },
+      "caption": "Belief entropy over time for the T-maze rollout (mean {{si_tmaze_mean_belief_entropy_formatted}} nats).",
+      "claim_lane_count": 2,
+      "claim_lanes": [
+        "analytical",
+        "pymdp"
+      ],
+      "dimensions": {
+        "height": 557,
+        "width": 1167
+      },
+      "figure_id": "si_belief_entropy_curve",
+      "image_sha256": "2a1fc18442888f88ed07f9f790c444519aca62abff4876da544645a3eeb856c5",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "results_si_tmaze"
+      ],
+      "section_claim_lanes": [
+        "pymdp",
+        "visualization"
+      ],
+      "section_tracks": [
+        "prose",
+        "pymdp",
+        "visualization"
+      ],
+      "source_artifact": "output/data/si_tmaze_trace.json",
+      "source_artifacts": [
+        "output/data/si_tmaze_trace.json"
+      ],
+      "source_claim_lanes": [
+        "analytical",
+        "pymdp"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$"
+      ],
+      "sources": [
+        "output/data/si_tmaze_trace.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Observation and action traces for the T-maze rollout (action diversity {{si_action_diversity}}).",
+      "claim_lane_count": 2,
+      "claim_lanes": [
+        "analytical",
+        "pymdp"
+      ],
+      "dimensions": {
+        "height": 717,
+        "width": 1167
+      },
+      "figure_id": "si_obs_action_trace",
+      "image_sha256": "c70b5a5f9e0f8742b73d12146aeb467e537adb4882b40777bafbfee4e23f6784",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "results_si_tmaze"
+      ],
+      "section_claim_lanes": [
+        "pymdp",
+        "visualization"
+      ],
+      "section_tracks": [
+        "prose",
+        "pymdp",
+        "visualization"
+      ],
+      "source_artifact": "output/data/si_tmaze_summary.json",
+      "source_artifacts": [
+        "output/data/si_tmaze_summary.json"
+      ],
+      "source_claim_lanes": [
+        "analytical",
+        "pymdp"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$"
+      ],
+      "sources": [
+        "output/data/si_tmaze_summary.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Discrete action index over time for the pymdp T-maze rollout (policy length {{si_tmaze_policy_len}}).",
+      "claim_lane_count": 2,
+      "claim_lanes": [
+        "analytical",
+        "pymdp"
+      ],
+      "dimensions": {
+        "height": 557,
+        "width": 1166
+      },
+      "figure_id": "si_tmaze_actions",
+      "image_sha256": "0ef40dc11a195447ceba93e641d124f55c6c3897943da5181e917f2f898d879f",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "appendix_full_sheaf",
+        "results_si_tmaze"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "formal",
+        "pymdp",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "animation",
+        "animation_delta",
+        "artifact_diffoscope",
+        "artifact_license",
+        "assumption_index",
+        "benchmark",
+        "causal_ablation",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "gnn",
+        "interop",
+        "lean",
+        "manuscript_staleness",
+        "model_checking",
+        "ontology",
+        "proof_extraction",
+        "prose",
+        "provenance",
+        "pymdp",
+        "release_bundle",
+        "release_notes",
+        "replay_matrix",
+        "scholarship",
+        "security_posture",
+        "sensitivity",
+        "simulation",
+        "state_space_catalog",
+        "theorem_traceability",
+        "uncertainty",
+        "visualization"
+      ],
+      "source_artifact": "output/data/si_tmaze_summary.json",
+      "source_artifacts": [
+        "output/data/si_tmaze_summary.json"
+      ],
+      "source_claim_lanes": [
+        "analytical",
+        "pymdp"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$"
+      ],
+      "sources": [
+        "output/data/si_tmaze_summary.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "Theorem traceability graph generated from {{theorem_traceability_row_count}} linked theorem rows and {{proof_dependency_edge_count}} proof-dependency edges.",
+      "claim_lane_count": 1,
+      "claim_lanes": [
+        "formal"
+      ],
+      "dimensions": {
+        "height": 813,
+        "width": 1550
+      },
+      "figure_id": "theorem_traceability_graph",
+      "image_sha256": "83d58ceb42152d8b6292b3ee09ead8ee45310dea979d0976e856f526bf6c0bf8",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "appendix_full_sheaf"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "formal",
+        "pymdp",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "animation",
+        "animation_delta",
+        "artifact_diffoscope",
+        "artifact_license",
+        "assumption_index",
+        "benchmark",
+        "causal_ablation",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "gnn",
+        "interop",
+        "lean",
+        "manuscript_staleness",
+        "model_checking",
+        "ontology",
+        "proof_extraction",
+        "prose",
+        "provenance",
+        "pymdp",
+        "release_bundle",
+        "release_notes",
+        "replay_matrix",
+        "scholarship",
+        "security_posture",
+        "sensitivity",
+        "simulation",
+        "state_space_catalog",
+        "theorem_traceability",
+        "uncertainty",
+        "visualization"
+      ],
+      "source_artifact": "output/data/theorem_traceability_matrix.json",
+      "source_artifacts": [
+        "output/data/theorem_traceability_matrix.json",
+        "output/data/proof_dependency_graph.json"
+      ],
+      "source_claim_lanes": [
+        "formal"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "output/data/theorem_traceability_matrix.json",
+        "output/data/proof_dependency_graph.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "pixels"
+      },
+      "caption": "T-maze generative model schematic ({{si_tmaze_policy_len}}-step policy horizon, {{pymdp_mode}} mode).",
+      "claim_lane_count": 2,
+      "claim_lanes": [
+        "pymdp",
+        "visualization"
+      ],
+      "dimensions": {
+        "height": 653,
+        "width": 1134
+      },
+      "figure_id": "tmaze_schematic",
+      "image_sha256": "d6ef0d5a0988b26ac8e23a0795d432ad21874ff74154f67875b8cba853baa6ae",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "methods_pymdp"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "pymdp",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "formalism",
+        "gnn",
+        "interop",
+        "ontology",
+        "prose",
+        "pymdp",
+        "visualization"
+      ],
+      "source_artifact": "pymdp.yaml",
+      "source_artifacts": [
+        "pymdp.yaml",
+        "output/reports/pymdp_runtime_diagnostics.json",
+        "output/data/pymdp_policy_posterior_grid.json"
+      ],
+      "source_claim_lanes": [
+        "pymdp",
+        "visualization"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$",
+        "$"
+      ],
+      "sources": [
+        "pymdp.yaml",
+        "output/reports/pymdp_runtime_diagnostics.json",
+        "output/data/pymdp_policy_posterior_grid.json"
+      ]
+    },
+    {
+      "axis_channel_mapping": {
+        "channel": "status",
+        "x": "promotion_requirement",
+        "y": "pipeline_track"
+      },
+      "caption": "Track-lane promotion map: {{track_lane_matrix_row_count}} pipeline-to-sheaf rows with complete promotion status {{track_lane_matrix_complete}}. Left: seven promotion-rule obligations; right: sheaf fragment bindings.",
+      "claim_lane_count": 2,
+      "claim_lanes": [
+        "formal",
+        "semantic"
+      ],
+      "dimensions": {
+        "height": 2239,
+        "width": 2430
+      },
+      "figure_id": "track_lane_promotion_map",
+      "image_sha256": "6d25caa34603d96e3844df6abdf7ccf7ea9efdb5fcaed567e2a44be240582157",
+      "mapped": true,
+      "pixel_provenance_ok": true,
+      "renderer": "visualizations.figures.generate_all_figures",
+      "section_bindings": [
+        "appendix_full_sheaf",
+        "methods_sheaf"
+      ],
+      "section_claim_lanes": [
+        "analytical",
+        "formal",
+        "pymdp",
+        "release",
+        "scope",
+        "semantic",
+        "visualization"
+      ],
+      "section_tracks": [
+        "adversarial_audit",
+        "animation",
+        "animation_delta",
+        "artifact_diffoscope",
+        "artifact_license",
+        "assumption_index",
+        "benchmark",
+        "causal_ablation",
+        "counterexample",
+        "evidence_fields",
+        "formalism",
+        "gate_ergonomics",
+        "gnn",
+        "interop",
+        "layers",
+        "lean",
+        "manuscript_staleness",
+        "model_checking",
+        "ontology",
+        "proof_extraction",
+        "prose",
+        "provenance",
+        "pymdp",
+        "release_bundle",
+        "release_notes",
+        "replay_matrix",
+        "scholarship",
+        "security_posture",
+        "sensitivity",
+        "simulation",
+        "state_space_catalog",
+        "theorem_traceability",
+        "uncertainty",
+        "visualization"
+      ],
+      "source_artifact": "output/data/track_lane_matrix.json",
+      "source_artifacts": [
+        "output/data/track_lane_matrix.json",
+        "lean/TemplateActiveInference/PromotionProof.lean"
+      ],
+      "source_claim_lanes": [
+        "formal",
+        "semantic"
+      ],
+      "source_jsonpath": "$",
+      "source_jsonpaths": [
+        "$",
+        "$"
+      ],
+      "sources": [
+        "output/data/track_lane_matrix.json",
+        "lean/TemplateActiveInference/PromotionProof.lean"
+      ]
+    }
+  ],
+  "schema": "template_active_inference.figure_source_map.v1"
+}

@@ -1,0 +1,50 @@
+{
+  "snapshot_type": "historical_external_audit",
+  "augmentation_timestamp": "2026-05-01T09:32:08.430701",
+  "current_status": "historical_snapshot_not_current",
+  "superseded_by": [
+    "docs/_generated/active_projects.md",
+    "docs/_generated/COUNTS.md",
+    "docs/_generated/skills_index.md"
+  ],
+  "hermes_version": "0.12.0",
+  "skills": {
+    "total_installed": 130,
+    "non_archived": 130,
+    "hermes_atlas_created": true,
+    "atlas_manifest": true
+  },
+  "template_docs": {
+    "required_at_snapshot": [
+      "README.md",
+      "CLAUDE.md",
+      "AGENTS.md",
+      "docs/core/architecture.md",
+      "docs/core/workflow.md",
+      "docs/documentation-index.md",
+      "docs/how-to-use.md",
+      "docs/accessibility.md"
+    ],
+    "all_present_at_snapshot": true,
+    "generated_present_at_snapshot": 4,
+    "broken_links_fixed_at_snapshot": [
+      "README.md#thin-orchestrator-pattern \u2192 #architecture-summary",
+      "README.md#configuration-system \u2192 #configuration",
+      "AGENTS.md fep_lean/ \u2192 projects_in_progress/fep_lean/ (WIP)",
+      "AGENTS.md act_inf_metaanalysis/ \u2192 WIP annotated"
+    ]
+  },
+  "active_projects_at_snapshot": [
+    "template_code_project",
+    "template_prose_project"
+  ],
+  "current_public_scope_verified_2026_05_27": [
+    "template_active_inference",
+    "template_autoresearch_project",
+    "template_code_project",
+    "template_prose_project"
+  ],
+  "memory_augmented": true,
+  "all_systems_optimal": null,
+  "status_note": "Do not use this legacy Hermes audit as a current status source. Re-run the generators named in docs/_generated/README.md and use COUNTS.md for current measured claims."
+}

@@ -1,0 +1,121 @@
+{
+  "algorithm": "web-renderer-source-context-v2",
+  "binding_sha256": "fb0c26efb0a3ea4213f03686c971c7af841d7833cda12b7329f30448ba2a7831",
+  "combined_path": "output/web/_combined_manuscript.md",
+  "combined_sha256": "6bb122efcde563b9fdf21c3f937b94fd336dfd4180b26b5845645312a42205d8",
+  "combined_size_bytes": 142311,
+  "input_root_kind": "hydrated",
+  "ordered_inputs": [
+    {
+      "ordinal": 1,
+      "path": "output/manuscript/00_00_transmission_begin.md",
+      "sha256": "27c5940e07c989b2a1b2217ee83a41ec53392feffa262cd00abd9f06506bfe1a",
+      "size_bytes": 1409
+    },
+    {
+      "ordinal": 2,
+      "path": "output/manuscript/00_00_sheaf_coverage.md",
+      "sha256": "e083333c947e8297e83b944378e8edcab82a30ca534348cd09892e41ddcb69ca",
+      "size_bytes": 1870
+    },
+    {
+      "ordinal": 3,
+      "path": "output/manuscript/00_abstract.md",
+      "sha256": "3a969013cddaf4abecd58789225d9bc5c7b908fec0ab62766ba0e4eb1f7770fe",
+      "size_bytes": 1201
+    },
+    {
+      "ordinal": 4,
+      "path": "output/manuscript/02_intro_motivation.md",
+      "sha256": "4b470db73e51910dbe5599fd55d11f1d60199e389ee14d56fda0484a9a8466a9",
+      "size_bytes": 1567
+    },
+    {
+      "ordinal": 5,
+      "path": "output/manuscript/03_intro_contributions.md",
+      "sha256": "4ca4168deb3858c7f08ab759f4b59690b822f840e59cdf0b36a425632bdbac8c",
+      "size_bytes": 2112
+    },
+    {
+      "ordinal": 6,
+      "path": "output/manuscript/05_methods_analytical.md",
+      "sha256": "a62c7c4856b5c454412080339c03f9d03b01fde7a4d378293cec73b5270b7cc1",
+      "size_bytes": 5182
+    },
+    {
+      "ordinal": 7,
+      "path": "output/manuscript/06_methods_pymdp.md",
+      "sha256": "974ada13b56e71ba27e31921430b27abd042429436e32554fcb54307a71b66fd",
+      "size_bytes": 4176
+    },
+    {
+      "ordinal": 8,
+      "path": "output/manuscript/07_methods_lean.md",
+      "sha256": "8f2cf5d8c724dd8c0834f3df506b06f3b11ed1761223bd13ddf84abe1b9f4d73",
+      "size_bytes": 3385
+    },
+    {
+      "ordinal": 9,
+      "path": "output/manuscript/08_methods_sheaf.md",
+      "sha256": "94efecb7cd1ed2ce2e9fc7a5836808736584f92da58f0af1714920a1ebe66ed4",
+      "size_bytes": 72930
+    },
+    {
+      "ordinal": 10,
+      "path": "output/manuscript/10_results_mi_sweep.md",
+      "sha256": "fba301ed89b1118b528c36c166bc1bd7b47b2301c60716d5b1bf7d1bb200cad6",
+      "size_bytes": 1581
+    },
+    {
+      "ordinal": 11,
+      "path": "output/manuscript/11_results_free_energy.md",
+      "sha256": "589332a3aa93f7b59bd776f044645b347be3a517612cb5d9aa43bf837348db62",
+      "size_bytes": 1846
+    },
+    {
+      "ordinal": 12,
+      "path": "output/manuscript/12_results_si_tmaze.md",
+      "sha256": "eef29f1850f45a98af4a1a5d2766cb622d21cea5052e5a46f12c68ac2ebbda40",
+      "size_bytes": 11113
+    },
+    {
+      "ordinal": 13,
+      "path": "output/manuscript/13_results_invariants.md",
+      "sha256": "b8f3b4d9af657f740977d5a015cce99c84014a9b69f2a825cdc4f17b56ef0305",
+      "size_bytes": 3747
+    },
+    {
+      "ordinal": 14,
+      "path": "output/manuscript/15_discussion_outlook.md",
+      "sha256": "af0ceb6839ece5dd57313a2309dcae3ef24c78ee2a681e1347c100e5c0aa129c",
+      "size_bytes": 3813
+    },
+    {
+      "ordinal": 15,
+      "path": "output/manuscript/16_appendix_full_sheaf.md",
+      "sha256": "65fe30432744dc32281c08ffc390285db8eeb83e5cccec4eae5edf0d3161d3d1",
+      "size_bytes": 20268
+    },
+    {
+      "ordinal": 16,
+      "path": "output/manuscript/17_conclusion.md",
+      "sha256": "760866c4287535ebe57b096f11f911026955325c2ebcd7a87cbed037b93ef40f",
+      "size_bytes": 1143
+    },
+    {
+      "ordinal": 17,
+      "path": "output/manuscript/99_references.md",
+      "sha256": "c346c9a1c6ca9f2e822c7a3663b4a9fd590d56c9f1bd32bf84176215b45c1661",
+      "size_bytes": 103
+    },
+    {
+      "ordinal": 18,
+      "path": "output/manuscript/99_zz_transmission_end.md",
+      "sha256": "eb7665ce1b6dad6923e3fb261548f02c32b59e23e34ecc200f1a60ad432e9c2c",
+      "size_bytes": 537
+    }
+  ],
+  "ordered_inputs_sha256": "1f343a65e85b0bff2efadfb4e6cd4f22bd327c05d503ca6e8dc6ae29b59189ae",
+  "project": "templates/template_active_inference",
+  "schema_version": "template-manuscript-composition-v1"
+}

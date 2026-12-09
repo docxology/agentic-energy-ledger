@@ -1,0 +1,114 @@
+# template_pitch_deck — exemplar pitch-deck generation project
+# Inherits workspace settings from the root pyproject.toml.
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "template_pitch_deck"
+version = "2.0.0"
+license = {text = "MIT"}
+description = "Reproducible short/medium/long PDF+PPTX pitch decks — token-validated, cliche-linted content built on infrastructure/rendering's generic slide-deck renderers. Flagship deck pitches template_template as meta-science research infrastructure."
+authors = [{name = "Daniel Ari Friedman", email = "daniel@activeinference.institute"}]
+requires-python = ">=3.14"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+    "research-project-template==5.2.0",
+    "pyyaml>=6.0",
+    # `src/content_loader.py`/`src/render_orchestration.py` import
+    # `infrastructure.rendering.slide_deck` — importing any single submodule
+    # of `infrastructure.rendering` runs that package's `__init__.py`, which
+    # eagerly imports the full PDF/DOCX/EPUB stack (including a Pillow
+    # dependency several layers deep in `infrastructure/publishing/`).
+    # Workspace mode picks these up transitively through the root repo's
+    # `rendering` optional group; project-local venvs (used by
+    # `execute_pipeline.py --mode core`) need them declared explicitly —
+    # same pattern as `template_search_project`/`template_newspaper`.
+    "reportlab>=4.0.0",
+    # 6.21.4 is the first pypdf release with no open advisory: the pinned floors carried 18 advisories and 326 open Dependabot alerts in this repository. Do not lower this floor.
+    "pypdf>=6.21.4",
+    # 13.0.0 is the first Pillow release with no open advisory: 12.3.0 carries 130 critical and 598 high alerts in this repository. Do not lower this floor.
+    "Pillow>=13.0.0",
+    # `infrastructure.rendering.slide_deck._draw_qr_code`/`pptx_deck._add_qr_code`
+    # call `infrastructure.steganography.barcode_generators.generate_qr_code`
+    # for the per-slide QR deep-links — same transitive-dependency situation
+    # as reportlab/pypdf/Pillow above (root repo's `steganography` default
+    # group provides it for free; this project's own isolated venv needs it
+    # declared explicitly).
+    "qrcode[pil]>=8.2",
+    # `manuscript/config.yaml` declares PPTX as a required deck format. Stage
+    # 02 runs in this project's isolated environment, so the renderer must be
+    # available here rather than only through the root optional dependency
+    # group; otherwise the canonical producer can silently leave tracked PPTX
+    # files stale while regenerating only the PDFs.
+    "python-pptx>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    # Test fixtures build a real matplotlib figure to exercise the
+    # `Slide.figure_path` embedding path (no-mocks policy).
+    "matplotlib>=3.7.0",
+    # Property tests exercise all-length transactional audit combinations.
+    "hypothesis>=6.100.0",
+]
+
+[tool.setuptools]
+# Retain the authored source-root initializer in the installed wheel.
+py-modules = ["__init__"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --strict-markers"
+markers = [
+    "slow: full deck rendering checks kept for release profiles",
+    "requires_ollama: requires a live Ollama server and model; excluded by default and explicitly opt in with -m requires_ollama. See docs/development/optional-dependencies.md",
+    "requires_docker: requires an explicitly prepared Docker daemon; excluded by default",
+    "network: requires explicitly enabled live network access; provider eligibility and credentials must be verified before execution",
+    "bench: performance benchmark tests",
+    "benchmark: opt-in benchmark tests, including pytest-benchmark settings",
+    "performance: opt-in performance suite alias; excluded by default",
+    "long_running: heavy end-to-end test families; excluded by quick and release profiles",
+    "private_project: tests for private sidecar project tooling",
+    "external_fixture: tests requiring downloaded external fixture trees",
+]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = ["tests/*", "*/__init__.py", "*/test_*.py"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+precision = 2
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+
+[tool.uv]
+# Inherits workspace settings from root pyproject.toml
+
+[tool.uv.sources]
+# Local preparation uses this checkout; standalone execution uses its admitted wheel.
+research-project-template = { path = "../../..", editable = true }
+
+# Compatibility contract for this independent exemplar release.
+[tool.template]
+platform_version = "5.2.0"
+tested_python_versions = ["3.14", "3.15"]
+required_unpaid_capabilities = ["pdf-pptx"]

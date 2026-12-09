@@ -1,0 +1,32 @@
+{
+  "creators": [
+    {
+      "affiliation": "Active Inference Institute",
+      "name": "Friedman, Daniel Ari",
+      "orcid": "0000-0001-6232-9096"
+    }
+  ],
+  "description": "Source code for Refinement of Gold: A Metallurgical Analogy for Scientific Manuscript Composition (2026).",
+  "keywords": [
+    "gold refining",
+    "manuscript composition",
+    "mega-madlib",
+    "token injection",
+    "scientific purity",
+    "assaying",
+    "karat grading",
+    "security assay",
+    "supply-chain provenance"
+  ],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.20931955",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    }
+  ],
+  "title": "Refinement of Gold: A Metallurgical Analogy for Scientific Manuscript Composition",
+  "upload_type": "software",
+  "version": "0.1.0"
+}

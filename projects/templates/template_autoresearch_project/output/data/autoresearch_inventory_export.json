@@ -1,0 +1,337 @@
+{
+  "claim_boundary": "Local inventory export for project artifacts only; it is not a complete dependency SBOM.",
+  "component_count": 46,
+  "components": [
+    {
+      "id": "root_pyproject",
+      "kind": "input",
+      "path": "<home>/work/template/template/pyproject.toml",
+      "required": false,
+      "sha256": "0503be31b319f7cd66f11edf6a2b97100351f182b5ec5cf8e979320c7c44950e"
+    },
+    {
+      "id": "root_uv_lock",
+      "kind": "input",
+      "path": "<home>/work/template/template/uv.lock",
+      "required": false,
+      "sha256": "d39f7abcc19c59fa5b6ecbf03b95bf33fba1143e975865e251fdd88da596f154"
+    },
+    {
+      "id": "project_pyproject",
+      "kind": "input",
+      "path": "pyproject.toml",
+      "required": false,
+      "sha256": "2b72e7992a82310c6fd690e0ead0415d91fb6f4302b259168afe03c4d6ae09b1"
+    },
+    {
+      "id": "project_uv_lock",
+      "kind": "input",
+      "path": "uv.lock",
+      "required": false,
+      "sha256": "21cf5ecfccbcc6c45d740d06868f069dd9556051941a287165ec9efa201239bf"
+    },
+    {
+      "id": "autoresearch_config",
+      "kind": "input",
+      "path": "autoresearch.yaml",
+      "required": true,
+      "sha256": "8d651511f281a2e2d89838eb8beb54fbbc31dc5aeb1c8d46c2794097863ad744"
+    },
+    {
+      "id": "human_review",
+      "kind": "input",
+      "path": "human_review.yaml",
+      "required": true,
+      "sha256": "afbc5214ca19adccfa759ff7c8dd9915ba94fc1c8ba3668c2e95d208d98092e3"
+    },
+    {
+      "id": "domain_profile",
+      "kind": "input",
+      "path": "domain_profile.yaml",
+      "required": true,
+      "sha256": "b1dbe90cac7e8d6e6e8632646503af3ed5e98a9e0f526e7ebb9ccded5509f2b7"
+    },
+    {
+      "id": "experiment_plan",
+      "kind": "input",
+      "path": "experiment_plan.yaml",
+      "required": true,
+      "sha256": "ccd37aad06acd08a6bcd81815e24d3e840f33c68c169850fda7f0b480e03a9ce"
+    },
+    {
+      "id": "program",
+      "kind": "input",
+      "path": "program.md",
+      "required": true,
+      "sha256": "a182e7256309c51cb32726c4b294319cdafc4ecc1166bcab80cb8b404195da74"
+    },
+    {
+      "id": "seed_ideas",
+      "kind": "input",
+      "path": "seed_ideas.yaml",
+      "required": true,
+      "sha256": "7dc7e968ff59340f498c5f0edd70e771d72102c1b40124f395dd6fb540247ee7"
+    },
+    {
+      "id": "mnist_task",
+      "kind": "input",
+      "path": "mnist_task.yaml",
+      "required": true,
+      "sha256": "90d72ca306e1b702369b748efc6541607c14ef55096b46ca06621cc3e4fbdff6"
+    },
+    {
+      "id": "mnist_fixture",
+      "kind": "input",
+      "path": "data/mnist_small.npz",
+      "required": true,
+      "sha256": "9d321bc102455ce611c5672ecb2edc771efedee02c1437fddcf55635d1cc54e5"
+    },
+    {
+      "id": "mnist_provenance",
+      "kind": "input",
+      "path": "data/mnist_small_provenance.json",
+      "required": true,
+      "sha256": "4dc5f8d8d52e24ba1e87af3d9e3b7c3ac63fc3afd6b014c9a05ba43b2d061350"
+    },
+    {
+      "id": "manuscript_config",
+      "kind": "input",
+      "path": "manuscript/config.yaml",
+      "required": true,
+      "sha256": "bc5720e336d670a05a4018b48c178ed2767a7d6a3ce02b832eff6a25102ac534"
+    },
+    {
+      "id": "generated-001",
+      "kind": "generated_artifact",
+      "path": "output/data/autoresearch_plan.json",
+      "required": true,
+      "sha256": "bd79dfdea0dca5c919067dd13882397cdc44175674b11e717561b7dc63405415"
+    },
+    {
+      "id": "generated-002",
+      "kind": "generated_artifact",
+      "path": "output/data/autoresearch_stage_matrix.csv",
+      "required": true,
+      "sha256": "b2b5edc34ab9120064659c083b2dd6001cb215cec0f542007536b07e75fe967b"
+    },
+    {
+      "id": "generated-003",
+      "kind": "generated_artifact",
+      "path": "output/data/benchmark_boundary.json",
+      "required": true,
+      "sha256": "254e4899219c95d52766497cd31283526f7a3884b28083b4184e5d864ebeb109"
+    },
+    {
+      "id": "generated-004",
+      "kind": "generated_artifact",
+      "path": "output/data/benchmark_scores.json",
+      "required": true,
+      "sha256": "a1a5a50be0b9a060fe0489ca2a1a66f230f032ad0a434bf98ea77bf331a133a2"
+    },
+    {
+      "id": "generated-005",
+      "kind": "generated_artifact",
+      "path": "output/data/idea_ledger.json",
+      "required": true,
+      "sha256": "db0fb38bf6d0d39d2b4743854b4a9751ac64b558e859b70efd1e2f104ef1a9dd"
+    },
+    {
+      "id": "generated-006",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_bootstrap_intervals.json",
+      "required": true,
+      "sha256": "c2f064d5b9fcbeacf22161e0f5d71e55d1c62336110f9056ce5d44eaa79034ca"
+    },
+    {
+      "id": "generated-007",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_calibration_bin_intervals.json",
+      "required": true,
+      "sha256": "3c4bfd9647d4ef142a91f4b02dc0f2588e6c0d513dbd457fb1c73d0964aaa046"
+    },
+    {
+      "id": "generated-008",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_calibration_report.json",
+      "required": true,
+      "sha256": "66688f17c65f73a241c546a9c6088b0f9e3104d80671b257ce2b3639d001a729"
+    },
+    {
+      "id": "generated-009",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_candidate_intervals.json",
+      "required": true,
+      "sha256": "4a9a962e02ede0683c331008d3af6ccd1b13f5603a8bb3df356b5b7ca1829b8d"
+    },
+    {
+      "id": "generated-010",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_candidate_ledger.json",
+      "required": true,
+      "sha256": "92cf0ccd7036e3877463384a19cbda4b141719fab85c830c2b2dd133b198909e"
+    },
+    {
+      "id": "generated-011",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_candidate_rank_stability.json",
+      "required": true,
+      "sha256": "0ec9b7d69a77b3b34a0c260b6bf17cac4ef9a961b10f7c3c28202fd62bd3d6c2"
+    },
+    {
+      "id": "generated-012",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_candidate_selection_audit.json",
+      "required": true,
+      "sha256": "403b4c03b19df06aa578adced842ae730afa36983907c84ba9cb3a584422c912"
+    },
+    {
+      "id": "generated-013",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_class_balance.json",
+      "required": true,
+      "sha256": "f963ea4157257905e8fced1ff25c3020ad6c02a939dcf1fc14fb03e357b3908d"
+    },
+    {
+      "id": "generated-014",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_classification_diagnostics.json",
+      "required": true,
+      "sha256": "18c47e9219b48feb1f3fe4f968e1dc96356eb5096ee4b83741f6ab1c7078c784"
+    },
+    {
+      "id": "generated-015",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_confusion_matrix.csv",
+      "required": true,
+      "sha256": "1fb05684e12e2e7b822e19112b9c372aeda465cd5bed276e7bcafe7b3ac88acc"
+    },
+    {
+      "id": "generated-016",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_diagnostic_boundary.json",
+      "required": true,
+      "sha256": "7e8a24d59f69fa81862740053cbb9a49db2b8ff604359108bc9c6ed32a723a2b"
+    },
+    {
+      "id": "generated-017",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_error_examples.json",
+      "required": true,
+      "sha256": "661c834edecaff3e4ee048e92732d4be452d97399353500cb3c2aef3df3a6e7b"
+    },
+    {
+      "id": "generated-018",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_paired_comparison.json",
+      "required": true,
+      "sha256": "5b653f3b4ab801faec1f654f23a4ca0dd73348f87f344724076f8e9abe6f706a"
+    },
+    {
+      "id": "generated-019",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_prediction_records.json",
+      "required": true,
+      "sha256": "776042f500647b929d3813dea6f7b372656c6adca3f27bdf074061eb3cf619fc"
+    },
+    {
+      "id": "generated-020",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_probability_diagnostics.json",
+      "required": true,
+      "sha256": "586e106d87a8acac55f4867796b724fd44e14fd9a8cea81f8869017d0b149373"
+    },
+    {
+      "id": "generated-021",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_robustness_report.json",
+      "required": true,
+      "sha256": "6c352cc10bf38e1b0e28589f27272192a7f73f70895ba930cb013b682541a366"
+    },
+    {
+      "id": "generated-022",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_statistical_summary.json",
+      "required": true,
+      "sha256": "8be7a0af61d556c49b283ee1e5c5c6d513c8e51906ed10415d63cf8e449d997b"
+    },
+    {
+      "id": "generated-023",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_task_results.json",
+      "required": true,
+      "sha256": "5a282269047ca90cce1176551807971eee71115025fc1f82369305d42825da7e"
+    },
+    {
+      "id": "generated-024",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_training_diagnostics.json",
+      "required": true,
+      "sha256": "93f0a3fa095bcfc1dcaa0bd5b1450cde4ddc6f1162ef85a2af990df11534a74b"
+    },
+    {
+      "id": "generated-025",
+      "kind": "generated_artifact",
+      "path": "output/data/ml_training_history.csv",
+      "required": true,
+      "sha256": "54d2600b742fd9a651da220944460d8d14d8b5cbfa79a6d3288e4f6818f5c1ad"
+    },
+    {
+      "id": "generated-026",
+      "kind": "generated_artifact",
+      "path": "output/data/mnist_task_config.json",
+      "required": true,
+      "sha256": "087ea62556a9315b8be8e53b12e5f569cf5116fa83e981a5e63ea69206d3ad13"
+    },
+    {
+      "id": "generated-027",
+      "kind": "generated_artifact",
+      "path": "output/data/research_program.json",
+      "required": true,
+      "sha256": "a7460fc55af47481844372bc82d9c7409e066b7217e472742ac7f1e6faa67e97"
+    },
+    {
+      "id": "generated-028",
+      "kind": "generated_artifact",
+      "path": "output/data/review_decisions.json",
+      "required": true,
+      "sha256": "4d836012711275acd56c327d9a384f40accf58c900f0444e6030301ab665d0ca"
+    },
+    {
+      "id": "generated-029",
+      "kind": "generated_artifact",
+      "path": "output/data/run_ledger.json",
+      "required": true,
+      "sha256": "617db1e431fbaa53ccd97199f28a444716f6af4e0ab00b3212724d62e6defbd9"
+    },
+    {
+      "id": "generated-030",
+      "kind": "generated_artifact",
+      "path": "output/reports/benchmark_readiness_smoke.json",
+      "required": true,
+      "sha256": "a3e8b2cd314a9f669ea1cd13a90e6baff1441921eac7583e7578945e39cbb7f2"
+    },
+    {
+      "id": "generated-031",
+      "kind": "generated_artifact",
+      "path": "output/reports/ml_benchmark_score.json",
+      "required": true,
+      "sha256": "228e3d3db32e7dbf547b7c6ded6e32ba103cd2d1a3f406b71e1f6a3551a4c003"
+    },
+    {
+      "id": "generated-032",
+      "kind": "generated_artifact",
+      "path": "output/reports/ml_experiment_report.md",
+      "required": true,
+      "sha256": "9f13a07f6bf2d6051722f6548305e52889a7b45c08e93536dfeb9e6506018d7e"
+    }
+  ],
+  "cyclonedx_complete": false,
+  "formal_sbom": false,
+  "format": "template_autoresearch_local_inventory",
+  "generated_at": "2026-12-06T21:50:59+00:00",
+  "not_external_signing": true,
+  "not_network_security_assessment": true,
+  "not_runtime_monitoring": true,
+  "not_slsa_certification": true,
+  "schema": "template-autoresearch-local-inventory-export-v1"
+}

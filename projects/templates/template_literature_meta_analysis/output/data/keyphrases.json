@@ -1,0 +1,204 @@
+{
+  "top_keyphrases": [
+    {
+      "phrase": "available",
+      "score": 0.3333333333333333
+    },
+    {
+      "phrase": "abstract",
+      "score": 0.3333333333333333
+    },
+    {
+      "phrase": "abstract available",
+      "score": 0.3333333333333333
+    },
+    {
+      "phrase": "content",
+      "score": 0.10526315789473684
+    },
+    {
+      "phrase": "access",
+      "score": 0.10526315789473684
+    },
+    {
+      "phrase": "sub",
+      "score": 0.08807339449541285
+    },
+    {
+      "phrase": "md",
+      "score": 0.08695652173913043
+    },
+    {
+      "phrase": "jama",
+      "score": 0.08262108262108261
+    },
+    {
+      "phrase": "cleveland",
+      "score": 0.07627118644067797
+    },
+    {
+      "phrase": "modafinil",
+      "score": 0.07407407407407407
+    },
+    {
+      "phrase": "depression",
+      "score": 0.07407407407407407
+    },
+    {
+      "phrase": "cognitive",
+      "score": 0.07142857142857142
+    },
+    {
+      "phrase": "substance",
+      "score": 0.06944444444444445
+    },
+    {
+      "phrase": "drug",
+      "score": 0.06666666666666667
+    },
+    {
+      "phrase": "conditions",
+      "score": 0.06666666666666667
+    },
+    {
+      "phrase": "continuous",
+      "score": 0.06666666666666667
+    },
+    {
+      "phrase": "continuous flow",
+      "score": 0.06666666666666667
+    },
+    {
+      "phrase": "drug modafinil",
+      "score": 0.06666666666666667
+    },
+    {
+      "phrase": "flow",
+      "score": 0.06666666666666667
+    },
+    {
+      "phrase": "intensified",
+      "score": 0.06666666666666667
+    },
+    {
+      "phrase": "intensified production",
+      "score": 0.06666666666666667
+    },
+    {
+      "phrase": "production",
+      "score": 0.06666666666666667
+    },
+    {
+      "phrase": "induced",
+      "score": 0.06382978723404255
+    },
+    {
+      "phrase": "neurotoxicity",
+      "score": 0.06382978723404255
+    },
+    {
+      "phrase": "2",
+      "score": 0.06280193236714976
+    },
+    {
+      "phrase": "article",
+      "score": 0.0625
+    },
+    {
+      "phrase": "10",
+      "score": 0.0625
+    },
+    {
+      "phrase": "10 7759",
+      "score": 0.0625
+    },
+    {
+      "phrase": "10 7759 cureus",
+      "score": 0.0625
+    },
+    {
+      "phrase": "27287",
+      "score": 0.0625
+    },
+    {
+      "phrase": "7759",
+      "score": 0.0625
+    },
+    {
+      "phrase": "7759 cureus",
+      "score": 0.0625
+    },
+    {
+      "phrase": "7759 cureus 27287",
+      "score": 0.0625
+    },
+    {
+      "phrase": "article doi",
+      "score": 0.0625
+    },
+    {
+      "phrase": "article doi 10",
+      "score": 0.0625
+    },
+    {
+      "phrase": "h4",
+      "score": 0.06201550387596899
+    },
+    {
+      "phrase": "information",
+      "score": 0.06060606060606061
+    },
+    {
+      "phrase": "supporting",
+      "score": 0.06060606060606061
+    },
+    {
+      "phrase": "supporting information",
+      "score": 0.06060606060606061
+    },
+    {
+      "phrase": "narcolepsy",
+      "score": 0.06040268456375839
+    },
+    {
+      "phrase": "treatment",
+      "score": 0.057692307692307696
+    },
+    {
+      "phrase": "apathy",
+      "score": 0.05555555555555555
+    },
+    {
+      "phrase": "sleep",
+      "score": 0.0547945205479452
+    },
+    {
+      "phrase": "associated",
+      "score": 0.05357142857142857
+    },
+    {
+      "phrase": "i",
+      "score": 0.05286343612334802
+    },
+    {
+      "phrase": "access link",
+      "score": 0.05263157894736842
+    },
+    {
+      "phrase": "get",
+      "score": 0.05263157894736842
+    },
+    {
+      "phrase": "get access",
+      "score": 0.05263157894736842
+    },
+    {
+      "phrase": "get access link",
+      "score": 0.05263157894736842
+    },
+    {
+      "phrase": "link",
+      "score": 0.05263157894736842
+    }
+  ]
+}
