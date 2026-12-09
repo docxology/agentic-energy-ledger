@@ -1,0 +1,25 @@
+domain: code_research
+display_name: Energy and Information Ledger
+required_packages:
+  - numpy
+  - matplotlib
+  - pytest
+preferred_outputs:
+  - pdf
+  - html
+validation_gates:
+  - artifact_manifest
+  - evidence_grounding
+  - render_validation
+figure_types:
+  - energy_by_step
+  - posterior_belief
+citation_policy: official_or_scholarly
+source_policy: "Primary project outputs (ledger, usage data) and scholarly or official sources only."
+review_gates:
+  - render_validation
+artifact_expectations:
+  - output/data/manuscript_variables.json
+  - output/data/creation_report.json
+  - output/figures/step_energy.png
+  - output/figures/posterior.png

@@ -1,0 +1,10 @@
+# `energy_ledger` — agent notes
+
+Standalone project of the private `docxology/agentic-energy-ledger` repository. Layer 1 (`infrastructure/`, `scripts/`) is the **unmodified** research-project-template used only for rendering/validation; see `STANDALONE.md`. Methods here are intentionally **not** in the template.
+
+* Business logic in `src/energy_ledger/`; `scripts/` are thin orchestrators.
+* No mocks. Tests use synthetic transcripts in `tmp_path` and a real loopback server (`tests/conftest.py`).
+* Never present energy without its band; never present bits from `entropy_reduction` as knowledge when a resolution exists.
+* Do not commit raw transcripts (they contain prompts). Commit `export-usage` JSON only.
+* Do not hand-edit a ledger; append a corrective event.
+* Manuscript numbers come from `output/data/manuscript_variables.json` (`{{TOKEN}}`); do not type results by hand.

@@ -1,1 +1,0 @@
-"""Skill eval harness package."""
