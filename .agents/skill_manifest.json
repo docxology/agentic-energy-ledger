@@ -702,6 +702,12 @@
       "agent_ref": "infrastructure/formal_contracts/SKILL.md"
     },
     {
+      "name": "agentic-energy-ledger",
+      "description": "Account for tokens, models, energy (joules, with uncertainty bands) and bits of uncertainty reduced for a research process. Use for: starting a question with a prior, marking agent steps, running metered commands, ingesting Claude Code transcripts, recording beliefs, resolving the question, and reporting J/bit vs the Landauer limit. CLI: python -m infrastructure.ledger {question,begin,end,run,belief,resolve,verify,export-usage,report}. Library: infrastructure.ledger (Ledger, EnergyModel, parse_transcript, build_report, Belief).",
+      "path": "infrastructure/ledger/SKILL.md",
+      "agent_ref": "infrastructure/ledger/SKILL.md"
+    },
+    {
       "name": "infrastructure-llm",
       "description": "Skill for the LLM infrastructure module providing local Large Language Model integration via Ollama. Covers client initialization, prompt templates, output validation, manuscript review generation, conversation context, and CLI usage. Use when querying LLMs, generating manuscript reviews, validating LLM outputs, or managing Ollama models.",
       "path": "infrastructure/llm/SKILL.md",
