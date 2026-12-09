@@ -1,5 +1,5 @@
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-0-start-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-0-start-->
 ```
 
 ![Cover. Title and author block, headline numbers from the run (requests, tokens, central energy, wall-clock, bits gained), and three summaries: clock time by kind of work, token share versus energy share by category, and the belief over the total-energy decade.](../figures/cover.png){#fig:cover width=100%}
@@ -8,16 +8,16 @@
 
 Agentic research consumes tokens, tokens consume electricity, and the point of research is to remove uncertainty about a question. We describe a ledger that joins these three quantities per step: provider-reported tokens by model (input, cache-write, cache-read, output), energy in joules with explicit low/central/high uncertainty bands, and bits of uncertainty reduced about a stated question, scored both by entropy reduction and, when ground truth exists, by a proper log score [@good1952rational; @gneiting2007strictly]. The ledger reports joules per bit and its ratio to the Landauer limit $k_B T \ln 2$ [@landauer1961irreversibility].
 
-The first measurement is the ledger's own creation. 201 model requests on `claude-sonnet-5-5` used 409 uncached input, 465,286 cache-write, 46,173,698 cache-read and 210,037 output tokens. Under assumed per-token energy bands this is 1,114,057 J (309 Wh) central, with a band of 125,226 to 10,775,152 J. Asked "what was the total energy of creating this repository?" over four decade-wide bins (prior 2.00 bits), the propagated belief has entropy 0.89 bits, a gain of 1.11 bits, or about 1,002,612 J per bit.
+The first measurement is the ledger's own creation. 213 model requests on `claude-sonnet-5-5` used 436 uncached input, 485,125 cache-write, 48,920,486 cache-read and 220,517 output tokens. Under assumed per-token energy bands this is 1,174,554 J (326 Wh) central, with a band of 131,924 to 11,374,169 J. Asked "what was the total energy of creating this repository?" over four decade-wide bins (prior 2.00 bits), the propagated belief has entropy 0.86 bits, a gain of 1.14 bits, or about 1,035,057 J per bit.
 
-Clock time is recorded alongside order and progress: the session took 73.3 minutes of wall-clock, 42.7 of them agent-active (58%), for 201 requests, about 361 kJ and 23.7 minutes per thousand words of manuscript prose. Scoring four questions the work answered gives a nominal 6.2 bits (4.0 from measured quantities, 2.2 conditional on assumptions), an upper bound because the questions are correlated and their priors were set after the fact.
+Clock time is recorded alongside order and progress: the session took 136.2 minutes of wall-clock, 43.7 of them agent-active (32%), for 213 requests, about 380 kJ and 44.1 minutes per thousand words of manuscript prose. Scoring four questions the work answered gives a nominal 7.1 bits (4.0 from measured quantities, 3.1 conditional on assumptions), an upper bound because the questions are correlated and their priors were set after the fact.
 
 Because providers publish no per-token energy, the ledger also measures local open-weights inference through the Ollama API with idle-baseline subtraction and a regression for prefill and decode joules per token. That calibration protocol is implemented and tested against a real loopback server but **has not yet been run on physical hardware**; every energy figure here is therefore conditional on assumed coefficients.
 
 **Keywords:** energy accounting; large language models; agentic workflows; information gain; Landauer limit
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-0-end-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-0-end-->
 ```
 
 
@@ -27,7 +27,7 @@ Because providers publish no per-token energy, the ledger also measures local op
 
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-1-start-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-1-start-->
 ```
 
 # Introduction {#sec:introduction}
@@ -49,7 +49,7 @@ It does not claim to know the energy per token of any hosted model. It does not 
 The software lives in this repository's `src/energy_ledger/`. It is built and rendered with the conventions of the research-project template [@friedman2026template]; no part of the method was added to that template.
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-1-end-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-1-end-->
 ```
 
 
@@ -59,7 +59,7 @@ The software lives in this repository's `src/energy_ledger/`. It is built and re
 
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-2-start-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-2-start-->
 ```
 
 # Methodology {#sec:methodology}
@@ -113,7 +113,7 @@ Total joules (model plus local) divided by bits gained gives joules per bit. Era
 Ledger events are JSON lines, each carrying the SHA-256 of its predecessor and its own body. Verification and reporting refuse an edited, reordered or inserted event. This is tamper-evidence, not proof that what was logged is true.
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-2-end-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-2-end-->
 ```
 
 
@@ -123,7 +123,7 @@ Ledger events are JSON lines, each carrying the SHA-256 of its predecessor and i
 
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-3-start-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-3-start-->
 ```
 
 # Results: the ledger accounts for its own creation {#sec:results}
@@ -132,15 +132,15 @@ Ledger events are JSON lines, each carrying the SHA-256 of its predecessor and i
 
 ## Tokens {#sec:res_tokens}
 
-The creation session spanned 73 minutes and made 201 deduplicated requests across 16 attributed steps on `claude-sonnet-5-5`. Advisor models configured for the session: `claude-opus-5-5`; their tokens are not reported in the transcript usage and are **not counted**, so all totals are lower bounds.
+The creation session spanned 136 minutes and made 213 deduplicated requests across 16 attributed steps on `claude-sonnet-5-5`. Advisor models configured for the session: `claude-opus-5-5`; their tokens are not reported in the transcript usage and are **not counted**, so all totals are lower bounds.
 
 | category | tokens | share of tokens | share of central energy |
 |---|---:|---:|---:|
-| uncached input | 409 | 0.0% | 0.0% |
-| cache write | 465,286 | 1.0% | 5.0% |
-| cache read | 46,173,698 | 98.6% | 49.7% |
-| output (of which thinking: 55,459) | 210,037 | 0.4% | 45.2% |
-| **all categories** | **46,849,430** | | |
+| uncached input | 436 | 0.0% | 0.0% |
+| cache write | 485,125 | 1.0% | 5.0% |
+| cache read | 48,920,486 | 98.6% | 50.0% |
+| output (of which thinking: 58,249) | 220,517 | 0.4% | 45.1% |
+| **all categories** | **49,626,564** | | |
 
 : Provider-reported tokens for the creation session, and each category's share of tokens and of central energy.
 
@@ -165,13 +165,13 @@ Per step, the same counts are:
 | 13-trim-ci-docs-and-final-refresh | 8 | 15 | 12,948 | 2,454,976 | 8,314 | 50,969 | 5,587 to 512,401 |
 | 14-visuals-authorship-cleanup | 25 | 52 | 44,308 | 8,313,963 | 27,435 | 170,935 | 18,687 to 1,725,159 |
 | 15-clock-time-and-information-methods | 13 | 28 | 104,542 | 3,075,050 | 25,173 | 109,864 | 12,840 to 995,707 |
-| 16-manuscript-final-render | 47 | 98 | 60,851 | 9,119,100 | 31,289 | 191,837 | 21,027 to 1,928,624 |
+| 16-manuscript-final-render | 59 | 125 | 80,690 | 11,865,888 | 41,769 | 252,334 | 27,725 to 2,527,641 |
 
 : Tokens and energy by step. Step windows are assigned after the fact and are judgment calls.
 
 ## Energy {#sec:res_energy}
 
-Under the assumed bands the interval total is 125,226 to 10,775,152 J, central 1,114,057 J (34.8 to 2,993 Wh, central 309 Wh). Monte-Carlo draws (20,000) give a 95% interval of 279,588 to 6,372,449 J with median 1,686,952 J. Local compute added 700 J (method: cpu-time-estimate), which is negligible beside the model-side estimate.
+Under the assumed bands the interval total is 131,924 to 11,374,169 J, central 1,174,554 J (36.6 to 3,159 Wh, central 326 Wh). Monte-Carlo draws (20,000) give a 95% interval of 294,684 to 6,738,860 J with median 1,776,990 J. Local compute added 700 J (method: cpu-time-estimate), which is negligible beside the model-side estimate.
 
 ![Energy by step. Left: central estimate stacked by token category. Right: the assumed band on a log axis, central as a dot.](../figures/step_energy.png){#fig:step_energy width=100%}
 
@@ -179,19 +179,19 @@ Under the assumed bands the interval total is 125,226 to 10,775,152 J, central 1
 
 ## Everyday comparisons {#sec:res_compare}
 
-Joules are hard to feel, so the central estimate is also expressed in familiar units. It equals 9.2 thousandths of a US gallon of gasoline, about 20.6 smartphone batteries, 5.2 laptop batteries or 119 AA cells, 3.3 litres of water brought to the boil, 0.5 percent of an electric-car pack, or 15 minutes of a US household's electricity. The band spans about two orders of magnitude, so these are scale references and not precise equivalents.
+Joules are hard to feel, so the central estimate is also expressed in familiar units. It equals 9.7 thousandths of a US gallon of gasoline, about 21.8 smartphone batteries, 5.4 laptop batteries or 125 AA cells, 3.5 litres of water brought to the boil, 0.5 percent of an electric-car pack, or 16 minutes of a US household's electricity. The band spans about two orders of magnitude, so these are scale references and not precise equivalents.
 
 | unit | J per unit | basis | low | central | high |
 |------------------------------------|-----------:|------------------------------------------|---------:|---------:|---------:|
-| food Calorie (kcal) | 4,184 | thermochemical kilocalorie | 29.9 | 266 | 2,575 |
-| AA alkaline cell | 9,400 | about 2.6 Wh of stored energy | 13.3 | 119 | 1,146 |
-| smartphone battery | 5.4e+04 | about 15 Wh | 2.3 | 20.6 | 200 |
-| laptop battery | 2.16e+05 | about 60 Wh | 0.580 | 5.2 | 49.9 |
-| litre of water boiled | 3.35e+05 | 4186 J/(kg K) x 80 K, 20 to 100 C | 0.374 | 3.3 | 32.2 |
-| human brain, one day | 1.73e+06 | about 20 W for 24 h | 0.072 | 0.644 | 6.2 |
-| US household electricity, one day | 1.04e+08 | about 29 kWh per day | 0.001 | 0.011 | 0.104 |
-| US gallon of gasoline | 1.213e+08 | 33.7 kWh gasoline-gallon equivalent (EPA) | 0.001 | 0.009 | 0.089 |
-| electric-car battery pack | 2.16e+08 | about 60 kWh | 5.8e-04 | 0.005 | 0.050 |
+| food Calorie (kcal) | 4,184 | thermochemical kilocalorie | 31.5 | 281 | 2,718 |
+| AA alkaline cell | 9,400 | about 2.6 Wh of stored energy | 14.0 | 125 | 1,210 |
+| smartphone battery | 5.4e+04 | about 15 Wh | 2.4 | 21.8 | 211 |
+| laptop battery | 2.16e+05 | about 60 Wh | 0.611 | 5.4 | 52.7 |
+| litre of water boiled | 3.35e+05 | 4186 J/(kg K) x 80 K, 20 to 100 C | 0.394 | 3.5 | 34.0 |
+| human brain, one day | 1.73e+06 | about 20 W for 24 h | 0.076 | 0.679 | 6.6 |
+| US household electricity, one day | 1.04e+08 | about 29 kWh per day | 0.001 | 0.011 | 0.109 |
+| US gallon of gasoline | 1.213e+08 | 33.7 kWh gasoline-gallon equivalent (EPA) | 0.001 | 0.010 | 0.094 |
+| electric-car battery pack | 2.16e+08 | about 60 kWh | 6.1e-04 | 0.005 | 0.053 |
 
 : The creation expressed in everyday units. Unit values are round public reference figures, declared in the source; the band is the assumed low-to-high energy range.
 
@@ -201,7 +201,7 @@ Gasoline is a useful anchor because it carries chemical, not delivered, energy: 
 
 ## Clock time and resources {#sec:res_clock}
 
-The session took **73.3 minutes** of wall-clock. At the default threshold 42.7 minutes (58%) were agent-active; the active fraction is 46% at the 60 s threshold and 68% at 300 s. Central energy over active time implies a mean power of 435 W, a model-implied figure.
+The session took **136.2 minutes** of wall-clock. At the default threshold 43.7 minutes (32%) were agent-active; the active fraction is 26% at the 60 s threshold and 42% at 300 s. Central energy over active time implies a mean power of 448 W, a model-implied figure.
 
 ![Creation on the clock. Top: steps on UTC clock time coloured by kind, one tick per model request, with wall-clock, active share and request count. Bottom: cumulative central energy with the assumed band.](../figures/timeline.png){#fig:timeline width=100%}
 
@@ -222,47 +222,47 @@ The session took **73.3 minutes** of wall-clock. At the default threshold 42.7 m
 | 13-trim-ci-docs-and-final-refresh | ops | 2.2 | 1.9 | 86% | 8 |
 | 14-visuals-authorship-cleanup | manuscript | 8.8 | 8.3 | 94% | 25 |
 | 15-clock-time-and-information-methods | software | 5.8 | 4.2 | 73% | 13 |
-| 16-manuscript-final-render | manuscript | 30.4 | 10.9 | 36% | 47 |
+| 16-manuscript-final-render | manuscript | 93.3 | 11.9 | 13% | 59 |
 
 : Clock time per step. Active time uses the default idle threshold; the remainder of each step is unobserved or waiting.
 
 | kind | wall min | active min | central kJ | share of kJ |
 |--------------|---------:|-----------:|------------:|------------:|
 | planning | 4.0 | 2.2 | 72 | 6% |
-| software | 16.3 | 12.9 | 441 | 40% |
+| software | 16.3 | 12.9 | 441 | 38% |
 | ops | 9.6 | 5.8 | 161 | 14% |
-| manuscript | 43.4 | 21.8 | 440 | 39% |
+| manuscript | 106.3 | 22.8 | 500 | 43% |
 
 : Resources by kind of work.
 
 ![Resources by kind of work: wall-clock and active minutes, central energy, and model-implied mean power.](../figures/resources.png){#fig:resources width=100%}
 
-**Cost of a manuscript.** Steps tagged manuscript took 43.4 minutes and 440 kJ (39% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 3,089 words of prose, so the whole project cost 361 kJ and 23.7 minutes per thousand words, or 15,167 tokens per word.
+**Cost of a manuscript.** Steps tagged manuscript took 106.3 minutes and 500 kJ (43% of the total). That is a lower bound for producing the manuscript, since it depends on the software, analysis and operations around it; the whole-project figures are the upper bound. The numbered sections hold 3,089 words of prose, so the whole project cost 380 kJ and 44.1 minutes per thousand words, or 16,066 tokens per word.
 
 ## Information {#sec:res_info}
 
-Binning the Monte-Carlo draws gives the posterior in the posterior figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.306 for 100 kJ to 1 MJ and 0.694 above 1 MJ. Entropy falls from 2.00 to 0.89 bits, a gain of **1.11 bits**. This gives **1,002,612 J per bit** (band 113,258 to 9,691,799), about 3.49e+26 times the Landauer floor.
+Binning the Monte-Carlo draws gives the posterior in the posterior figure: 0.000 below 10 kJ, 0.000 for 10 to 100 kJ, 0.287 for 100 kJ to 1 MJ and 0.713 above 1 MJ. Entropy falls from 2.00 to 0.86 bits, a gain of **1.14 bits**. This gives **1,035,057 J per bit** (band 116,804 to 10,017,954), about 3.61e+26 times the Landauer floor.
 
 ![Left: Monte-Carlo distribution of total energy with decade edges, median and 95% interval. Right: prior and posterior belief over the energy decade.](../figures/posterior.png){#fig:posterior width=100%}
 
-A secondary question asks whether output tokens account for more than half of the joules. Given the bands the probability is 0.37: cache reads are so numerous that the answer depends on the ratio of cache-read to output coefficients, which the assumed bands do not pin down. Only measurement narrows it, as described in the local-LLM calibration section.
+A secondary question asks whether output tokens account for more than half of the joules. Given the bands the probability is 0.36: cache reads are so numerous that the answer depends on the ratio of cache-read to output coefficients, which the assumed bands do not pin down. Only measurement narrows it, as described in the local-LLM calibration section.
 
 ## What the work is worth in bits {#sec:res_worth}
 
 | id | question | basis | bins | bits |
 |-----|--------------------------------------|------------------------|------:|-------:|
-| Q1 | Total energy decade (J) | assumption-conditional | 4 | 1.11 |
+| Q1 | Total energy decade (J) | assumption-conditional | 4 | 1.14 |
 | Q2 | Cache-read share of tokens | measured | 4 | 2.00 |
 | Q3 | Session wall-clock | measured | 4 | 2.00 |
-| Q4 | Agent-active fraction of wall-clock | assumption-conditional | 4 | 1.08 |
+| Q4 | Agent-active fraction of wall-clock | assumption-conditional | 4 | 2.00 |
 
 : Questions scored in bits. Measured questions use the log score; conditional ones use entropy reduction.
 
 ![Bits per question against each question's ceiling. Measured and assumption-conditional bits are separate classes.](../figures/portfolio.png){#fig:portfolio width=90%}
 
-The nominal total is 6.2 bits, 4.0 measured and 2.2 conditional, an upper bound. Against it the session cost 179,873 J per nominal bit, or 5.6 bits per megajoule, 0.08 bits per minute and 2.0 bits per thousand words. These rates compare designs of the same ledger, not research projects: the measured questions are near the ceiling by construction, so the informative number is the one about the physical quantity, 1.11 bits about energy.
+The nominal total is 7.1 bits, 4.0 measured and 3.1 conditional, an upper bound. Against it the session cost 164,608 J per nominal bit, or 6.1 bits per megajoule, 0.05 bits per minute and 2.3 bits per thousand words. These rates compare designs of the same ledger, not research projects: the measured questions are near the ceiling by construction, so the informative number is the one about the physical quantity, 1.14 bits about energy.
 
-**Which measurement is worth most.** Learning `sonnet/cache_read` exactly adds an expected 0.27 bits about the energy decade, `sonnet/output` adds 0.15, and all other coefficients together 0.01. A local calibration should therefore target those two coefficients first.
+**Which measurement is worth most.** Learning `sonnet/cache_read` exactly adds an expected 0.26 bits about the energy decade, `sonnet/output` adds 0.14, and all other coefficients together 0.01. A local calibration should therefore target those two coefficients first.
 
 ![Expected bits added by learning each coefficient exactly.](../figures/voi.png){#fig:voi width=75%}
 
@@ -271,7 +271,7 @@ The nominal total is 6.2 bits, 4.0 measured and 2.2 conditional, an upper bound.
 The posterior mass is a statement about our *assumptions*. Narrowing the coefficient bands, not collecting more tokens, is what would add bits. The ledger therefore reports a large joules-per-bit figure without apology: energy was spent and the declared model leaves part of the decade question open.
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-3-end-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-3-end-->
 ```
 
 
@@ -281,7 +281,7 @@ The posterior mass is a statement about our *assumptions*. Narrowing the coeffic
 
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-4-start-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-4-start-->
 ```
 
 # Local-LLM calibration protocol {#sec:local}
@@ -305,7 +305,7 @@ The tests run a real loopback server speaking the Ollama protocol whose work tak
 Even a good local measurement bounds hosted energy only through assumptions about parameter count, batching, quantisation and hardware. We therefore treat local calibration as (i) exact for the local model on that machine, (ii) informative about the *shape* (decode over prefill, cache-read over prefill), and (iii) an anchor for hosted models only with a declared scale band.
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-4-end-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-4-end-->
 ```
 
 
@@ -315,7 +315,7 @@ Even a good local measurement bounds hosted energy only through assumptions abou
 
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-5-start-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-5-start-->
 ```
 
 # Limitations and threats to validity {#sec:limits}
@@ -334,7 +334,7 @@ Even a good local measurement bounds hosted energy only through assumptions abou
 - **Clock times.** Timestamps come from request records; tool run time between requests is inferred from gaps, not measured.
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-5-end-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-5-end-->
 ```
 
 
@@ -344,7 +344,7 @@ Even a good local measurement bounds hosted energy only through assumptions abou
 
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-6-start-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-6-start-->
 ```
 
 # Reproducibility {#sec:reproducibility}
@@ -360,7 +360,7 @@ uv run python scripts/pipeline/stage_03_render.py --project active/energy_ledger
 To refresh the creation data from a Claude Code session, run `python -m energy_ledger export-usage --transcripts <session dir> --out data/creation_usage.json` and update the step windows; `scripts/refresh_creation_data.py --transcripts <dir> --new-step NAME --kind KIND` does both and keeps clock times current. Raw transcripts contain prompts and must not be committed.
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-6-end-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-6-end-->
 ```
 
 
@@ -370,7 +370,7 @@ To refresh the creation data from a Claude Code session, run `python -m energy_l
 
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-7-start-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-7-start-->
 ```
 
 # References {#sec:references}
@@ -379,5 +379,5 @@ To refresh the creation data from a Claude Code session, run `python -m energy_l
 :::
 
 ```{=html}
-<!--template-web-source-7a45ce627a7a30837b762a483c4283359abab9fbbc12d3e8d787ad92c31ac2eb-7-end-->
+<!--template-web-source-f791427da67d76ff6c7cdb761fff8982fb7308ac94cd5754bdd7744f107d4b1e-7-end-->
 ```

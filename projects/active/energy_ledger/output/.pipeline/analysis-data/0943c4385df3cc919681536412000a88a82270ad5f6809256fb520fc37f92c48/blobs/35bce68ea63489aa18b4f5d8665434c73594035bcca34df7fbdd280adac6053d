@@ -1,2 +1,0 @@
-# energy_ledger is project-local: it imports nothing from infrastructure/ in src/.
-allow_infrastructure_imports: []

@@ -317,43 +317,43 @@
     },
     {
       "name": "16-manuscript-final-render",
-      "seconds": 1822.9390001296997,
-      "requests": 47,
+      "seconds": 5599.348999977112,
+      "requests": 59,
       "tokens": {
         "claude-sonnet-5-5": {
-          "input": 98,
-          "cache_write": 60851,
-          "cache_read": 9119100,
-          "output": 31289,
-          "thinking": 4340
+          "input": 125,
+          "cache_write": 80690,
+          "cache_read": 11865888,
+          "output": 41769,
+          "thinking": 7130
         }
       },
       "joules": {
-        "low": 21026.818999999996,
-        "central": 191836.68,
-        "high": 1928623.5000000002
+        "low": 27725.211799999997,
+        "central": 252334.056,
+        "high": 2527640.6999999993
       },
       "local_joules": 0.0,
-      "bits_gained": 1.1118526678575782
+      "bits_gained": 1.1354483585604032
     }
   ],
   "total": {
     "name": "TOTAL",
-    "seconds": 4395.903000116348,
-    "requests": 201,
+    "seconds": 8172.31299996376,
+    "requests": 213,
     "tokens": {
       "claude-sonnet-5-5": {
-        "input": 409,
-        "cache_write": 465286,
-        "cache_read": 46173698,
-        "output": 210037,
-        "thinking": 55459
+        "input": 436,
+        "cache_write": 485125,
+        "cache_read": 48920486,
+        "output": 220517,
+        "thinking": 58249
       }
     },
     "joules": {
-      "low": 125225.9228,
-      "central": 1114056.576,
-      "high": 10775152.200000001
+      "low": 131924.3156,
+      "central": 1174553.952,
+      "high": 11374169.4
     },
     "local_joules": 700.35,
     "bits_gained": null
@@ -373,13 +373,13 @@
     },
     "text": "What was the total energy (J) of the agentic work that created this repository?"
   },
-  "bits_entropy": 1.1118526678575782,
+  "bits_entropy": 1.1354483585604032,
   "bits_log_score": null,
   "joules_per_bit": {
-    "low": 113258.05697138501,
-    "central": 1002612.0890171699,
-    "high": 9691798.977974232,
-    "x_landauer_central": 3.492230800539927e+26
+    "low": 116803.78469008522,
+    "central": 1035057.4670697183,
+    "high": 10017954.285848645,
+    "x_landauer_central": 3.60524235287553e+26
   },
   "landauer_j_per_bit": 2.870978885078724e-21,
   "unknown_models": [],

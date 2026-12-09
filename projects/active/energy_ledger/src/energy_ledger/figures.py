@@ -343,10 +343,11 @@ def cover_figure(r: CreationResult, out: Path, meta: dict[str, str]) -> Path:
     fig.add_artist(plt.Rectangle((0, 0.70), 1, 0.30, transform=fig.transFigure, color="#0F2A43", zorder=0))
     fig.text(0.05, 0.925, meta["title"], color="white", fontsize=20, fontweight="bold", va="center")
     fig.text(0.05, 0.855, meta["subtitle"], color="#CFE3F5", fontsize=9.5, va="center", wrap=True)
-    fig.text(0.05, 0.775, meta["author"], color="white", fontsize=12.5, fontweight="bold", va="center")
+    fig.text(0.05, 0.79, meta["author"], color="white", fontsize=12.5, fontweight="bold", va="center")
+    fig.text(0.05, 0.757, meta["affiliation"], color="#CFE3F5", fontsize=8.5, va="center")
     fig.text(
         0.05,
-        0.735,
+        0.727,
         f"v{meta['version']}  ·  {meta['date']}  ·  {meta['license']}  ·  {meta['repo']}",
         color="#CFE3F5",
         fontsize=8.5,

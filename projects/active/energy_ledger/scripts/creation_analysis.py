@@ -144,6 +144,7 @@ def main() -> int:
         "title": cfg["paper"]["title"],
         "subtitle": cfg["paper"]["subtitle"],
         "author": cfg["authors"][0]["name"],
+        "affiliation": f"{cfg['authors'][0]['affiliation']}  ·  ORCID {cfg['authors'][0]['orcid']}",
         "version": cfg["paper"]["version"],
         "date": cfg["paper"]["date"],
         "license": cfg["metadata"]["license"],

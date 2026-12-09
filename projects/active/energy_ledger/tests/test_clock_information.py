@@ -93,6 +93,7 @@ def test_cover_figure_and_zenodo_metadata(result, tmp_path: Path) -> None:
         "title": "T",
         "subtitle": "S",
         "author": "Daniel Friedman",
+        "affiliation": "Active Inference Institute",
         "version": "0.1.0",
         "date": "2026-12-09",
         "license": "Apache-2.0",
