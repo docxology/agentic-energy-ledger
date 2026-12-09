@@ -1,0 +1,13 @@
+{
+  "question": "Is the energy of this build session (the agentic work that created this ledger) dominated (>50% of joules) by output tokens rather than by input/cache tokens?",
+  "t0": 1796841840.0,
+  "analysis_step": "06-docs-and-publish",
+  "steps": [
+    {"name": "01-explore-template", "start": 1796841840.0, "end": 1796841900.0},
+    {"name": "02-create-private-repo", "start": 1796841900.0, "end": 1796841925.0},
+    {"name": "03-implement-ledger-core", "start": 1796841925.0, "end": 1796842040.0},
+    {"name": "04-tests-lint-typecheck", "start": 1796842040.0, "end": 1796842090.0},
+    {"name": "05-cli-usage-export-orchestrator", "start": 1796842090.0, "end": 1796842130.0},
+    {"name": "06-docs-and-publish", "start": 1796842130.0, "end": 1796842230.0}
+  ]
+}

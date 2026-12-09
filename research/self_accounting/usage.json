@@ -1,0 +1,370 @@
+[
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreRVTzJhcsKknBDx1t9",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796841855.728,
+  "usage": {
+   "cache_read": 56598,
+   "cache_write": 58538,
+   "input": 2,
+   "output": 573,
+   "thinking": 296
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreRuvuQ6azRDeYFL8zw",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796841879.17,
+  "usage": {
+   "cache_read": 115136,
+   "cache_write": 4950,
+   "input": 2,
+   "output": 2580,
+   "thinking": 2378
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreTm2BJ8fhLgimGSzzb",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796841885.126,
+  "usage": {
+   "cache_read": 120086,
+   "cache_write": 3584,
+   "input": 2,
+   "output": 479,
+   "thinking": 178
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreU7MYe8xfmdnuFtaBb",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796841912.357,
+  "usage": {
+   "cache_read": 123670,
+   "cache_write": 1785,
+   "input": 2,
+   "output": 3034,
+   "thinking": 2845
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreW2MDzyY53Y2rdwrJZ",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796841916.145,
+  "usage": {
+   "cache_read": 125455,
+   "cache_write": 4671,
+   "input": 2,
+   "output": 569,
+   "thinking": 189
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreX5xHx9XrLEpiRv1rx",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796841930.213,
+  "usage": {
+   "cache_read": 130126,
+   "cache_write": 2939,
+   "input": 2,
+   "output": 3412,
+   "thinking": 102
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreYbjU1mUrgBLXYrcuA",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796841950.506,
+  "usage": {
+   "cache_read": 133065,
+   "cache_write": 3566,
+   "input": 1,
+   "output": 4133,
+   "thinking": 71
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreaKMHH3v8GEh9YCLEg",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796841974.033,
+  "usage": {
+   "cache_read": 136631,
+   "cache_write": 4155,
+   "input": 2,
+   "output": 4458,
+   "thinking": 173
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011Chrec8qZrSRaM2dqtXnyi",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842000.242,
+  "usage": {
+   "cache_read": 140786,
+   "cache_write": 4482,
+   "input": 2,
+   "output": 2904,
+   "thinking": 321
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChredQBaQm69J5dcxfPLJ",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842015.874,
+  "usage": {
+   "cache_read": 145268,
+   "cache_write": 3063,
+   "input": 2,
+   "output": 4535,
+   "thinking": 178
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChrefWSfuY93NCDdmTJgV",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842046.219,
+  "usage": {
+   "cache_read": 148331,
+   "cache_write": 4809,
+   "input": 2,
+   "output": 665,
+   "thinking": 347
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChregX2fZPvF6VRbDnTPS",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842057.076,
+  "usage": {
+   "cache_read": 153140,
+   "cache_write": 1678,
+   "input": 2,
+   "output": 779,
+   "thinking": 0
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011Chreh8MgjH4nbD7uR7e78",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842066.576,
+  "usage": {
+   "cache_read": 154818,
+   "cache_write": 1603,
+   "input": 2,
+   "output": 955,
+   "thinking": 83
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChrehoZcURnWbHYrpHZz9",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842075.451,
+  "usage": {
+   "cache_read": 156421,
+   "cache_write": 1178,
+   "input": 2,
+   "output": 403,
+   "thinking": 125
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011Chrei7WNHaLBo98sXPmXM",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842095.225,
+  "usage": {
+   "cache_read": 157599,
+   "cache_write": 920,
+   "input": 2,
+   "output": 5593,
+   "thinking": 2024
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChrekwjadkWMtRPgM24Wb",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842117.666,
+  "usage": {
+   "cache_read": 158519,
+   "cache_write": 6167,
+   "input": 1,
+   "output": 154,
+   "thinking": 52
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011Chrem7e8se2eYGxEWvkKc",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842121.284,
+  "usage": {
+   "cache_read": 164686,
+   "cache_write": 401,
+   "input": 2,
+   "output": 455,
+   "thinking": 0
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChremaxCNBYn11U4vt6NA",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842127.601,
+  "usage": {
+   "cache_read": 165087,
+   "cache_write": 737,
+   "input": 2,
+   "output": 3989,
+   "thinking": 158
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreoWvR9MEFtsPmDuJnd",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842153.14,
+  "usage": {
+   "cache_read": 165824,
+   "cache_write": 4013,
+   "input": 2,
+   "output": 233,
+   "thinking": 142
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreomAurtiUp63hoBUAN",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842156.203,
+  "usage": {
+   "cache_read": 169837,
+   "cache_write": 421,
+   "input": 2,
+   "output": 206,
+   "thinking": 0
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChrepX67TKs4MvP88BTgp",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842168.687,
+  "usage": {
+   "cache_read": 170258,
+   "cache_write": 512,
+   "input": 2,
+   "output": 844,
+   "thinking": 351
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011ChreqAvCHaC7kwraKTvsK",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842176.388,
+  "usage": {
+   "cache_read": 170770,
+   "cache_write": 901,
+   "input": 2,
+   "output": 349,
+   "thinking": 231
+  }
+ },
+ {
+  "advisor_model": "claude-opus-5-5",
+  "effort": "medium",
+  "message_id": "msg_011Chrerc3peiayyzQ43dh7A",
+  "model": "claude-sonnet-5-5",
+  "session_id": "05e03e3a-5678-5127-aec2-5f9951296918",
+  "sidechain": false,
+  "timestamp": 1796842195.337,
+  "usage": {
+   "cache_read": 171671,
+   "cache_write": 473,
+   "input": 2,
+   "output": 513,
+   "thinking": 118
+  }
+ }
+]
