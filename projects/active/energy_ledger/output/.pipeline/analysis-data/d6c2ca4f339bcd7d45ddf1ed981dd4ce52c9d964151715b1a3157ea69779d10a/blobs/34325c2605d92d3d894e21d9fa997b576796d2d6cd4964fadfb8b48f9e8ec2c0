@@ -1,0 +1,15 @@
+claims:
+  - claim_id: reference-temperature-kelvin
+    kind: number
+    value: 300
+    source: projects/active/energy_ledger/src/energy_ledger/energy.py EnergyModel default temperature_k (300.0)
+    source_tier: project_source
+    freshness: active
+    artifact_path: projects/active/energy_ledger/src/energy_ledger/energy.py
+  - claim_id: confidence-interval-level-percent
+    kind: number
+    value: 95
+    source: projects/active/energy_ledger/src/energy_ledger/calibration.py percentile bounds 2.5 and 97.5; creation.py percentiles
+    source_tier: project_source
+    freshness: active
+    artifact_path: projects/active/energy_ledger/src/energy_ledger/calibration.py

@@ -1,0 +1,68 @@
+@article{landauer1961irreversibility,
+  title={Irreversibility and Heat Generation in the Computing Process},
+  author={Landauer, Rolf},
+  journal={IBM Journal of Research and Development},
+  volume={5}, number={3}, pages={183--191}, year={1961},
+  doi={10.1147/rd.53.0183}
+}
+
+@article{berut2012experimental,
+  title={Experimental verification of {Landauer's} principle linking information and thermodynamics},
+  author={B{\'e}rut, Antoine and Arakelyan, Artak and Petrosyan, Artyom and Ciliberto, Sergio and Dillenschneider, Rapha{\"e}l and Lutz, Eric},
+  journal={Nature}, volume={483}, pages={187--189}, year={2012},
+  doi={10.1038/nature10872}
+}
+
+@article{shannon1948mathematical,
+  title={A Mathematical Theory of Communication},
+  author={Shannon, Claude E.},
+  journal={Bell System Technical Journal}, volume={27}, number={3}, pages={379--423}, year={1948},
+  doi={10.1002/j.1538-7305.1948.tb01338.x}
+}
+
+@article{good1952rational,
+  title={Rational Decisions},
+  author={Good, I. J.},
+  journal={Journal of the Royal Statistical Society: Series B}, volume={14}, number={1}, pages={107--114}, year={1952},
+  doi={10.1111/j.2517-6161.1952.tb00104.x}
+}
+
+@article{gneiting2007strictly,
+  title={Strictly Proper Scoring Rules, Prediction, and Estimation},
+  author={Gneiting, Tilmann and Raftery, Adrian E.},
+  journal={Journal of the American Statistical Association}, volume={102}, number={477}, pages={359--378}, year={2007},
+  doi={10.1198/016214506000001437}
+}
+
+@inproceedings{strubell2019energy,
+  title={Energy and Policy Considerations for Deep Learning in {NLP}},
+  author={Strubell, Emma and Ganesh, Ananya and McCallum, Andrew},
+  booktitle={Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics}, pages={3645--3650}, year={2019},
+  doi={10.18653/v1/P19-1355}
+}
+
+@article{patterson2021carbon,
+  title={Carbon Emissions and Large Neural Network Training},
+  author={Patterson, David and Gonzalez, Joseph and Le, Quoc and Liang, Chen and Munguia, Lluis-Miquel and Rothchild, Daniel and So, David and Texier, Maud and Dean, Jeff},
+  journal={arXiv preprint arXiv:2104.10350}, year={2021}
+}
+
+@article{luccioni2023estimating,
+  title={Estimating the Carbon Footprint of {BLOOM}, a 176{B} Parameter Language Model},
+  author={Luccioni, Alexandra Sasha and Viguier, Sylvain and Ligozat, Anne-Laure},
+  journal={Journal of Machine Learning Research}, volume={24}, number={253}, pages={1--15}, year={2023}
+}
+
+@misc{ollama_api,
+  title={Ollama {API} documentation},
+  author={{Ollama contributors}},
+  howpublished={\url{https://github.com/ollama/ollama/blob/main/docs/api.md}},
+  note={Accessed 2026-12-09}
+}
+
+@misc{friedman2026template,
+  title={A template/ approach to Reproducible Generative Research: Architecture and Ergonomics from Configuration through Publication},
+  author={Friedman, Daniel Ari},
+  year={2026}, doi={10.5281/zenodo.19139090},
+  howpublished={\url{https://doi.org/10.5281/zenodo.19139090}}
+}

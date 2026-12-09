@@ -139,6 +139,9 @@ projects/*
 # it so ONLY the canonical exemplars below are ever tracked. Anything else
 # dropped into projects/templates/ stays ignored (fail-closed).
 !projects/templates/
+# energy_ledger is this standalone repo's own project (private repository; see STANDALONE.md).
+!projects/active/
+!projects/active/energy_ledger/
 projects/templates/*
 !projects/templates/AGENTS.md
 !projects/templates/DESIGN.md

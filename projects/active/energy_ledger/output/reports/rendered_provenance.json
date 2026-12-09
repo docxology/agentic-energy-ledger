@@ -1,0 +1,95 @@
+{
+  "consumed_manuscript": [
+    {
+      "rendered_path": "output/manuscript/00_abstract.md",
+      "rendered_sha256": "943e7babf04ca5f31fb1404c632610b79719759fd09f441cc64ae222450a73b3",
+      "source_path": "manuscript/00_abstract.md",
+      "source_sha256": "672f2f533e05875bf7a6fa251855edb397196f11fb162f0f97a70180aa41087c"
+    },
+    {
+      "rendered_path": "output/manuscript/01_introduction.md",
+      "rendered_sha256": "70dfe53e5605c3a3cb9c35a42ffd946ea078b3300612367909bf510b8caa0f4c",
+      "source_path": "manuscript/01_introduction.md",
+      "source_sha256": "70dfe53e5605c3a3cb9c35a42ffd946ea078b3300612367909bf510b8caa0f4c"
+    },
+    {
+      "rendered_path": "output/manuscript/02_methodology.md",
+      "rendered_sha256": "9d9ea8c132f7f03c8426d2768fd62a0e0ff558ef33883b4991670d6c0652fd5f",
+      "source_path": "manuscript/02_methodology.md",
+      "source_sha256": "8c468ea699fbdc5512e5fab5e378dcb918678c05ad8b6c67cfea826739a51d99"
+    },
+    {
+      "rendered_path": "output/manuscript/03_results.md",
+      "rendered_sha256": "8f47326fb39e9e1376c116165c0eff75f53a91cacec15636d3337709b5b728e8",
+      "source_path": "manuscript/03_results.md",
+      "source_sha256": "e3a60478e02c987e43bf7155380d903b70aaf5cb9b6de5f5b16dbacdc61c91ca"
+    },
+    {
+      "rendered_path": "output/manuscript/04_local_llm_calibration.md",
+      "rendered_sha256": "45680999368a90a3fea4fa2fb2fd200dd8a35b6c26aad0be006c48d5f812f6bd",
+      "source_path": "manuscript/04_local_llm_calibration.md",
+      "source_sha256": "45680999368a90a3fea4fa2fb2fd200dd8a35b6c26aad0be006c48d5f812f6bd"
+    },
+    {
+      "rendered_path": "output/manuscript/05_limitations.md",
+      "rendered_sha256": "1e6f5cefcabc1cfd0be70dcc83d2285fb4c3233d3d5d6bc42f2aaf657689099d",
+      "source_path": "manuscript/05_limitations.md",
+      "source_sha256": "1e6f5cefcabc1cfd0be70dcc83d2285fb4c3233d3d5d6bc42f2aaf657689099d"
+    },
+    {
+      "rendered_path": "output/manuscript/06_reproducibility.md",
+      "rendered_sha256": "f9ee42115d6a89bb2dcbb5d21ae1e3b40904dca3d97dff73cd537984dc73e2a2",
+      "source_path": "manuscript/06_reproducibility.md",
+      "source_sha256": "0be17628c1f2c5552c8ca83270dd93e4a48de33aa05e3282c16e7618aa7bbf28"
+    },
+    {
+      "rendered_path": "output/manuscript/99_references.md",
+      "rendered_sha256": "d11364d1dc9503410c12cdc09622737157b12a9392ff41b649aaa2783d7da00b",
+      "source_path": "manuscript/99_references.md",
+      "source_sha256": "d11364d1dc9503410c12cdc09622737157b12a9392ff41b649aaa2783d7da00b"
+    }
+  ],
+  "evidence_files": {
+    "artifact_manifest": {
+      "path": "output/reports/artifact_manifest.json",
+      "sha256": "34c12fc23ebd5fb85554246e4a926fdd773f5a0863930afa8e6de531008aac76",
+      "size_bytes": 9883
+    },
+    "combined_manuscript": {
+      "path": "output/web/_combined_manuscript.md",
+      "sha256": "ff42681f6451a0feb832e75da27dd70f72ff0852cf3cb9187a97b27d897845fd",
+      "size_bytes": 16894
+    },
+    "composition_manifest": {
+      "path": "output/reports/manuscript_composition.json",
+      "sha256": "621df3aa3095a79063256456b5c48355bc5fb559f1809da5dca61d446d588422",
+      "size_bytes": 2133
+    },
+    "validation_report": {
+      "path": "output/reports/validation_report.json",
+      "sha256": "1bcd477f51a6c77412774651cf93ab68fa26cf3618931324e9c47558c5b8461a",
+      "size_bytes": 10585
+    }
+  },
+  "evidence_mode": "validated-co-snapshot-fingerprint-bridge",
+  "fingerprints": {
+    "config": {
+      "file_count": 14,
+      "sha256": "56f6d02d3ed6af002c91b82a3193eb4e1ffc012d28cd699deb77ce693ce00fcb"
+    },
+    "output": {
+      "file_count": 33,
+      "sha256": "0e1e3f01f9d77e8ee9530859d5b3c596b084f401b140730ccbccb01adaf3a640"
+    },
+    "source": {
+      "file_count": 36,
+      "sha256": "881316fcfec30d944a818dac8be06e5c31efc88bcc231d043217ee5f70d3caf8"
+    },
+    "stage": {
+      "file_count": 1665,
+      "sha256": "92c32e77ab6d0633380a44a19b4b397064785f81c1aed741abe3f0521329686f"
+    }
+  },
+  "project": "active/energy_ledger",
+  "schema_version": "template-rendered-provenance-v2"
+}

@@ -1,0 +1,15 @@
+claims:
+  - claim_id: landauer-300k
+    kind: number
+    value: 2.87e-21
+    source: k_B*T*ln2 at T=300 K, energy_ledger/energy.py landauer_joules_per_bit
+    source_tier: project_source
+    freshness: active
+    artifact_path: src/energy_ledger/energy.py
+  - claim_id: creation-bits-gained
+    kind: number
+    value: "generated"
+    source: output/data/creation_posterior.json bits_gained
+    source_tier: generated_metric
+    freshness: active
+    artifact_path: output/data/creation_posterior.json
