@@ -1,5 +1,7 @@
 # An Agentic Energy and Information Ledger
 
+See the [documentation index](docs/README.md) for the interface reference and technical companion.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024886.svg)](https://doi.org/10.5281/zenodo.25024886)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
