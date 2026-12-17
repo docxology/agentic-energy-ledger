@@ -1,0 +1,23 @@
+paper:
+  title: "A technical companion to the Agentic Energy and Information Ledger"
+  subtitle: "Recording usage, assumptions, and research-step evidence"
+
+authors:
+  - name: "Daniel Friedman"
+
+publication:
+  repository_url: "https://github.com/docxology/agentic-energy-ledger"
+  release_status: "unreleased"
+
+metadata:
+  language: "en"
+
+manuscript_dir: "docs/manuscript"
+
+render:
+  formats:
+    pdf: true
+    html: false
+    slides: false
+    docx: false
+    epub: false
