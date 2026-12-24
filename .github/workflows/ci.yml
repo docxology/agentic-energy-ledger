@@ -21,7 +21,11 @@ jobs:
       - name: Analysis (regenerates figures, variables, ledger)
         run: uv run python scripts/pipeline/stage_02_analysis.py --project active/energy_ledger
       - name: Analysis matches committed outputs
-        # Fail if committed analysis artifacts drift from a fresh regeneration.
-        run: git diff --exit-code -- projects/active/energy_ledger/output projects/active/energy_ledger/manuscript
+        # PNG figures rasterize differently across platforms, so compare the deterministic text artifacts.
+        run: >-
+          git diff --exit-code --
+          projects/active/energy_ledger/output/data
+          projects/active/energy_ledger/output/manuscript
+          projects/active/energy_ledger/output/figures/figure_registry.json
 # Rendering/validation (stage_03/04) additionally needs pandoc, xelatex and pandoc-crossref; run locally or add a job
 # that installs them from sources you trust.

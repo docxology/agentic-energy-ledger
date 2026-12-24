@@ -80,7 +80,7 @@ uv run python scripts/pipeline/stage_03_render.py --project active/energy_ledger
 uv run python scripts/pipeline/stage_04_validate.py --project active/energy_ledger
 ```
 
-Stage 02 regenerates the ledger, reports, figures and manuscript variables from the frozen data. Stage 03 renders the PDF and HTML. Stage 04 verifies the outputs and the rendered-provenance receipt. CI runs Stage 02 and fails if regenerating any tracked output or resolved manuscript file changes it, so committed results cannot silently go stale.
+Stage 02 regenerates the ledger, reports, figures and manuscript variables from the frozen data. Stage 03 renders the PDF and HTML. Stage 04 verifies the outputs and the rendered-provenance receipt. CI runs Stage 02 and fails if regenerating the deterministic text outputs (reports, ledger, variables, resolved manuscript, figure registry) changes them, so committed results cannot silently go stale; PNG figures are excluded because matplotlib rasterizes differently across platforms.
 
 ## Local calibration
 
