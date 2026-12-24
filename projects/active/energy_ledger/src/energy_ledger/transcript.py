@@ -9,7 +9,7 @@ request). Sub-agent transcripts are included when passed as extra paths.
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import datetime
 from pathlib import Path
 
@@ -59,12 +59,16 @@ def parse_transcript(paths: Iterable[Path | str]) -> list[UsageRecord]:
                 if not isinstance(msg, dict):
                     continue
                 usage = msg.get("usage")
-                if d.get("type") != "assistant" or not isinstance(usage, dict) or not msg.get("id"):
+                if d.get("type") != "assistant" or not isinstance(usage, dict):
+                    continue
+                message_id = msg.get("id")
+                timestamp = d.get("timestamp")
+                if not isinstance(message_id, str) or not message_id or not isinstance(timestamp, str):
                     continue
                 rec = UsageRecord(
-                    message_id=msg["id"],
+                    message_id=message_id,
                     model=msg.get("model") or d.get("requestedModel") or "unknown",
-                    timestamp=_ts(d["timestamp"]),
+                    timestamp=_ts(timestamp),
                     usage=_usage(usage),
                     session_id=d.get("sessionId", ""),
                     sidechain=bool(d.get("isSidechain")),
@@ -101,4 +105,38 @@ def usage_to_json(records: list[UsageRecord]) -> str:
 
 
 def usage_from_json(text: str) -> list[UsageRecord]:
-    return [UsageRecord(**{**d, "usage": TokenUsage(**d["usage"])}) for d in json.loads(text)]
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"usage JSON is not valid: {exc}") from exc
+    if not isinstance(payload, list):
+        raise ValueError("usage JSON must be a list of records")
+    record_fields = set(UsageRecord.__dataclass_fields__)
+    token_fields = set(TokenUsage.__dataclass_fields__)
+    records: list[UsageRecord] = []
+    for i, d in enumerate(payload):
+        if not isinstance(d, Mapping):
+            raise ValueError(f"usage record {i} must be a mapping")
+        unknown = set(d) - record_fields
+        if unknown:
+            raise ValueError(f"usage record {i} has unknown fields: {sorted(unknown)}")
+        missing = {"message_id", "model", "timestamp", "usage"} - set(d)
+        if missing:
+            raise ValueError(f"usage record {i} is missing required fields: {sorted(missing)}")
+        usage = d["usage"]
+        if not isinstance(usage, Mapping):
+            raise ValueError(f"usage record {i} must have a mapping 'usage'")
+        unknown_usage = set(usage) - token_fields
+        if unknown_usage:
+            raise ValueError(f"usage record {i} has unknown usage fields: {sorted(unknown_usage)}")
+        for k, v in usage.items():
+            if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+                raise ValueError(f"usage record {i} field {k!r} must be a non-negative integer")
+        if not isinstance(d["message_id"], str):
+            raise ValueError(f"usage record {i} 'message_id' must be a string")
+        if not isinstance(d["model"], str):
+            raise ValueError(f"usage record {i} 'model' must be a string")
+        if isinstance(d["timestamp"], bool) or not isinstance(d["timestamp"], int | float):
+            raise ValueError(f"usage record {i} 'timestamp' must be a number")
+        records.append(UsageRecord(**{**d, "usage": TokenUsage(**usage)}))
+    return records

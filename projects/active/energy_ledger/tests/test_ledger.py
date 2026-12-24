@@ -455,3 +455,119 @@ def test_cli_run_and_error_paths(tmp_path: Path, capsys: pytest.CaptureFixture[s
         main(["--ledger", str(tmp_path / "missing.jsonl"), "report", "--energy-model", str(tmp_path / "nope.json")])
         == 1
     )
+
+
+def test_verify_reports_malformed_events_as_ledger_error(tmp_path: Path) -> None:
+    led = Ledger(tmp_path / "l.jsonl")
+    led.append("question", {"text": "q", "prior": {"a": 1.0}}, ts=1.0)
+    ev = json.loads(led.path.read_text().strip())
+    del ev["hash"]
+    led.path.write_text(json.dumps(ev) + "\n")
+    with pytest.raises(LedgerError, match="ledger event 0 is malformed"):
+        led.verify()
+    led.path.write_text("{not json}\n")
+    with pytest.raises(LedgerError, match="malformed"):
+        led.verify()
+    led.path.write_text("[1, 2]\n")
+    with pytest.raises(LedgerError, match="malformed"):
+        led.verify()
+
+
+def test_cli_verify_reports_malformed_ledger_cleanly(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from energy_ledger.cli import main
+
+    p = tmp_path / "bad.jsonl"
+    p.write_text(json.dumps({"seq": 0}) + "\n")
+    assert main(["--ledger", str(p), "verify"]) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error:") and "malformed" in err and "Traceback" not in err
+
+
+def test_parse_transcript_skips_bad_timestamp_and_message_id(tmp_path: Path) -> None:
+    f = tmp_path / "s.jsonl"
+    msg = {"id": "m1", "model": "claude-sonnet-5-5", "usage": {"input_tokens": 1, "output_tokens": 2}}
+    f.write_text(
+        "\n".join(
+            [
+                _line("ok", "claude-sonnet-5-5", T0, 1, 2),
+                json.dumps({"type": "assistant", "timestamp": None, "message": msg}),
+                json.dumps({"type": "assistant", "timestamp": 1700000000, "message": msg}),
+                json.dumps({"type": "assistant", "timestamp": "2026-01-01T00:00:00Z", "message": {**msg, "id": ["m1"]}}),
+                json.dumps({"type": "assistant", "timestamp": "2026-01-01T00:00:00Z", "message": {**msg, "id": None}}),
+            ]
+        )
+    )
+    assert [r.message_id for r in parse_transcript([f])] == ["ok"]
+
+
+def test_report_keeps_duplicate_step_names(tmp_path: Path) -> None:
+    f = tmp_path / "s.jsonl"
+    f.write_text(
+        "\n".join(
+            [
+                _line("a", "claude-sonnet-5-5", T0 + 1, 10, 100),
+                _line("b", "claude-sonnet-5-5", T0 + 12, 5, 50),
+            ]
+        )
+    )
+    led = Ledger(tmp_path / "l.jsonl")
+    led.append("step", Step("build", T0, T0 + 10, local_joules=50.0).__dict__)
+    led.append("step", Step("build", T0 + 10, T0 + 20, local_joules=80.0).__dict__)
+    rep = build_report(led, parse_transcript([f]), EnergyModel())
+    assert [(s.name, s.seconds, s.local_joules, s.requests) for s in rep.steps] == [
+        ("build", 10.0, 50.0, 1),
+        ("build", 10.0, 80.0, 1),
+    ]
+    assert rep.totals.seconds == 20.0 and rep.totals.local_joules == 130.0 and rep.totals.requests == 2
+
+
+def test_cli_malformed_inputs_are_clean_errors(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from energy_ledger.cli import main
+
+    led = str(tmp_path / "l.jsonl")
+    bad_usage = tmp_path / "u.json"
+    bad_usage.write_text(json.dumps({"a": 1}))
+    assert main(["--ledger", led, "report", "--usage-json", str(bad_usage)]) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error:") and "list" in err and "Traceback" not in err
+    assert main(["--ledger", led, "question", "--text", "q", "--hypotheses", "a,b", "--prior", '{"a":"x","b":1}']) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error:") and "Traceback" not in err
+    assert main(["--ledger", led, "run", "--name", "x", "--"]) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error:") and "command" in err and "Traceback" not in err
+
+
+def test_usage_from_json_validates_shape() -> None:
+    from energy_ledger import usage_from_json
+
+    good = {
+        "message_id": "a",
+        "model": "m",
+        "timestamp": 1.0,
+        "usage": {"input": 1, "cache_write": 0, "cache_read": 0, "output": 2, "thinking": 0},
+    }
+    assert usage_from_json(json.dumps([good]))[0].usage.total == 3
+    bad = [
+        "{",
+        json.dumps({"a": 1}),
+        json.dumps([1]),
+        json.dumps([{**good, "extra": 1}]),
+        json.dumps([{k: v for k, v in good.items() if k != "model"}]),
+        json.dumps([{**good, "usage": "bad"}]),
+        json.dumps([{**good, "usage": {**good["usage"], "bogus": 1}}]),
+        json.dumps([{**good, "usage": {**good["usage"], "input": "1"}}]),
+        json.dumps([{**good, "message_id": 5}]),
+    ]
+    for blob in bad:
+        with pytest.raises(ValueError):
+            usage_from_json(blob)
+
+
+def test_belief_rejects_non_numeric_and_non_finite_probabilities() -> None:
+    with pytest.raises(ValueError):
+        Belief.of({"a": "x", "b": 1})
+    with pytest.raises(ValueError):
+        Belief.of({"a": math.nan})
+    with pytest.raises(ValueError):
+        Belief.of([1, 2])  # type: ignore[arg-type]

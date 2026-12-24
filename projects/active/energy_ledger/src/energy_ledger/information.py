@@ -19,10 +19,19 @@ _EPS = 1e-12
 
 
 def _normalise(p: Mapping[str, float]) -> dict[str, float]:
+    if not isinstance(p, Mapping):
+        raise ValueError("belief must be a mapping of hypothesis to probability")
     if not p:
         raise ValueError("belief needs at least one hypothesis")
-    if any(v < 0 for v in p.values()):
-        raise ValueError("probabilities must be non-negative")
+    for h, v in p.items():
+        if not isinstance(h, str):
+            raise ValueError("hypothesis keys must be strings")
+        if isinstance(v, bool) or not isinstance(v, int | float):
+            raise ValueError(f"probability for {h!r} must be a number")
+        if not math.isfinite(v):
+            raise ValueError(f"probability for {h!r} must be finite")
+        if v < 0:
+            raise ValueError("probabilities must be non-negative")
     z = sum(p.values())
     if z <= 0:
         raise ValueError("probabilities must not all be zero")

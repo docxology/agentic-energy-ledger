@@ -59,12 +59,24 @@ class Ledger:
         return ev
 
     def verify(self) -> None:
-        """Raise ``LedgerError`` at the first broken link, reordered or edited event."""
+        """Raise ``LedgerError`` at the first broken, malformed or out-of-order event."""
         prev = GENESIS
-        for i, ev in enumerate(self.events()):
-            body = {k: ev[k] for k in ("seq", "ts", "kind", "data")}
-            if ev["seq"] != i or ev["prev"] != prev or ev["hash"] != _digest(prev, body):
-                raise LedgerError(f"ledger chain broken at seq {i}")
+        if not self.path.exists():
+            return
+        lines = [line for line in self.path.read_text().splitlines() if line.strip()]
+        for i, line in enumerate(lines):
+            try:
+                ev = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise LedgerError(f"ledger event {i} is malformed: {exc}") from exc
+            if not isinstance(ev, dict):
+                raise LedgerError(f"ledger event {i} is malformed: expected a JSON object")
+            try:
+                body = {k: ev[k] for k in ("seq", "ts", "kind", "data")}
+                if ev["seq"] != i or ev["prev"] != prev or ev["hash"] != _digest(prev, body):
+                    raise LedgerError(f"ledger chain broken at seq {i}")
+            except (KeyError, TypeError) as exc:
+                raise LedgerError(f"ledger event {i} is malformed: {exc}") from exc
             prev = ev["hash"]
 
     def of_kind(self, kind: str) -> list[dict[str, Any]]:
