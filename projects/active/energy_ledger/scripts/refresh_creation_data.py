@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Thin orchestrator: refresh the creation usage data from a Claude Code session so token amounts stay current.
 
-Usage: refresh_creation_data.py --transcripts DIR [--new-step NAME] [--end-now]
+Usage: refresh_creation_data.py --transcripts DIR [--new-step NAME] [--kind KIND]
 Re-exports prompt-free usage (data/creation_usage.json). With --new-step, closes the current last step at the previous
 final request and opens NAME; the last step always ends just after the final recorded request. Raw transcripts are
 never copied.

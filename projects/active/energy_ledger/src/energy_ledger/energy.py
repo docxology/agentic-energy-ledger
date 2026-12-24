@@ -90,14 +90,40 @@ class EnergyModel:
     def _defaults() -> dict[str, ModelCoefficients]:
         return {t: ModelCoefficients({c: b.scaled(k) for c, b in _BASE.items()}) for t, k in _TIER_SCALE.items()}
 
+    @staticmethod
+    def _parse_band(value: Any, label: str) -> Band:
+        if not isinstance(value, (list, tuple)) or len(value) != 3:
+            raise ValueError(f"{label}: expected a 3-element [low, central, high] band, got {value!r}")
+        if not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in value):
+            raise ValueError(f"{label}: band values must be numbers, got {value!r}")
+        try:
+            return Band(*value)
+        except ValueError as exc:
+            raise ValueError(f"{label}: {exc}") from exc
+
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> EnergyModel:
         """Build from ``{"pue": [lo,c,hi], "models": {tier: {category: [lo,c,hi]}}}``."""
-        coeffs = {
-            tier: ModelCoefficients({c: Band(*v) for c, v in cats.items() if c in TOKEN_CATEGORIES}, source="user")
-            for tier, cats in data["models"].items()
-        }
-        return cls(coeffs, Band(*data["pue"]) if "pue" in data else _DEFAULT_PUE)
+        if not isinstance(data, dict) or "models" not in data:
+            raise ValueError("energy model must be a mapping containing 'models'")
+        models = data["models"]
+        if not isinstance(models, dict) or not models:
+            raise ValueError("'models' must be a non-empty mapping of tier -> categories")
+        coeffs: dict[str, ModelCoefficients] = {}
+        for tier, cats in models.items():
+            if not isinstance(cats, dict):
+                raise ValueError(f"model tier {tier!r} must be a mapping of category -> [lo, c, hi]")
+            missing = [c for c in TOKEN_CATEGORIES if c not in cats]
+            unknown = [c for c in cats if c not in TOKEN_CATEGORIES]
+            if missing:
+                raise ValueError(f"model tier {tier!r} is missing categories: {', '.join(missing)}")
+            if unknown:
+                raise ValueError(f"model tier {tier!r} has unknown categories: {', '.join(map(str, unknown))}")
+            coeffs[tier] = ModelCoefficients(
+                {c: cls._parse_band(cats[c], f"{tier}.{c}") for c in TOKEN_CATEGORIES}, source="user"
+            )
+        pue = cls._parse_band(data["pue"], "pue") if "pue" in data else _DEFAULT_PUE
+        return cls(coeffs, pue)
 
     def coefficients_for(self, model: str) -> ModelCoefficients:
         m = model.lower()

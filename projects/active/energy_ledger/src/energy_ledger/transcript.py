@@ -22,12 +22,14 @@ def _ts(s: str) -> float:
 
 def _usage(u: dict) -> TokenUsage:
     out = u.get("output_tokens", 0) or 0
+    details = u.get("output_tokens_details")
+    thinking = (details.get("thinking_tokens", 0) or 0) if isinstance(details, dict) else 0
     return TokenUsage(
         input=u.get("input_tokens", 0) or 0,
         cache_write=u.get("cache_creation_input_tokens", 0) or 0,
         cache_read=u.get("cache_read_input_tokens", 0) or 0,
         output=out,
-        thinking=((u.get("output_tokens_details") or {}).get("thinking_tokens", 0) or 0),
+        thinking=thinking,
     )
 
 
@@ -51,14 +53,19 @@ def parse_transcript(paths: Iterable[Path | str]) -> list[UsageRecord]:
         for line in Path(path).read_text().splitlines():
             try:
                 d = json.loads(line)
-                msg = d["message"]
-                if d.get("type") != "assistant" or not msg.get("usage") or not msg.get("id"):
+                if not isinstance(d, dict):
+                    continue
+                msg = d.get("message")
+                if not isinstance(msg, dict):
+                    continue
+                usage = msg.get("usage")
+                if d.get("type") != "assistant" or not isinstance(usage, dict) or not msg.get("id"):
                     continue
                 rec = UsageRecord(
                     message_id=msg["id"],
                     model=msg.get("model") or d.get("requestedModel") or "unknown",
                     timestamp=_ts(d["timestamp"]),
-                    usage=_usage(msg["usage"]),
+                    usage=_usage(usage),
                     session_id=d.get("sessionId", ""),
                     sidechain=bool(d.get("isSidechain")),
                     advisor_model=d.get("advisorModel") or "",

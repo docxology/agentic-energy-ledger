@@ -58,6 +58,9 @@ test_credentials.yaml
 htmlcov/
 .tox/
 .cache
+
+# Ledger advisory lock files (runtime artifacts)
+*.jsonl.lock
 nosetests.xml
 coverage.xml
 coverage*.xml
