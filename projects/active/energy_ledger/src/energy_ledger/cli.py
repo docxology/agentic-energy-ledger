@@ -49,6 +49,8 @@ def _cmd_run(a: argparse.Namespace, led: Ledger) -> int:
     cmd = list(a.cmd)
     if cmd and cmd[0] == "--":
         cmd = cmd[1:]
+    if not cmd:
+        raise ValueError("run requires a command after '--'")
     step = run_step(led, a.name, cmd, a.watts_per_cpu_second)
     print(f"step {a.name}: {step.local_joules:,.1f} J local ({step.local_method}), exit {step.exit_code}")
     return step.exit_code or 0
@@ -150,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     a = build_parser().parse_args(argv)
     try:
         return int(a.fn(a, Ledger(a.ledger)))
-    except (LedgerError, ValueError, KeyError, OSError) as e:
+    except (LedgerError, ValueError, TypeError, KeyError, IndexError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
 

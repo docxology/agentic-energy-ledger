@@ -51,11 +51,12 @@ def _belief(d: dict[str, float]) -> Belief:
 def build_report(ledger: Ledger, usages: list[UsageRecord], model: EnergyModel) -> Report:
     ledger.verify()
     steps = sorted(load_steps(ledger), key=lambda s: s.start)
-    rows = {s.name: StepTotals(s.name, s.seconds, local_joules=s.local_joules) for s in steps}
-    rows.setdefault(UNATTRIBUTED, StepTotals(UNATTRIBUTED))
+    # Keep one row per step record so repeated step names never overwrite each other.
+    rows = [StepTotals(s.name, s.seconds, local_joules=s.local_joules) for s in steps]
+    unattributed = StepTotals(UNATTRIBUTED)
     for u in usages:
-        name = next((s.name for s in steps if s.start <= u.timestamp < s.end), UNATTRIBUTED)
-        row = rows[name]
+        idx = next((i for i, s in enumerate(steps) if s.start <= u.timestamp < s.end), None)
+        row = rows[idx] if idx is not None else unattributed
         row.requests += 1
         row.tokens[u.model] = row.tokens.get(u.model, TokenUsage()) + u.usage
         b = model.joules(u.model, u.usage)
@@ -70,11 +71,10 @@ def build_report(ledger: Ledger, usages: list[UsageRecord], model: EnergyModel) 
         prior = _belief(q_data["prior"])
         beliefs = [e["data"] for e in ledger.of_kind("belief")]
         for b in beliefs:  # attribute entropy reduction to the step that produced each belief
-            if b.get("step") in rows:
+            row = next((r for r in rows if r.name == b.get("step")), None)
+            if row is not None:
                 before = _belief(b.get("before") or q_data["prior"])
-                rows[b["step"]].bits_gained = (rows[b["step"]].bits_gained or 0.0) + entropy_reduction(
-                    before, _belief(b["after"])
-                )
+                row.bits_gained = (row.bits_gained or 0.0) + entropy_reduction(before, _belief(b["after"]))
         if beliefs:
             final = _belief(beliefs[-1]["after"])
             bits_e = entropy_reduction(prior, final)
@@ -82,8 +82,9 @@ def build_report(ledger: Ledger, usages: list[UsageRecord], model: EnergyModel) 
             if res:
                 bits_l = log_score_gain(prior, final, res["data"]["truth"])
 
+    all_rows = [*rows, unattributed]
     tot = StepTotals("TOTAL")
-    for r in rows.values():
+    for r in all_rows:
         tot.seconds += r.seconds
         tot.requests += r.requests
         tot.joules_low += r.joules_low
@@ -93,7 +94,7 @@ def build_report(ledger: Ledger, usages: list[UsageRecord], model: EnergyModel) 
         for m, t in r.tokens.items():
             tot.tokens[m] = tot.tokens.get(m, TokenUsage()) + t
     return Report(
-        [r for r in rows.values() if r.requests or r.seconds or r.local_joules or r.name != UNATTRIBUTED],
+        [r for r in all_rows if r.requests or r.seconds or r.local_joules or r.name != UNATTRIBUTED],
         q_data,
         bits_e,
         bits_l,
