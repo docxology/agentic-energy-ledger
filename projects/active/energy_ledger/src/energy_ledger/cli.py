@@ -46,7 +46,10 @@ def _cmd_end(a: argparse.Namespace, led: Ledger) -> int:
 
 
 def _cmd_run(a: argparse.Namespace, led: Ledger) -> int:
-    step = run_step(led, a.name, [c for c in a.cmd if c != "--"], a.watts_per_cpu_second)
+    cmd = list(a.cmd)
+    if cmd and cmd[0] == "--":
+        cmd = cmd[1:]
+    step = run_step(led, a.name, cmd, a.watts_per_cpu_second)
     print(f"step {a.name}: {step.local_joules:,.1f} J local ({step.local_method}), exit {step.exit_code}")
     return step.exit_code or 0
 

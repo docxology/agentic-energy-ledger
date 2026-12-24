@@ -45,6 +45,24 @@ def test_command_source_reads_watts_from_stdout() -> None:
     assert CommandSource("echo 42.5 W").watts() == 42.5
 
 
+def test_power_sampler_propagates_meter_failure() -> None:
+    class Flaky:
+        name = "flaky"
+
+        def __init__(self) -> None:
+            self.n = 0
+
+        def watts(self) -> float:
+            self.n += 1
+            if self.n == 2:
+                raise RuntimeError("meter unavailable")
+            return 100.0
+
+    with pytest.raises(RuntimeError, match="meter unavailable"):
+        with PowerSampler(Flaky(), interval=0.01):
+            time.sleep(0.2)
+
+
 def test_rapl_source_when_present_or_absent() -> None:
     if rapl_available():
         RaplSource()

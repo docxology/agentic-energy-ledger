@@ -308,6 +308,137 @@ def test_run_step_records_metered_command(tmp_path: Path) -> None:
     led.verify()
 
 
+def test_parse_transcript_skips_malformed_line_shapes(tmp_path: Path) -> None:
+    f = tmp_path / "s.jsonl"
+    f.write_text(
+        "\n".join(
+            [
+                _line("ok", "claude-sonnet-5-5", T0, 1, 2),
+                json.dumps({"type": "assistant", "message": "not-a-dict", "timestamp": "2026-01-01T00:00:00Z"}),
+                json.dumps([1, 2, 3]),
+                json.dumps("scalar"),
+                json.dumps(
+                    {
+                        "type": "assistant",
+                        "message": {"id": "m", "usage": "bad"},
+                        "timestamp": "2026-01-01T00:00:00Z",
+                    }
+                ),
+            ]
+        )
+    )
+    assert [r.message_id for r in parse_transcript([f])] == ["ok"]
+
+
+def test_energy_model_from_dict_validates_documented_shape() -> None:
+    good = {
+        "pue": [1, 1, 1],
+        "models": {
+            "sonnet": {
+                "input": [1, 1, 1],
+                "cache_write": [1, 1, 1],
+                "cache_read": [1, 1, 1],
+                "output": [2, 2, 2],
+            }
+        },
+    }
+    assert EnergyModel.from_dict(good).joules("claude-sonnet-5-5", TokenUsage(output=1)).central == pytest.approx(2.0)
+    bad_cases = [
+        {"models": {"sonnet": {"output": [1, 1, 1]}}},  # missing categories
+        {
+            "models": {
+                "sonnet": {
+                    "input": [1, 1, 1],
+                    "cache_write": [1, 1, 1],
+                    "cache_read": [1, 1, 1],
+                    "output": [1, 1, 1],
+                    "extra": [1, 1, 1],
+                }
+            }
+        },  # unknown category
+        {
+            "models": {
+                "sonnet": {
+                    "input": [1, 1],
+                    "cache_write": [1, 1, 1],
+                    "cache_read": [1, 1, 1],
+                    "output": [1, 1, 1],
+                }
+            }
+        },  # wrong-length band
+        {
+            "models": {
+                "sonnet": {
+                    "input": [3, 1, 1],
+                    "cache_write": [1, 1, 1],
+                    "cache_read": [1, 1, 1],
+                    "output": [1, 1, 1],
+                }
+            }
+        },  # non-monotonic band
+        {"pue": [1, 1], "models": good["models"]},  # wrong-length pue
+    ]
+    for bad in bad_cases:
+        with pytest.raises(ValueError):
+            EnergyModel.from_dict(bad)
+
+
+def test_cli_energy_model_validation_error_is_clean(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from energy_ledger.cli import main
+
+    model = tmp_path / "m.json"
+    model.write_text(json.dumps({"models": {"sonnet": {"output": [1, 1, 1]}}}))
+    assert main(["--ledger", str(tmp_path / "l.jsonl"), "report", "--energy-model", str(model)]) == 1
+    err = capsys.readouterr().err
+    assert "error:" in err and "missing categories" in err
+
+
+def test_cli_run_preserves_literal_double_dash(tmp_path: Path) -> None:
+    from energy_ledger.cli import main
+
+    led = Ledger(tmp_path / "l.jsonl")
+    assert (
+        main(
+            [
+                "--ledger",
+                str(led.path),
+                "run",
+                "--name",
+                "x",
+                "--",
+                sys.executable,
+                "-c",
+                "pass",
+                "--",
+                "foo",
+            ]
+        )
+        == 0
+    )
+    command = led.of_kind("step")[0]["data"]["command"]
+    assert command.startswith(sys.executable) and command.endswith(" -c pass -- foo")
+
+
+def test_concurrent_ledger_appends_keep_chain_valid(tmp_path: Path) -> None:
+    led_path = tmp_path / "c.jsonl"
+    code = (
+        "import sys\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "from energy_ledger import Ledger\n"
+        "led = Ledger(sys.argv[2])\n"
+        "for i in range(40):\n"
+        "    led.append('step', {'i': i})\n"
+    )
+    procs = [subprocess.Popen([sys.executable, "-c", code, str(SRC), str(led_path)]) for _ in range(4)]
+    for proc in procs:
+        assert proc.wait(timeout=120) == 0
+    led = Ledger(led_path)
+    events = led.events()
+    assert len(events) == 160
+    assert [e["seq"] for e in events] == list(range(160))
+    led.verify()
+
+
 def test_cli_run_and_error_paths(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     from energy_ledger.cli import main
 

@@ -28,6 +28,13 @@ def test_binned_posterior_partitions_probability() -> None:
     assert b == [0.2, 0.2, 0.2, 0.4] and sum(b) == pytest.approx(1.0)
 
 
+def test_refresh_creation_data_usage_matches_parser() -> None:
+    script = ROOT / "scripts" / "refresh_creation_data.py"
+    out = subprocess.run([sys.executable, str(script), "--help"], capture_output=True, text=True, check=True).stdout
+    assert "--end-now" not in out
+    assert "--transcripts" in out and "--new-step" in out and "--kind" in out
+
+
 def test_sampling_is_seeded_and_bounded_by_bands(result) -> None:
     from energy_ledger.transcript import usage_from_json
     from energy_ledger.energy import EnergyModel

@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -30,16 +33,29 @@ class Ledger:
             return []
         return [json.loads(line) for line in self.path.read_text().splitlines() if line.strip()]
 
+    def _lock_path(self) -> Path:
+        return self.path.with_name(self.path.name + ".lock")
+
+    @contextmanager
+    def _exclusive(self) -> Iterator[None]:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self._lock_path().open("a+") as lock:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
     def append(self, kind: str, data: dict[str, Any], ts: float | None = None) -> dict[str, Any]:
         if kind not in KINDS:
             raise LedgerError(f"unknown event kind: {kind}")
-        evs = self.events()
-        body = {"seq": len(evs), "ts": ts if ts is not None else time.time(), "kind": kind, "data": data}
-        prev = evs[-1]["hash"] if evs else GENESIS
-        ev = {**body, "prev": prev, "hash": _digest(prev, body)}
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a") as fh:
-            fh.write(json.dumps(ev, sort_keys=True) + "\n")
+        with self._exclusive():
+            evs = self.events()
+            body = {"seq": len(evs), "ts": ts if ts is not None else time.time(), "kind": kind, "data": data}
+            prev = evs[-1]["hash"] if evs else GENESIS
+            ev = {**body, "prev": prev, "hash": _digest(prev, body)}
+            with self.path.open("a") as fh:
+                fh.write(json.dumps(ev, sort_keys=True) + "\n")
         return ev
 
     def verify(self) -> None:

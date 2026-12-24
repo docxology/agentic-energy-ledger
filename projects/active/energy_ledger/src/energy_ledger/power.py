@@ -145,6 +145,7 @@ class PowerSampler:
         self._stop = threading.Event()
         self._prev_t = 0.0
         self._prev_w = 0.0
+        self._error: BaseException | None = None
 
     def _tick(self) -> None:
         t, w = time.time(), self.source.watts()
@@ -152,8 +153,12 @@ class PowerSampler:
         self._prev_t, self._prev_w, self.samples = t, w, self.samples + 1
 
     def _run(self) -> None:
-        while not self._stop.wait(self.interval):
-            self._tick()
+        try:
+            while not self._stop.wait(self.interval):
+                self._tick()
+        except BaseException as exc:  # noqa: BLE001 - surface any meter failure from the worker thread
+            self._error = exc
+            self._stop.set()
 
     def __enter__(self) -> PowerSampler:
         self._t0 = self._prev_t = time.time()
@@ -165,6 +170,8 @@ class PowerSampler:
     def __exit__(self, *exc: object) -> None:
         self._stop.set()
         self._thread.join()
+        if self._error is not None:
+            raise self._error
         self._tick()  # close the final partial interval so short runs are not under-counted
         self.seconds = time.time() - self._t0
 
