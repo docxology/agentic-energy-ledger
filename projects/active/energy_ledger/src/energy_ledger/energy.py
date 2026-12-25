@@ -84,11 +84,25 @@ class EnergyModel:
         self.pue = pue
         self.temperature_k = temperature_k
         self._coeffs = coefficients if coefficients is not None else self._defaults()
+        if not self._coeffs:
+            raise ValueError("energy model requires at least one coefficient tier")
+        self._fallback = self._widest_fallback()
         self.unknown_models: set[str] = set()
 
     @staticmethod
     def _defaults() -> dict[str, ModelCoefficients]:
         return {t: ModelCoefficients({c: b.scaled(k) for c, b in _BASE.items()}) for t, k in _TIER_SCALE.items()}
+
+    def _widest_fallback(self) -> ModelCoefficients:
+        """Unknown-model policy: per category, min low, max high, and max central across all tiers."""
+        per_token: dict[str, Band] = {}
+        for cat in TOKEN_CATEGORIES:
+            bands = [co.per_token[cat] for co in self._coeffs.values()]
+            low = min(b.low for b in bands)
+            high = max(b.high for b in bands)
+            central = max(b.central for b in bands)
+            per_token[cat] = Band(low, min(max(central, low), high), high)
+        return ModelCoefficients(per_token, source="widest-fallback")
 
     @staticmethod
     def _parse_band(value: Any, label: str) -> Band:
@@ -131,8 +145,8 @@ class EnergyModel:
             if tier in m:
                 return coeffs
         self.unknown_models.add(model)
-        # Unknown model: widest assumption - the largest tier's central, low of smallest, high of largest.
-        return self._coeffs.get("opus") or next(iter(self._coeffs.values()))
+        # Unknown model: widest assumption - min low, max central, max high across every configured tier.
+        return self._fallback
 
     def joules(self, model: str, usage: TokenUsage) -> Band:
         return self.coefficients_for(model).joules(usage, self.pue)

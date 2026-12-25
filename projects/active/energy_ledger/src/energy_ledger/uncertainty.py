@@ -16,10 +16,23 @@ from energy_ledger.energy import Band, EnergyModel
 from energy_ledger.models import TOKEN_CATEGORIES, UsageRecord
 
 
-def _draw(rng: random.Random, b: Band) -> float:
-    if b.low <= 0 or b.high <= b.low:
+def draw_band(rng: random.Random, b: Band) -> float:
+    """Draw one coefficient value from its declared band.
+
+    Log-uniform for strictly positive bands (scale-free over orders of
+    magnitude). A band with a zero lower bound cannot be log-sampled; it uses a
+    triangular prior on [low, high] with mode at ``central`` (uniform when
+    central == low), and a point mass only when low == central == high.
+    """
+    if b.high <= b.low:
         return float(b.central)
+    if b.low <= 0:
+        return rng.triangular(b.low, b.high, b.central)
     return math.exp(rng.uniform(math.log(b.low), math.log(b.high)))
+
+
+def _draw(rng: random.Random, b: Band) -> float:
+    return draw_band(rng, b)
 
 
 def _draw_total(rng: random.Random, usages: list[UsageRecord], model: EnergyModel) -> dict[str, float]:

@@ -37,6 +37,12 @@ class Ledger:
         return self.path.with_name(self.path.name + ".lock")
 
     @contextmanager
+    def exclusive(self) -> Iterator[None]:
+        """Serialize filesystem work that must be coordinated with ledger appends."""
+        with self._exclusive():
+            yield
+
+    @contextmanager
     def _exclusive(self) -> Iterator[None]:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self._lock_path().open("a+") as lock:

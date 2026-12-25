@@ -95,38 +95,60 @@ def analyse(
 ) -> CreationResult:
     model = model or EnergyModel()
     usages, spec, local = load_inputs(data_dir)
-    if ledger_path.exists():
-        ledger_path.unlink()
     led = Ledger(ledger_path)
     prior = Belief.uniform(BIN_LABELS)
-    led.append("question", {"text": QUESTION, "hypotheses": BIN_LABELS, "prior": dict(prior.p)}, ts=spec["t0"])
-    for s in spec["steps"]:
-        loc = local.get(s["name"], {})
-        led.append(
-            "step",
-            {
-                "name": s["name"],
-                "start": s["start"],
-                "end": s["end"],
-                "local_joules": loc.get("joules", 0.0),
-                "local_method": loc.get("method", ""),
-                "command": s.get("note", "(agent session)"),
-                "exit_code": None,
-            },
-            ts=s["end"],
-        )
     samples = sorted(sample_total_joules(usages, model, n, seed))
     post = Belief.of(dict(zip(BIN_LABELS, binned_posterior(samples, EDGES), strict=True)))
-    led.append(
-        "belief",
-        {
-            "step": spec["steps"][-1]["name"],
-            "before": dict(prior.p),
-            "after": dict(post.p),
-            "note": f"Monte-Carlo over coefficient bands, n={n}, seed={seed}",
-        },
-        ts=spec["steps"][-1]["end"],
+    generated: list[tuple[str, dict[str, Any], float]] = [
+        (
+            "question",
+            {"text": QUESTION, "hypotheses": BIN_LABELS, "prior": dict(prior.p)},
+            spec["t0"],
+        )
+    ]
+    for s in spec["steps"]:
+        loc = local.get(s["name"], {})
+        generated.append(
+            (
+                "step",
+                {
+                    "name": s["name"],
+                    "start": s["start"],
+                    "end": s["end"],
+                    "local_joules": loc.get("joules", 0.0),
+                    "local_method": loc.get("method", ""),
+                    "command": s.get("note", "(agent session)"),
+                    "exit_code": None,
+                },
+                s["end"],
+            )
+        )
+    generated.append(
+        (
+            "belief",
+            {
+                "step": spec["steps"][-1]["name"],
+                "before": dict(prior.p),
+                "after": dict(post.p),
+                "note": f"Monte-Carlo over coefficient bands, n={n}, seed={seed}",
+            },
+            spec["steps"][-1]["end"],
+        )
     )
+    # Never unlink an existing ledger: it is append-only and may hold corrective events. Verify that any existing
+    # prefix matches what the committed inputs generate, append only missing generated events, and keep any
+    # trailing corrective events intact.
+    existing = led.events() if ledger_path.exists() else []
+    if existing:
+        led.verify()
+        for ev, (kind, data, ts) in zip(existing, generated, strict=False):
+            if ev["kind"] != kind or ev["data"] != data or float(ev["ts"]) != float(ts):
+                raise ValueError(
+                    "existing ledger does not match the current creation inputs; refusing to overwrite it"
+                )
+    if len(existing) < len(generated):
+        for kind, data, ts in generated[len(existing) :]:
+            led.append(kind, data, ts)
     rep = build_report(led, usages, model)
     p_out = probability(usages, model, lambda parts: parts["output"] > 0.5 * sum(parts.values()), n=n, seed=seed)
     pct = {f"p{q}": samples[min(n - 1, int(q / 100 * n))] for q in (2.5, 50, 97.5)}

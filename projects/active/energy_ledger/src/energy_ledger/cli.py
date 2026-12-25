@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-from energy_ledger.accounting import build_report, render_markdown, report_json
+from energy_ledger.accounting import build_report, render_markdown, report_json, validate_semantics
 from energy_ledger.energy import EnergyModel
 from energy_ledger.information import Belief
 from energy_ledger.models import Step
@@ -23,25 +23,38 @@ def _open_file(led: Ledger) -> Path:
 
 def _cmd_question(a: argparse.Namespace, led: Ledger) -> int:
     hyps = [h.strip() for h in a.hypotheses.split(",") if h.strip()]
+    if not hyps:
+        raise ValueError("question requires at least one hypothesis")
     prior = Belief.of(json.loads(a.prior)) if a.prior else Belief.uniform(hyps)
+    if set(prior.p) != set(hyps):
+        raise ValueError("question prior keys must match the declared hypotheses")
     led.append("question", {"text": a.text, "hypotheses": hyps, "prior": dict(prior.p)})
     print(f"question recorded: {len(hyps)} hypotheses, prior entropy {prior.entropy_bits:.3f} bits")
     return 0
 
 
 def _cmd_begin(a: argparse.Namespace, led: Ledger) -> int:
-    _open_file(led).write_text(json.dumps({"name": a.name, "start": time.time()}))
+    f = _open_file(led)
+    payload = json.dumps({"name": a.name, "start": time.time()})
+    with led.exclusive():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_name(f.name + ".tmp")
+        tmp.write_text(payload)
+        tmp.replace(f)
     return 0
 
 
 def _cmd_end(a: argparse.Namespace, led: Ledger) -> int:
     f = _open_file(led)
-    if not f.exists():
-        print("no open step", file=sys.stderr)
-        return 2
-    o = json.loads(f.read_text())
-    f.unlink()
+    with led.exclusive():
+        if not f.exists():
+            print("no open step", file=sys.stderr)
+            return 2
+        o = json.loads(f.read_text())
+    # Only remove the open-step marker after the append succeeded, so an append failure never loses the step.
     led.append("step", Step(o["name"], o["start"], time.time(), command="(agent session)").__dict__)
+    with led.exclusive():
+        f.unlink(missing_ok=True)
     return 0
 
 
@@ -65,20 +78,36 @@ def _cmd_export_usage(a: argparse.Namespace, led: Ledger) -> int:
 
 def _cmd_belief(a: argparse.Namespace, led: Ledger) -> int:
     after = Belief.of(json.loads(a.after))
-    prev = led.of_kind("belief")
-    q = led.of_kind("question")
-    before = prev[-1]["data"]["after"] if prev else (q[0]["data"]["prior"] if q else None)
+    events = led.events()
+    question_indices = [i for i, e in enumerate(events) if e["kind"] == "question"]
+    if not question_indices:
+        raise ValueError("record a question before recording a belief")
+    q_idx = question_indices[-1]
+    q_data = events[q_idx]["data"]
+    if set(after.p) != set(q_data["prior"]):
+        raise ValueError(
+            f"belief hypotheses {sorted(after.p)} do not match the active question {sorted(q_data['prior'])}"
+        )
+    prev = [e for i, e in enumerate(events) if i > q_idx and e["kind"] == "belief"]
+    before = prev[-1]["data"]["after"] if prev else q_data["prior"]
     led.append("belief", {"step": a.step, "before": before, "after": dict(after.p), "note": a.note})
     return 0
 
 
 def _cmd_resolve(a: argparse.Namespace, led: Ledger) -> int:
+    events = led.events()
+    questions = [e for e in events if e["kind"] == "question"]
+    if questions:
+        prior = Belief.of(questions[-1]["data"]["prior"])
+        if a.truth not in prior.p:
+            raise ValueError(f"resolution truth {a.truth!r} does not match the active question hypotheses")
     led.append("resolution", {"truth": a.truth, "note": a.note})
     return 0
 
 
 def _cmd_verify(a: argparse.Namespace, led: Ledger) -> int:
     led.verify()
+    validate_semantics(led)
     print(f"ledger OK ({len(led.events())} events)")
     return 0
 
