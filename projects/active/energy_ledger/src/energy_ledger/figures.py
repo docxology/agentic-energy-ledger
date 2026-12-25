@@ -16,7 +16,7 @@ from matplotlib.patches import Patch  # noqa: E402
 
 from energy_ledger.comparisons import UNITS  # noqa: E402
 from energy_ledger.creation import BIN_LABELS, EDGES, CreationResult  # noqa: E402
-from energy_ledger.models import TOKEN_CATEGORIES, TokenUsage  # noqa: E402
+from energy_ledger.models import TOKEN_CATEGORIES, StepTotals, TokenUsage  # noqa: E402
 
 DPI = 150
 CAT_COLOURS = {"input": "#56B4E9", "cache_write": "#009E73", "cache_read": "#CC79A7", "output": "#D55E00"}
@@ -334,6 +334,14 @@ def posterior_figure(r: CreationResult, out: Path) -> Path:
     return _save(fig, out)
 
 
+def cover_energy_tile(t: StepTotals) -> tuple[str, str]:
+    """Cover headline energy tile: hosted plus local joules, matching the report total and joules-per-bit."""
+    central = t.joules_central + t.local_joules
+    low = t.joules_low + t.local_joules
+    high = t.joules_high + t.local_joules
+    return f"{central / 1e3:,.0f} kJ", f"central ({low / 1e3:,.0f}-{high / 1e3:,.0f} kJ)"
+
+
 def cover_figure(r: CreationResult, out: Path, meta: dict[str, str]) -> Path:
     """Cover: title and author block, headline numbers derived from the run, and three small summary panels."""
     t = r.report.totals
@@ -360,10 +368,7 @@ def cover_figure(r: CreationResult, out: Path, meta: dict[str, str]) -> Path:
     tiles = [
         (f"{t.requests}", "model requests"),
         (f"{tokens / 1e6:.1f} M", "tokens"),
-        (
-            f"{t.joules_central / 1e3:,.0f} kJ",
-            f"central ({t.joules_low / 1e3:,.0f}-{t.joules_high / 1e3:,.0f} kJ)",
-        ),
+        cover_energy_tile(t),
         (f"{d['wall_s'] / 60:.0f} min", f"wall, {d['active_fraction']:.0%} active"),
         (f"{r.bits_gained:.2f} bits", "gained, total energy"),
         (f"{jpb / 1e6:.2f} MJ" if jpb else "n/a", "per bit gained"),

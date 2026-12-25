@@ -48,8 +48,44 @@ def _belief(d: dict[str, float]) -> Belief:
     return Belief.of(d)
 
 
+def validate_semantics(ledger: Ledger) -> None:
+    """Validate the semantic event chain: questions, beliefs and resolutions must agree.
+
+    The hash chain only proves the ledger was not edited. This check rejects a
+    ledger whose beliefs or resolutions do not belong to the active question, or
+    whose consecutive beliefs change hypotheses, so an invalid ledger cannot
+    pass ``verify`` and then fail at report time.
+    """
+    active_hypotheses: set[str] | None = None
+    active_belief: Belief | None = None
+    for ev in ledger.events():
+        kind, data = ev["kind"], ev["data"]
+        if kind == "question":
+            prior = _belief(data["prior"])
+            declared = data.get("hypotheses")
+            if declared is not None and set(declared) != set(prior.p):
+                raise ValueError("question hypotheses must match the prior keys")
+            active_hypotheses = set(prior.p)
+            active_belief = prior
+        elif kind == "belief":
+            after = _belief(data["after"])
+            if active_belief is not None:
+                if set(after.p) != set(active_belief.p):
+                    raise ValueError("belief hypotheses must match the active question")
+                before = _belief(data["before"]) if data.get("before") is not None else active_belief
+                if set(before.p) != set(after.p):
+                    raise ValueError("belief before and after must share hypotheses")
+            active_belief = after
+        elif kind == "resolution":
+            truth = data.get("truth")
+            if active_hypotheses is not None and truth not in active_hypotheses:
+                raise ValueError(f"resolution truth {truth!r} is not a hypothesis of the active question")
+
+
 def build_report(ledger: Ledger, usages: list[UsageRecord], model: EnergyModel) -> Report:
     ledger.verify()
+    validate_semantics(ledger)
+    events = ledger.events()
     steps = sorted(load_steps(ledger), key=lambda s: s.start)
     # Keep one row per step record so repeated step names never overwrite each other.
     rows = [StepTotals(s.name, s.seconds, local_joules=s.local_joules) for s in steps]
@@ -64,12 +100,17 @@ def build_report(ledger: Ledger, usages: list[UsageRecord], model: EnergyModel) 
         row.joules_central += b.central
         row.joules_high += b.high
 
-    q = next(iter(ledger.of_kind("question")), None)
+    question_indices = [i for i, e in enumerate(events) if e["kind"] == "question"]
+    q_idx = question_indices[-1] if question_indices else None
+    q = events[q_idx] if q_idx is not None else None
     q_data = q["data"] if q else None
     bits_e = bits_l = None
-    if q_data:
+    if q_data and q_idx is not None:
         prior = _belief(q_data["prior"])
-        beliefs = [e["data"] for e in ledger.of_kind("belief")]
+        belief_events = [
+            (i, e) for i, e in enumerate(events) if i > q_idx and e["kind"] == "belief"
+        ]
+        beliefs = [e["data"] for _, e in belief_events]
         for b in beliefs:  # attribute entropy reduction to the step that produced each belief
             row = next((r for r in rows if r.name == b.get("step")), None)
             if row is not None:
@@ -78,9 +119,13 @@ def build_report(ledger: Ledger, usages: list[UsageRecord], model: EnergyModel) 
         if beliefs:
             final = _belief(beliefs[-1]["after"])
             bits_e = entropy_reduction(prior, final)
-            res = next(iter(ledger.of_kind("resolution")), None)
-            if res:
-                bits_l = log_score_gain(prior, final, res["data"]["truth"])
+            # Corrective events: the latest resolution recorded after the final belief wins.
+            final_belief_idx = belief_events[-1][0]
+            resolutions = [
+                e for i, e in enumerate(events) if i > final_belief_idx and e["kind"] == "resolution"
+            ]
+            if resolutions:
+                bits_l = log_score_gain(prior, final, resolutions[-1]["data"]["truth"])
 
     all_rows = [*rows, unattributed]
     tot = StepTotals("TOTAL")

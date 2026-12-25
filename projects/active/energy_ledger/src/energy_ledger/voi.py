@@ -14,13 +14,11 @@ from collections import defaultdict
 
 from energy_ledger.energy import Band, EnergyModel
 from energy_ledger.models import TOKEN_CATEGORIES, UsageRecord
-from energy_ledger.uncertainty import binned_posterior
+from energy_ledger.uncertainty import binned_posterior, draw_band
 
 
 def _log_draw(rng: random.Random, b: Band) -> float:
-    if b.low <= 0 or b.high <= b.low:
-        return float(b.central)
-    return float(math.exp(rng.uniform(math.log(b.low), math.log(b.high))))
+    return float(draw_band(rng, b))
 
 
 def aggregate(usages: list[UsageRecord], model: EnergyModel) -> dict[tuple[str, str], tuple[int, Band]]:
