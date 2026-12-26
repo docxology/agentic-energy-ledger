@@ -1,5 +1,7 @@
 # Changelog
 
+## [Unreleased]
+
 ## 0.1.0 — 2026-12-09
 
 Initial public release (DOI [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886), [Zenodo record](https://zenodo.org/records/25024886)).
