@@ -17,6 +17,8 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
+# Vendored template platform identity; release/package identity is mapped in
+# compliance_profile.yaml (energy_ledger 0.1.0, projects/active/energy_ledger).
 name = "research-project-template"
 version = "0.1.0"
 description = "A comprehensive template for research projects with test-driven development, automated PDF generation, and professional documentation structure"

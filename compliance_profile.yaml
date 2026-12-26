@@ -64,3 +64,17 @@ severity_levels:
   - medium
   - minor
   - ambitious
+
+# Repository-specific identity mapping: the root pyproject.toml is the
+# vendored docxology/template workspace platform snapshot; the released project
+# metadata lives in the nested package below.
+embedded_template_identity:
+  platform_name: research-project-template
+  release_name: agentic-energy-ledger
+  release_version: "0.1.0"
+  package_name: energy_ledger
+  package_metadata: projects/active/energy_ledger/pyproject.toml
+  release_metadata:
+    - CITATION.cff
+    - CHANGELOG.md
+    - docs/manuscript/config.yaml

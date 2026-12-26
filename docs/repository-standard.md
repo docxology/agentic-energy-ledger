@@ -177,3 +177,13 @@ Discovery issues across the fleet use five severity labels in the title prefix:
 - [ ] tests/ with real tests; .github/workflows CI runs tests and checks
 - [ ] Version consistent in pyproject, package, CITATION.cff, CHANGELOG.md
 - [ ] `python scripts/check_compliance.py --root .` passes all required checks
+
+## Repository-specific identity mapping (agentic-energy-ledger)
+
+The root `pyproject.toml` is the vendored docxology/template workspace snapshot
+(`research-project-template`); it is infrastructure for rendering and validation.
+The released project is `agentic-energy-ledger` version `0.1.0`, whose standalone
+package metadata is `projects/active/energy_ledger/pyproject.toml`
+(`energy_ledger`). `CITATION.cff`, `CHANGELOG.md`, and
+`docs/manuscript/config.yaml` agree on `0.1.0`, and `compliance_profile.yaml`
+records this embedded-template mapping.
