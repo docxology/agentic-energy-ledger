@@ -1,4 +1,5 @@
 paper:
+  version: "0.1.0"
   title: "A technical companion to the Agentic Energy and Information Ledger"
   subtitle: "Recording usage, assumptions, and research-step evidence"
 
@@ -21,3 +22,12 @@ render:
     slides: false
     docx: false
     epub: false
+files:
+  - 00_abstract.md
+  - 01_introduction.md
+  - 01_records.md
+  - 02_interpretation.md
+  - 02_methods.md
+  - 03_results.md
+  - 04_discussion.md
+  - 99_references.md
