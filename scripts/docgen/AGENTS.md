@@ -59,4 +59,4 @@ historical references belong only in clearly labeled reports.
 ## See also
 
 - [`scripts/AGENTS.md`](../AGENTS.md) — full scripts inventory
-- [`docs/_generated/`](../../docs/_generated/) — generated output directory
+- [Ledger documentation index](../../docs/documentation-index.md) — guides available in this checkout

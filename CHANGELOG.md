@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Match belief changes to repeated step windows and use the preceding belief
+  when an update omits its starting distribution.
+- Match configured model tiers case-insensitively and reject duplicate names
+  after lowercasing.
+- Align CodeMeta and release documentation with v0.1.0, repair standalone
+  documentation links and describe the nine creation figures.
+
 ## 0.1.0 — 2026-12-09
 
 Initial public release (DOI [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886), [Zenodo record](https://zenodo.org/records/25024886)).

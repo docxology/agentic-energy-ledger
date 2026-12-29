@@ -3,8 +3,9 @@
 This project is the standalone research project `projects/active/energy_ledger/` in the public repository
 `docxology/agentic-energy-ledger`. The method — library, CLI, tests, data and manuscript — lives only here.
 
-The rest of the repository is a **vendored, unmodified snapshot of `docxology/template` @ `64ad612c`**
-(`infrastructure/`, `scripts/`, config) used to render and validate the manuscript exactly as the template does.
+The rendering and validation code in `infrastructure/` and `scripts/` is vendored
+unchanged from `docxology/template` @ `64ad612c`. Markdown links in the script
+guides point to documentation and source files available in this checkout.
 Nothing from this project has been added to the template; see `export.toml`
 (`cross_root_dependencies = ["infrastructure"]`).
 

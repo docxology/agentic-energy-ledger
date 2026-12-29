@@ -25,5 +25,5 @@ Technical guide for `scripts/fixtures/` — scripts that download or generate te
 ## See Also
 
 - [README.md](README.md) — Quick navigation
-- [`tests/fixtures/`](../../tests/fixtures/) — Fixture storage directory
-- [`tests/AGENTS.md`](../../tests/AGENTS.md) — Test suite documentation
+- [Ledger loopback fixture](../../projects/active/energy_ledger/tests/conftest.py)
+- [Ledger test instructions](../../projects/active/energy_ledger/AGENTS.md)

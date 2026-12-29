@@ -83,7 +83,15 @@ class EnergyModel:
     ) -> None:
         self.pue = pue
         self.temperature_k = temperature_k
-        self._coeffs = coefficients if coefficients is not None else self._defaults()
+        tiers = coefficients if coefficients is not None else self._defaults()
+        self._coeffs: dict[str, ModelCoefficients] = {}
+        for tier, coeffs in tiers.items():
+            if not isinstance(tier, str) or not tier.strip():
+                raise ValueError("model tier names must be non-empty strings")
+            key = tier.lower()
+            if key in self._coeffs:
+                raise ValueError(f"duplicate model tier ignoring case: {tier!r}")
+            self._coeffs[key] = coeffs
         if not self._coeffs:
             raise ValueError("energy model requires at least one coefficient tier")
         self._fallback = self._widest_fallback()

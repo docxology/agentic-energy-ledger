@@ -42,7 +42,7 @@ These helpers do not provide encryption, credential provisioning, retention,
 or authorization policy. The restore comparison is against the current stored
 snapshot, not a creation-time digest; rsync archive mode also omits hard-link
 relationships, ACLs, and extended attributes/resource forks. See
-[`docs/operational/maintenance.md`](../../docs/operational/maintenance.md).
+the [full snapshot contract](AGENTS.md#full-snapshot-contract).
 
 ## Hosted Lean preparation
 

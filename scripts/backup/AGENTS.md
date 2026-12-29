@@ -18,10 +18,10 @@ This directory exists to provide a future home for backup-specific scripts as th
 - Backup scripts follow `set -euo pipefail` shell conventions.
 - Remote mode uses `rsync` over SSH; the full/restore pair also supports a
   matching absolute `--local-root` for disposable local contract tests.
-- Refer to [`docs/operational/maintenance.md`](../../docs/operational/maintenance.md) for the full backup strategy.
+- Review the [snapshot and restore contract](../shell/AGENTS.md#full-snapshot-contract) before using these helpers.
 
 ## See Also
 
 - [README.md](README.md) — Quick navigation
 - [`../AGENTS.md`](../AGENTS.md) — Scripts directory documentation
-- [`../../docs/operational/maintenance.md`](../../docs/operational/maintenance.md) — Maintenance procedures
+- [Shell helper usage](../shell/README.md)

@@ -40,9 +40,8 @@ uv sync --locked --project projects/templates/template_advanced_literature_revie
 
 That checkout resolver uses the declared local Meta/SDK sources, not an
 unpublished package-index release. Standalone adoption still needs its genuinely
-published provider pins. Coverage is separate: the
-[requested-project workflow](../../.github/workflows/public-exemplar-coverage.yml)
-can measure changed inputs without repeating unchanged original measurements.
+published provider pins. The [Ledger CI workflow](../../.github/workflows/ci.yml)
+measures project coverage and checks the deterministic analysis outputs.
 
 Prepare the nominated DATA file by independently copying the selected SDK's
 `counts_coverage.py` byte-for-byte outside both the repository and SDK. Retain

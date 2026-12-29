@@ -2,7 +2,7 @@
 """Thin orchestrator: the first measurement and estimation is this repository's own creation.
 
 Reads committed prompt-free usage data (data/creation_*.json), runs ``energy_ledger.creation``, and writes the ledger,
-JSON/Markdown reports, seven figures, and the figure registry under output/.
+JSON/Markdown reports, nine figures, and the figure registry under output/.
 """
 
 from __future__ import annotations

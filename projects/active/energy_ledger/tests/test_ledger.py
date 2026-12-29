@@ -330,6 +330,25 @@ def test_parse_transcript_skips_malformed_line_shapes(tmp_path: Path) -> None:
     assert [r.message_id for r in parse_transcript([f])] == ["ok"]
 
 
+def test_energy_tiers_match_case_insensitively_and_reject_collisions() -> None:
+    categories = ("input", "cache_write", "cache_read", "output")
+    large = {key: [10, 20, 30] for key in categories}
+    small = {key: [1, 2, 3] for key in categories}
+    model = EnergyModel.from_dict({"models": {"Sonnet": large, "haiku": small}})
+    for name in ("claude-sonnet-4", "CLAUDE-SONNET-4"):
+        coeffs = model.coefficients_for(name)
+        assert coeffs.source == "user"
+        assert coeffs.per_token["output"] == Band(10, 20, 30)
+    assert not model.unknown_models
+    assert model.coefficients_for("unknown").per_token["output"] == Band(1, 20, 30)
+    assert model.unknown_models == {"unknown"}
+    with pytest.raises(ValueError, match="duplicate model tier"):
+        EnergyModel.from_dict({"models": {"Sonnet": large, "SONNET": small}})
+    for invalid in ("", "  ", 3):
+        with pytest.raises(ValueError, match="non-empty strings"):
+            EnergyModel.from_dict({"models": {invalid: large}})
+
+
 def test_energy_model_from_dict_validates_documented_shape() -> None:
     good = {
         "pue": [1, 1, 1],
@@ -519,6 +538,44 @@ def test_report_keeps_duplicate_step_names(tmp_path: Path) -> None:
         ("build", 10.0, 80.0, 1),
     ]
     assert rep.totals.seconds == 20.0 and rep.totals.local_joules == 130.0 and rep.totals.requests == 2
+
+
+def test_belief_bits_follow_duplicate_step_windows_and_completed_runs(tmp_path: Path) -> None:
+    ledger = Ledger(tmp_path / "events.jsonl")
+    prior = {"a": 0.5, "b": 0.5}
+    first = {"a": 0.75, "b": 0.25}
+    final = {"a": 0.9, "b": 0.1}
+    ledger.append("question", {"text": "q", "prior": prior}, ts=0)
+    ledger.append("step", Step("build", 10, 20, local_joules=50).__dict__, ts=20)
+    ledger.append("belief", {"step": "build", "after": first}, ts=15)
+    # At the next start, the second step is still open and will be recorded later.
+    ledger.append("belief", {"step": "build", "after": final}, ts=20)
+    ledger.append("step", Step("build", 20, 40, local_joules=80).__dict__, ts=40)
+    report = build_report(ledger, [], EnergyModel())
+    steps = json.loads(report_json(report))["steps"]
+    assert [s["local_joules"] for s in steps] == [50, 80]
+    gain1 = entropy_reduction(Belief.of(prior), Belief.of(first))
+    gain2 = entropy_reduction(Belief.of(first), Belief.of(final))
+    assert [s["bits_gained"] for s in steps] == pytest.approx([gain1, gain2])
+    assert report.bits_entropy == pytest.approx(gain1 + gain2)
+
+    # A delayed correction belongs to the last completed occurrence, even if it loses bits.
+    ledger.append("belief", {"step": "build", "before": final, "after": prior}, ts=45)
+    corrected = build_report(ledger, [], EnergyModel())
+    assert [s.bits_gained for s in corrected.steps] == pytest.approx([gain1, -gain1])
+    assert corrected.bits_entropy == pytest.approx(0)
+
+
+def test_duplicate_steps_use_event_order_for_equal_end_times(tmp_path: Path) -> None:
+    ledger = Ledger(tmp_path / "events.jsonl")
+    ledger.append("question", {"text": "q", "prior": {"a": 0.5, "b": 0.5}}, ts=0)
+    ledger.append("step", Step("build", 20, 40).__dict__, ts=40)
+    ledger.append("step", Step("build", 10, 40).__dict__, ts=40)
+    ledger.append("belief", {"step": "build", "after": {"a": 1, "b": 0}}, ts=41)
+    # This backfilled row was not on the ledger at the time of the belief.
+    ledger.append("step", Step("build", 30, 41).__dict__, ts=45)
+    report = build_report(ledger, [], EnergyModel())
+    assert [(s.seconds, s.bits_gained) for s in report.steps] == [(30, 1.0), (20, None), (11, None)]
 
 
 def test_cli_malformed_inputs_are_clean_errors(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

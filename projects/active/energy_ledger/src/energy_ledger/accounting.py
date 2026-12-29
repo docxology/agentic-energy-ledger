@@ -40,8 +40,32 @@ class Report:
         }
 
 
+def _step_records(events: list[dict[str, Any]]) -> list[tuple[int, Step]]:
+    return [(e["seq"], Step(**e["data"])) for e in events if e["kind"] == "step"]
+
+
 def load_steps(ledger: Ledger) -> list[Step]:
-    return [Step(**e["data"]) for e in ledger.of_kind("step")]
+    return [step for _, step in _step_records(ledger.events())]
+
+
+def _belief_step_index(records: list[tuple[int, Step]], event: dict[str, Any]) -> int | None:
+    """Resolve a named belief against rows sorted by start time, then ledger order."""
+    name, timestamp = event["data"].get("step"), event["ts"]
+    matches = [i for i, (_, step) in enumerate(records) if step.name == name]
+    if len(matches) == 1:
+        return matches[0]
+    # A belief entered between begin and end can precede its step record.
+    for i in reversed(matches):
+        step = records[i][1]
+        if step.start <= timestamp < step.end:
+            return i
+    # After run/end, prefer the latest completed step already on the ledger.
+    completed = [
+        (records[i][1].end, records[i][0], i)
+        for i in matches
+        if records[i][1].end <= timestamp and records[i][0] < event["seq"]
+    ]
+    return max(completed)[2] if completed else None
 
 
 def _belief(d: dict[str, float]) -> Belief:
@@ -86,7 +110,8 @@ def build_report(ledger: Ledger, usages: list[UsageRecord], model: EnergyModel) 
     ledger.verify()
     validate_semantics(ledger)
     events = ledger.events()
-    steps = sorted(load_steps(ledger), key=lambda s: s.start)
+    records = sorted(_step_records(events), key=lambda record: record[1].start)
+    steps = [step for _, step in records]
     # Keep one row per step record so repeated step names never overwrite each other.
     rows = [StepTotals(s.name, s.seconds, local_joules=s.local_joules) for s in steps]
     unattributed = StepTotals(UNATTRIBUTED)
@@ -110,14 +135,16 @@ def build_report(ledger: Ledger, usages: list[UsageRecord], model: EnergyModel) 
         belief_events = [
             (i, e) for i, e in enumerate(events) if i > q_idx and e["kind"] == "belief"
         ]
-        beliefs = [e["data"] for _, e in belief_events]
-        for b in beliefs:  # attribute entropy reduction to the step that produced each belief
-            row = next((r for r in rows if r.name == b.get("step")), None)
-            if row is not None:
-                before = _belief(b.get("before") or q_data["prior"])
-                row.bits_gained = (row.bits_gained or 0.0) + entropy_reduction(before, _belief(b["after"]))
-        if beliefs:
-            final = _belief(beliefs[-1]["after"])
+        final = prior
+        for _, event in belief_events:
+            data = event["data"]
+            before = _belief(data["before"]) if data.get("before") is not None else final
+            final = _belief(data["after"])
+            step_idx = _belief_step_index(records, event)
+            if step_idx is not None:
+                row = rows[step_idx]
+                row.bits_gained = (row.bits_gained or 0.0) + entropy_reduction(before, final)
+        if belief_events:
             bits_e = entropy_reduction(prior, final)
             # Corrective events: the latest resolution recorded after the final belief wins.
             final_belief_idx = belief_events[-1][0]

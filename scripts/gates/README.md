@@ -9,7 +9,7 @@ Pipeline gate scripts for template.
 - `ci_policy.py` — Emits the complete source-owned hosted job set; CI Gate refuses missing, extra, failed, or unjustifiably skipped outcomes.
 - `security_scan` — Runs security scanning (bandit, safety, pip-audit)
 - `mypy_ratchet.py` — Compatibility-named strict gate; fails on any typing error.
-- `installed_public.py` — Builds genuine root and public exemplar wheels, admits exact source/resource bytes, supplies declared provider wheels and locked transitives, and probes isolated installed runtimes outside source. See [the installed-wheel matrix](../../docs/development/installed-wheel-matrix.md).
+- [`installed_public.py`](installed_public.py) — Builds genuine root and public exemplar wheels, admits exact source/resource bytes, supplies declared provider wheels and locked transitives, and probes isolated installed runtimes outside source.
 - `pip_audit_ignore_policy.py` — Requires accountable metadata on every dependency-audit exemption.
 - `plugin_export_check` — Verifies plugin exports
 - `methods_plan_check` — Validates source or rendered methods contracts for one project or all public exemplars. Source mode runs in unified health; rendered mode is an explicit publication gate.
@@ -75,9 +75,7 @@ uv run python scripts/gates/methods_plan_check.py --project templates/template_c
 
 ## Running
 
-For ordinary development, start with the existing direct local lane for the
-area changed. The [local command map](../../docs/maintenance/ci-local.md) lists
-owning tests, supported lanes and the separate release acceptance route.
+For Ledger development, start with the [local verification commands](../../docs/verification.md).
 Run these commands from repository root:
 
 ```bash
