@@ -77,7 +77,7 @@ uv run python scripts/pipeline/stage_07_executive_report.py
 - `audit/audit_filepaths.py` - repository filepath and reference audit
 - `audit/test_impact.py` - read-only changed-surface planner; unions staged, unstaged, and non-ignored untracked paths and prints isolated test-lane guidance
 - `audit/check_tracked_generated_artifacts.py` - rejects tracked generated outputs and package metadata
-- `shell/ci_local.sh` - local CI reproduction (`act` when available, otherwise a pure-Python CI fallback; see [`../docs/maintenance/ci-local.md`](../docs/maintenance/ci-local.md))
+- [`shell/ci_local.sh`](shell/ci_local.sh) provides the template's local CI runner. Use the [Ledger verification guide](../docs/verification.md) for this checkout.
 - Maintenance helpers now live under [`maintenance/`](maintenance/) - `manage_workspace.py`, `show_project_info.py`, `render_working_projects.py`, `rerender_working_pdfs.py`, `organize_executive_outputs.py`, `merge_test_supplements.py`, `batch_cogsec_improve.py`, `setup_pre_commit.py`, `codegraph_local.py`, `refresh_artifact_manifests.py` (see [`maintenance/README.md`](maintenance/README.md) and [`maintenance/AGENTS.md`](maintenance/AGENTS.md)). `show_project_info.py` is a standalone project metadata CLI; it is **not** invoked by `run.sh` (the menu's `i` key prints only the current project name).
 - `shell/bash_utils.sh` - shared shell helpers for backup/health scripts and integration tests (not sourced by `run.sh` / `secure_run.sh`)
 - `shell/shell_bootstrap.sh` - shared prepared-Python selection and sandbox env vars sourced by `run.sh` and `secure_run.sh`
@@ -101,7 +101,7 @@ uv run python scripts/pipeline/stage_07_executive_report.py
 | Opt-in Stage 15 executable bundle | `uv run python scripts/runner/bundle_executable.py --project {name}` |
 | Opt-in Stage 16 archival publication | `uv run python scripts/runner/archive_publication.py --project {name}` |
 
-See [`docs/architecture/thin-orchestrator-summary.md`](../docs/architecture/thin-orchestrator-summary.md) and [`gates/AGENTS.md`](gates/AGENTS.md).
+See the [orchestrator inventory](AGENTS.md) and [`gates/AGENTS.md`](gates/AGENTS.md).
 
 ## Output Names
 
@@ -122,4 +122,4 @@ See [`docs/architecture/thin-orchestrator-summary.md`](../docs/architecture/thin
 
 - [`AGENTS.md`](AGENTS.md)
 - [`../README.md`](../README.md)
-- [`../docs/RUN_GUIDE.md`](../docs/RUN_GUIDE.md)
+- [Ledger quick start](../README.md#quick-start)

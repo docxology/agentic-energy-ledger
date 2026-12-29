@@ -32,5 +32,5 @@ that local exploration output is not admitted pinned acceptance DATA.
 
 ## See Also
 
-- [Test Fixtures](../../tests/fixtures/) — Where fixture data is stored
-- [Test Suite](../../tests/README.md) — Test documentation
+- [Ledger test suite](../../projects/active/energy_ledger/tests/) — Synthetic transcripts and local fixtures
+- [Verification guide](../../docs/verification.md) — Test commands

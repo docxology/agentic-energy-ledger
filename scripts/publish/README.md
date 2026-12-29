@@ -2,9 +2,8 @@
 
 This directory contains scripts for packaging and distributing template/ outputs — both to PyPI (for the template infrastructure itself) and to the docxology/publishing repo (for finished manuscripts and ebooks).
 
-For the full modular release path from rendered project to standalone public
-GitHub mirror, real Zenodo DOI, optional mirrors, and archival handoff, start at
-[`../../docs/guides/publication-runbook.md`](../../docs/guides/publication-runbook.md).
+See the [Ledger release record](../../RELEASE.md) for its archived source,
+manuscript, DOI and instructions for a new version.
 
 ## Scripts
 
@@ -22,8 +21,8 @@ Standalone installation can explicitly use `--install-projection` to replace
 admitted monorepo provider paths with existing full Git commit pins. Advanced
 also needs `--meta-provider` and `--meta-commit` for the Meta projection committed
 from the same platform revision. Canonical source exports remain exact without
-the flag. See [installation projection](../../docs/guides/standalone-install-projection.md)
-for provenance, verification, and the separate public installation acceptance.
+the flag. See the [installation projection implementation](../../infrastructure/publishing/standalone_install_projection.py)
+for the transformation and its checks.
 
 ---
 
@@ -187,4 +186,4 @@ manifest for the newest bundle is `latest/manifest.json`.
 
 - [`AGENTS.md`](AGENTS.md) — agent-facing publishing boundaries and verification commands
 - [`../../infrastructure/publishing/AGENTS.md`](../../infrastructure/publishing/AGENTS.md) — publishing infrastructure
-- [`../../docs/maintenance/publishing-export-pipeline.md`](../../docs/maintenance/publishing-export-pipeline.md) — design document for the two-repo pipeline
+- [Standalone export implementation](../../infrastructure/publishing/standalone_mirror.py)

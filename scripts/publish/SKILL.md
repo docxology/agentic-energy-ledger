@@ -3,16 +3,14 @@ name: template-publish
 description: |
   Publishing scripts for DOI-bearing project releases, optional mirror uploads,
   PyPI release validation, post-publish verification, and publication export.
-  Use with docs/guides/publication-runbook.md for standalone GitHub + Zenodo
-  release workflows.
+  See RELEASE.md for the Ledger release and archival procedure.
 ---
 # SKILL: template-publish
 
 Publishing automation scripts.
 
-Start with [`docs/guides/publication-runbook.md`](../../docs/guides/publication-runbook.md)
-for the modular path from rendered project to standalone public GitHub mirror,
-real Zenodo DOI, optional mirrors, and archival handoff.
+Start with the [Ledger release record](../../RELEASE.md) for the archived
+version and its GitHub and Zenodo release procedure.
 
 ## PyPI package checks
 

@@ -69,7 +69,7 @@ The PDF is written to `projects/active/energy_ledger/output/pdf/energy_ledger_co
 | path | what it is |
 |---|---|
 | [`projects/active/energy_ledger/`](projects/active/energy_ledger/) | The method: library, CLI, tests, frozen data, manuscript |
-| [`infrastructure/`](infrastructure/) and [`scripts/`](scripts/) | Vendored, unmodified snapshot of [`docxology/template`](https://github.com/docxology/template) @ `64ad612c`, used only to render and validate |
+| [`infrastructure/`](infrastructure/) and [`scripts/`](scripts/) | Unmodified rendering and validation code from [`docxology/template`](https://github.com/docxology/template) @ `64ad612c`, with documentation links adjusted for this repository |
 | [`artifacts/`](artifacts/) | Release copy of the rendered PDF |
 | [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), [`codemeta.json`](projects/active/energy_ledger/codemeta.json) | Citation and archival metadata |
 | [`RELEASE.md`](RELEASE.md), [`CHANGELOG.md`](CHANGELOG.md) | Release record and history |

@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "agentic-energy-ledger",
   "description": "See the documentation index for the interface reference and technical companion.",
-  "version": "5.2.0",
+  "version": "0.1.0",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/agentic-energy-ledger",
   "author": [

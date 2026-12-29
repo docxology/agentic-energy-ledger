@@ -14,5 +14,5 @@ and restore helpers reside under [`scripts/shell/`](../shell/):
 
 ## See Also
 
-- [Maintenance Procedures](../../docs/operational/maintenance.md) — Backup strategy and schedule
+- [Full snapshot contract](../shell/AGENTS.md#full-snapshot-contract) — Backup and restore behavior
 - [Scripts README](../README.md) — All pipeline scripts

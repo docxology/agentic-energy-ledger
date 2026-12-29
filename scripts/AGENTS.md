@@ -211,4 +211,4 @@ orchestrator:
 
 - [`README.md`](README.md)
 - [`../AGENTS.md`](../AGENTS.md)
-- [`../docs/RUN_GUIDE.md`](../docs/RUN_GUIDE.md)
+- [Ledger quick start](../README.md#quick-start)

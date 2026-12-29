@@ -21,7 +21,7 @@ and its existing full `--meta-commit`. Both options must be supplied together.
 source-removal review, retained evidence, and source custody gates still apply.
 Local projection admission is separate from public provider retrieval and
 isolated installation acceptance. See
-[`standalone-install-projection.md`](../../docs/guides/standalone-install-projection.md).
+the [installation projection implementation](../../infrastructure/publishing/standalone_install_projection.py).
 
 ### Local package preview
 

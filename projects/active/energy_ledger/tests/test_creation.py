@@ -91,7 +91,11 @@ def test_analysis_script_end_to_end(tmp_path: Path) -> None:
     )
     assert r.returncode == 0, r.stderr
     assert "bits gained" in r.stdout
-    assert (work / "output" / "figures" / "posterior.png").exists()
+    figures = {p.name for p in (work / "output" / "figures").glob("*.png")}
+    registry = json.loads((ROOT / "output" / "figures" / "figure_registry.json").read_text())
+    assert len(figures) == 9
+    assert "nine figures" in (work / "scripts" / "creation_analysis.py").read_text()
+    assert figures == {entry["filename"] for entry in registry.values()}
     assert json.loads((work / "output" / "data" / "creation_report.json").read_text())["total"]["requests"] > 0
 
 
