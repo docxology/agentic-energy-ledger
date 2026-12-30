@@ -16,10 +16,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 FIGURES = (
     (
-        "cover.png",
+        "development-cover.png",
         "Cover: the energy and information ledger of its own creation",
         "fig:cover",
-        "Title, author and DOI block above six headline numbers (requests, tokens, central energy, wall-clock, bits "
+        "Title, author and development version above six headline numbers (requests, tokens, central energy, wall-clock, bits "
         "gained, joules per bit) and three panels: clock time by kind, token versus energy share by category, and the "
         "belief over total energy.",
     ),
@@ -152,7 +152,7 @@ def main() -> int:
         "repo": cfg["publication"]["github_repository"],
         "doi": cfg["publication"].get("doi", ""),
     }
-    cover_figure(result, fig / "cover.png", meta)
+    cover_figure(result, fig / "development-cover.png", meta)
     comparison_figure(result, fig / "comparison.png")
     step_energy_figure(result, fig / "step_energy.png")
     token_energy_share_figure(result, fig / "token_energy_share.png")

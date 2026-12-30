@@ -18,12 +18,13 @@ build-backend = "hatchling.build"
 
 [project]
 # Vendored template platform identity; release/package identity is mapped in
-# compliance_profile.yaml (energy_ledger 0.1.0, projects/active/energy_ledger).
+# compliance_profile.yaml (projects/active/energy_ledger).
 name = "research-project-template"
-version = "0.1.0"
+version = "2026.12.29"
 description = "A comprehensive template for research projects with test-driven development, automated PDF generation, and professional documentation structure"
 authors = [{ name = "Research Template Team" }]
 readme = "README.md"
+license = "Apache-2.0"
 requires-python = ">=3.14"
 keywords = ["research", "template", "academic", "scientific", "documentation", "pdf-generation", "test-driven-development"]
 classifiers = [
@@ -61,6 +62,9 @@ dependencies = [
   # defusedxml over stdlib xml.etree.ElementTree to avoid XXE-class issues.
   "defusedxml>=0.7.1",
 ]
+
+[project.urls]
+Repository = "https://github.com/docxology/agentic-energy-ledger"
 
 [project.scripts]
 research-template = "infrastructure.orchestration.cli:main"

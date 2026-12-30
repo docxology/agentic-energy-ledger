@@ -1,4 +1,4 @@
-![Cover. Title, author and DOI block, headline numbers from the run (requests, tokens, central energy, wall-clock, bits gained, joules per bit), and three summaries: clock time by kind of work, token share versus energy share by category, and the belief over the total-energy decade.](../output/figures/cover.png){#fig:cover width=100%}
+![Cover. Title, author and development version, headline numbers from the run (requests, tokens, central energy, wall-clock, bits gained, joules per bit), and three summaries: clock time by kind of work, token share versus energy share by category, and the belief over the total-energy decade.](../output/figures/development-cover.png){#fig:cover width=100%}
 
 # Abstract {#sec:abstract}
 

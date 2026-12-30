@@ -3,8 +3,11 @@
 import json
 import re
 import tomllib
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,24 +34,75 @@ def test_manuscript_sections_exist() -> None:
     assert "files:" in text
 
 
-def test_release_identity_matches_nested_package_and_root_metadata() -> None:
-    root_version = _toml("pyproject.toml")["project"]["version"]
-    nested_version = _toml("projects/active/energy_ledger/pyproject.toml")["project"]["version"]
-    assert root_version == nested_version == "0.1.0"
-    for directory in (ROOT, ROOT / "projects/active/energy_ledger"):
-        codemeta = json.loads((directory / "codemeta.json").read_text(encoding="utf-8"))
-        assert codemeta["version"] == root_version
-    notes = (ROOT / "docs/releases" / f"v{root_version}.md").read_text(encoding="utf-8")
-    assert notes.splitlines()[0] == f"# v{root_version} — 2026-12-09"
+def _yaml(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def _json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+PROJECT = ROOT / "projects/active/energy_ledger"
+EDITION = "0.1.0"
+EDITION_DOI = "10.5281/zenodo.25024886"
+
+
+def test_development_builds_and_manuscripts_share_a_calendar_version() -> None:
+    version = _toml("pyproject.toml")["project"]["version"]
+    assert re.fullmatch(r"[0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}", version)
+    year, month, day_of_month = map(int, version.split("."))
+    day = date(year, month, day_of_month)
+    assert _toml("projects/active/energy_ledger/pyproject.toml")["project"]["version"] == version
+    for directory, package in (
+        ("", "research-project-template"),
+        ("projects/active/energy_ledger/", "energy-ledger"),
+    ):
+        package_rows = _toml(directory + "uv.lock")["package"]
+        assert [row["version"] for row in package_rows if row["name"] == package] == [version]
+    companion = _yaml(ROOT / "docs/manuscript/config.yaml")
+    manuscript = _yaml(PROJECT / "manuscript/config.yaml")
+    assert manuscript["paper"]["date"] == day.isoformat()
+    for config in (companion, manuscript):
+        assert config["paper"]["version"] == version
+        assert config["publication"]["intended_version"] == version
+        assert config["publication"]["release_status"] == "unreleased"
+        assert "doi" not in config["publication"]
+    for output in "pdf", "html":
+        assert companion["render"]["formats"][output] is True
+    for metadata in (
+        _yaml(ROOT / "CITATION.cff"), _json(ROOT / ".zenodo.json"), _json(ROOT / "codemeta.json")
+    ):
+        assert metadata["version"] == version
+        assert not {"doi", "date-released", "publication_date", "identifier"}.intersection(metadata)
+    headings = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()
+    versions = [line for line in headings if line.startswith("## ")]
+    assert versions[:2] == ["## [Unreleased]", f"## [{version}] (planned)"]
+    profile = _yaml(ROOT / "compliance_profile.yaml")["embedded_template_identity"]
+    assert profile["development_version"] == version
+    assert ROOT / profile["package_metadata"] == PROJECT / "pyproject.toml"
+
+
+def test_release_identity_stays_attached_to_the_archived_edition() -> None:
+    historical = _yaml(PROJECT / "manuscript/config.yaml")["publication"]
+    assert historical["last_published_version"] == EDITION
+    assert historical["version_doi"] == EDITION_DOI
+    assert historical["version_record"] == "https://zenodo.org/records/25024886"
+    cited = _yaml(ROOT / "CITATION.cff")["references"]
+    edition = next(item for item in cited if item.get("doi") == EDITION_DOI)
+    assert edition["commit"] == "8291a54e7040cade4ef72a8ca27a909276c52402"
+    for item in (edition, _yaml(PROJECT / "CITATION.cff"), _json(PROJECT / ".zenodo.json")):
+        assert item["version"] == EDITION and item["doi"] == EDITION_DOI
+        assert item.get("date-released", item.get("publication_date")) == "2026-12-09"
+    code = _json(PROJECT / "codemeta.json")
+    assert code["version"] == EDITION and code["identifier"] == EDITION_DOI
+    profile = _yaml(ROOT / "compliance_profile.yaml")["embedded_template_identity"]
+    assert profile["release_version"] == EDITION
+    assert all((ROOT / entry).is_file() for entry in profile["release_metadata"])
+    notes = (ROOT / "docs/releases" / f"v{EDITION}.md").read_text(encoding="utf-8")
+    assert notes.splitlines()[0] == f"# v{EDITION} — 2026-12-09"
     guide = (ROOT / "docs/guides/versioning-and-releases.md").read_text(encoding="utf-8")
-    assert f"v{root_version}" in guide
-    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert 'version: "0.1.0"' in citation or "version: 0.1.0" in citation
-    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert "## [0.1.0]" in changelog or "## 0.1.0" in changelog
-    profile = (ROOT / "compliance_profile.yaml").read_text(encoding="utf-8")
-    assert "embedded_template_identity:" in profile
-    assert "package_metadata: projects/active/energy_ledger/pyproject.toml" in profile
+    assert f"v{EDITION}" in guide
+    assert f"## {EDITION} — 2026-12-09" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 
 
 def test_relative_links_in_documentation_index_and_script_guides() -> None:

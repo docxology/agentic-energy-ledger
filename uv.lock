@@ -3176,7 +3176,7 @@ wheels = [
 
 [[package]]
 name = "research-project-template"
-version = "0.1.0"
+version = "2026.12.29"
 source = { editable = "." }
 default-groups = ["dev", "discopy", "public-exemplars", "rendering", "steganography"]
 dependencies = [

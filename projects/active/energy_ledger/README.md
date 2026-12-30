@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024886.svg)](https://doi.org/10.5281/zenodo.25024886)
 
-Per-step accounting of **agentic tokens (by model)**, **energy in joules with low/central/high uncertainty bands**, **wall-clock time**, and **bits of uncertainty reduced** about a stated question. Its first measurement is its own creation ([manuscript](manuscript/), [rendered PDF](output/pdf/energy_ledger_combined.pdf)).
+Per-step accounting of **agentic tokens (by model)**, **energy in joules with low/central/high uncertainty bands**, **wall-clock time**, and **bits of uncertainty reduced** about a stated question. Its first measurement is its own creation ([manuscript](manuscript/), [archived v0.1.0 PDF](../../../artifacts/energy_ledger_combined.pdf)).
 
 The library is standalone: it needs NumPy, Matplotlib and PyYAML, not the vendored template. The template is used only by the repository-level render/validate pipeline.
 
@@ -94,7 +94,7 @@ The protocol uses exact Ollama token counts, idle-baseline subtraction, a full f
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) and the root [`README.md`](../../README.md). DOI: [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886); record: [zenodo.org/records/25024886](https://zenodo.org/records/25024886).
+Development builds use 2026.12.29. The [archived citation](CITATION.cff) describes v0.1.0 with DOI [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886). View the [Zenodo record](https://zenodo.org/records/25024886).
 
 ## License
 
