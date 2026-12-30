@@ -19,6 +19,6 @@ uv run --no-sync python scripts/pipeline/stage_03_render.py --project "working/a
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "working/agentic-energy-ledger"
 ```
 
-Open the combined PDF in `output/pdf/` under the source checkout. Read
+Open the combined PDF in `output/pdf/` and the HTML edition at `output/web/index.html` under the source checkout. Read
 `output/reports/validation_report.md` and `output/reports/rendered_provenance.json`
 alongside it.

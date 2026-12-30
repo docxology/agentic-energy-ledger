@@ -7,7 +7,10 @@ See the [documentation index](docs/README.md) for the interface reference and te
 
 Per-step accounting of **agentic tokens by model**, **energy in joules with low/central/high uncertainty bands**, **wall-clock time**, and **bits of uncertainty reduced** about a stated question. The first measurement is the ledger's own creation: the session that built this repository.
 
-**Release:** v0.1.0, DOI [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886), archived at the [Zenodo record](https://zenodo.org/records/25024886). The rendered manuscript is [`projects/active/energy_ledger/output/pdf/energy_ledger_combined.pdf`](projects/active/energy_ledger/output/pdf/energy_ledger_combined.pdf); the release record is [`RELEASE.md`](RELEASE.md).
+Development version **2026.12.29** covers the package and both manuscript drafts.
+The [version guide](docs/guides/versioning-and-releases.md) explains which files describe each edition.
+
+Archived release **v0.1.0** has DOI [10.5281/zenodo.25024886](https://doi.org/10.5281/zenodo.25024886), archived at the [Zenodo record](https://zenodo.org/records/25024886). The [archived manuscript](artifacts/energy_ledger_combined.pdf) accompanies the release. See [the release record](RELEASE.md).
 
 ## Headline result
 
@@ -71,7 +74,7 @@ The PDF is written to `projects/active/energy_ledger/output/pdf/energy_ledger_co
 | [`projects/active/energy_ledger/`](projects/active/energy_ledger/) | The method: library, CLI, tests, frozen data, manuscript |
 | [`infrastructure/`](infrastructure/) and [`scripts/`](scripts/) | Unmodified rendering and validation code from [`docxology/template`](https://github.com/docxology/template) @ `64ad612c`, with documentation links adjusted for this repository |
 | [`artifacts/`](artifacts/) | Release copy of the rendered PDF |
-| [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), [`codemeta.json`](projects/active/energy_ledger/codemeta.json) | Citation and archival metadata |
+| [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), [`codemeta.json`](codemeta.json) | Development metadata with a reference to the archived edition |
 | [`RELEASE.md`](RELEASE.md), [`CHANGELOG.md`](CHANGELOG.md) | Release record and history |
 
 The method is standalone: the library has no dependency on the template, and `pip install -e projects/active/energy_ledger` installs it with NumPy, Matplotlib and PyYAML. See [`STANDALONE.md`](projects/active/energy_ledger/STANDALONE.md).
@@ -125,7 +128,7 @@ It writes `data/local_calibration/<model>.json`. This was not run on physical ha
 
 ## Citation
 
-`CITATION.cff` is the canonical citation. BibTeX:
+For the archived v0.1.0 edition, use the [release citation](projects/active/energy_ledger/CITATION.cff) or this BibTeX entry.
 
 ```bibtex
 @software{friedman2026ledger,

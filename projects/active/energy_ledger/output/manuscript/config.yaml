@@ -3,8 +3,8 @@
 paper:
   title: "An Agentic Energy and Information Ledger"
   subtitle: "Per-step tokens, joules and bits of uncertainty reduced, applied first to its own creation"
-  version: "0.1.0"
-  date: "2026-12-09"
+  version: "2026.12.29"
+  date: "2026-12-29"
 
 authors:
   - name: "Daniel Friedman"
@@ -13,13 +13,15 @@ authors:
     corresponding: true
 
 publication:
-  release_status: "released"
-  intended_version: "0.1.0"
+  release_status: "unreleased"
+  intended_version: "2026.12.29"
+  last_published_version: "0.1.0"
   platform_version: "5.2.0"
   github_repository: "docxology/agentic-energy-ledger"
   repository_url: "https://github.com/docxology/agentic-energy-ledger"
   repository_label: "docxology/agentic-energy-ledger"
-  doi: "10.5281/zenodo.25024886"
+  version_doi: "10.5281/zenodo.25024886"
+  version_record: "https://zenodo.org/records/25024886"
   journal: ""
   year: "2026"
 

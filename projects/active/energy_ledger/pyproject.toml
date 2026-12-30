@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "energy_ledger"
-version = "0.1.0"
+version = "2026.12.29"
 license = {text = "Apache-2.0"}
 description = "Per-step agentic token, model, energy (J) and information (bits) accounting, with local-LLM energy calibration"
 readme = "README.md"
@@ -35,7 +35,7 @@ energy-ledger = "energy_ledger.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/docxology/agentic-energy-ledger"
-DOI = "https://doi.org/10.5281/zenodo.25024886"
+"Archived release v0.1.0" = "https://doi.org/10.5281/zenodo.25024886"
 Source = "https://github.com/docxology/agentic-energy-ledger/tree/main/projects/active/energy_ledger"
 
 [project.optional-dependencies]

@@ -1,5 +1,5 @@
 paper:
-  version: "0.1.0"
+  version: "2026.12.29"
   title: "A technical companion to the Agentic Energy and Information Ledger"
   subtitle: "Recording usage, assumptions, and research-step evidence"
 
@@ -9,6 +9,7 @@ authors:
 publication:
   repository_url: "https://github.com/docxology/agentic-energy-ledger"
   release_status: "unreleased"
+  intended_version: "2026.12.29"
 
 metadata:
   language: "en"
@@ -18,7 +19,7 @@ manuscript_dir: "docs/manuscript"
 render:
   formats:
     pdf: true
-    html: false
+    html: true
     slides: false
     docx: false
     epub: false

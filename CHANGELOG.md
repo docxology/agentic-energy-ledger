@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [2026.12.29] (planned)
+
+### Changed
+
+- Use calendar versions for development builds and manuscripts. Preserve
+  the citation, DOI and original cover of v0.1.0.
+- Render the technical companion in PDF and HTML.
+
 ### Fixed
 
 - Match belief changes to repeated step windows and use the preceding belief
