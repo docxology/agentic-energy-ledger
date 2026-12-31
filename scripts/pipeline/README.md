@@ -33,6 +33,28 @@ uv run python scripts/pipeline/stage_09_provenance_record.py --help
 uv run python scripts/pipeline/stage_10_research_workflow.py --help
 ```
 
+## Stage 09 provenance
+
+Run from the repository root and quote the patterns so the stage expands
+them relative to the selected project.
+
+```bash
+uv run python scripts/pipeline/stage_09_provenance_record.py \
+  --project active/energy_ledger --stage render \
+  --inputs 'manuscript/**/*.md' --outputs 'output/*.pdf'
+```
+
+Each input points to the run with `depends_on`. The run points to each
+output with `produced_by`. Omit either option to record only the other
+role, or both to record the run alone. Unmatched patterns contribute no
+artifacts. The default store is `.provenance/graph.json` inside the project.
+
+Both patterns must be relative POSIX paths. A recursive `**` search skips
+linked directories. Explicitly selected links, paths outside the project
+and edges that would create a cycle are rejected before writing. The graph
+and its hard links are excluded from both roles. Use different paths for
+inputs and outputs and a distinct `--label` for a new run of the same stage.
+
 ## Notes
 
 - Each script is a **thin orchestrator** — all logic lives in `infrastructure/`.

@@ -62,13 +62,15 @@ uv run python scripts/pipeline/stage_09_provenance_record.py --project my_projec
 uv run python scripts/pipeline/stage_09_provenance_record.py \
     --project my_project \
     --stage render \
+    --inputs "manuscript/**/*.md" \
     --outputs "output/*.pdf" \
     --store-path output/.provenance/dag.json
 ```
 
-There is no `projects/{name}/manuscript/config.yaml` `provenance:` block —
-config-driven provenance is not implemented; every run is parameterized via
-CLI flags on the stage script above.
+Stage 09 reads optional `provenance.enabled`, `provenance.auto_record` and
+`provenance.store_path` settings from the project's `manuscript/config.yaml`.
+Either flag set to false skips the stage. An explicit `--store-path` overrides
+the configured path. See [pattern and graph rules](../../scripts/pipeline/README.md#stage-09-provenance).
 
 ## Key Types
 
