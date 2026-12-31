@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Reject `--project` in the repository-wide filepath audit. Previously, a
+  project selector silently produced a report for the entire repository.
+- Resolve the shell helper's project root from its own location. Keep the
+  caller's `SCRIPT_DIR` and valid absolute root aliases, and replace stale roots.
+
 ## [2026.12.29] (planned)
 
 ### Changed
