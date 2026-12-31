@@ -20,7 +20,6 @@ with layered security and steganographic techniques.
 | `hashing.py` | SHA-256/512 (any `hashlib.new` algorithm) computation, JSON manifest sidecar |
 | `encryption.py` | AES-256-GCM payload encryption, PDF password protection |
 | `kmyth_adapter.py` | Optional Kmyth/TPM validation and `.ski` sidecar sealing |
-| `kmyth/` | Git submodule: upstream NSA Kmyth C project |
 
 ## Dependencies
 
@@ -35,12 +34,15 @@ when they are absent:
 
 The root `uv sync` includes the `steganography` group by default for the maintained test gate. Minimal environments can still install it explicitly with `uv sync --group steganography`.
 
-Optional Kmyth support is not a Python dependency. Initialize and build the
-submodule only when TPM sealing is needed:
+Optional Kmyth support is not a Python dependency, and no Kmyth source tree is
+bundled in this repository. Install Kmyth (`kmyth-seal` and `kmyth-unseal`)
+from upstream and put both executables on `PATH`, or set `kmyth_binary_dir` to
+the directory that contains them, before enabling TPM sealing. A built local
+source checkout can also be supplied through `kmyth_source_dir`; it is not
+required for a system install.
 
 ```bash
-git submodule update --init --recursive infrastructure/steganography/kmyth
-make -C infrastructure/steganography/kmyth
+# With kmyth-seal and kmyth-unseal installed on PATH:
 ./secure_run.sh --validate-kmyth
 ```
 
@@ -60,7 +62,7 @@ steganography:
   overlay_text: "CONFIDENTIAL"
   overlay_opacity: 0.08
 
-  # Optional TPM sealing through the kmyth/ submodule or a system install.
+  # Optional TPM sealing through a system Kmyth install on PATH or an explicit binary directory.
   kmyth_enabled: false
   kmyth_required: false
   kmyth_pcrs: []                 # Example: [0, 2, 7]
@@ -146,18 +148,18 @@ embed_steganography(Path("paper.pdf"), config=config, title="My Paper")
 
 ### Kmyth / TPM Sealing (optional)
 
-- The `docxology/kmyth` fork (of upstream `NationalSecurityAgency/kmyth`)
-  is mounted as `infrastructure/steganography/kmyth` on the
-  `main` branch, retaining the reviewed macOS build
-  stubs (network/KMIP no-ops) and the FlushContext fix documented in
-  `AGENTS.md`.
-  The Root gitlink selects the exact reviewed commit. Its narrow logging,
-  SGX C-flag and network-header corrections are recorded in
-  [the dated software evidence](https://github.com/docxology/template/blob/main/docs/maintenance/exemplar-backlog-history.md#reviewed-kmyth-software-corrections--2026-11-12);
-  the pin does not imply TPM/SGX hardware acceptance.
+- Kmyth is not bundled with this repository. Install the `docxology/kmyth`
+  fork (of upstream `NationalSecurityAgency/kmyth`) or a compatible Kmyth
+  build and expose `kmyth-seal` and `kmyth-unseal` on `PATH`, or point
+  `kmyth_binary_dir` at their directory. The reviewed fork retains the macOS
+  build stubs (network/KMIP no-ops) and the FlushContext fix documented in
+  `AGENTS.md`; its narrow logging, SGX C-flag and network-header corrections
+  are recorded in
+  [the dated software evidence](https://github.com/docxology/template/blob/main/docs/maintenance/exemplar-backlog-history.md#reviewed-kmyth-software-corrections--2026-11-12).
+  Using Kmyth does not imply TPM/SGX hardware acceptance.
 - `secure_run.sh --validate-kmyth` checks for `kmyth-seal` and
-  `kmyth-unseal` in either `kmyth_binary_dir`, the submodule's `bin/`
-  directory, or `PATH`.
+  `kmyth-unseal` in `kmyth_binary_dir`, an optional local source checkout's
+  `bin/` directory, or `PATH`.
 - When `kmyth_enabled: true`, the processor writes `.ski` sidecars for the
   configured `kmyth_seal_artifacts` from private staged PDF and hash
   manifest bytes, before public destinations change. By default only the hash manifest is sealed.

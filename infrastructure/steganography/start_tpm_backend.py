@@ -14,7 +14,7 @@ Usage:
 Prerequisites:
     - swtpm installed: brew install swtpm
     - TPM2-TSS libraries at ~/.kmyth-prefix/lib
-    - kmyth-seal/kmyth-unseal built at infrastructure/steganography/kmyth/bin
+    - kmyth-seal/kmyth-unseal installed on PATH or supplied via --kmyth-binary-dir
     - .so symlinks for TCTI libraries (created automatically)
 
 Environment variables set by this script (use `eval "$(python3 ... start)"`):

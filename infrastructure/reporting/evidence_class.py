@@ -96,12 +96,11 @@ def unavailable_cause(root: Path) -> str:
 def uninitialized_submodules(root: Path) -> tuple[str, ...]:
     """Return declared submodule paths that are not checked out.
 
-    A submodule contributes tracked files to the stage closure (the ``kmyth``
-    subtree adds 125 of 1725 records). If one is not initialized, the stage
-    digest is silently *smaller* and will not match a receipt produced from a
-    complete checkout, so the same commit appears to have two different
-    identities. That ambiguity must be refused rather than resolved by whichever
-    checkout happened to run first.
+    A declared submodule contributes tracked files to the stage closure. If one
+    is not initialized, the stage digest is silently *smaller* and will not
+    match a receipt produced from a complete checkout, so the same commit
+    appears to have two different identities. That ambiguity must be refused
+    rather than resolved by whichever checkout happened to run first.
     """
     import subprocess
 

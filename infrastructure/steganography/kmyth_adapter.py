@@ -1,9 +1,10 @@
 """Optional adapter for the upstream Kmyth TPM sealing tools.
 
-The bundled ``kmyth/`` directory is a git submodule that provides C
-executables, not an importable Python package. This adapter keeps secure-run
-integration optional: it can validate whether the submodule has been built or
-whether Kmyth is installed on ``PATH``, and it can seal selected output
+Kmyth provides C executables (``kmyth-seal`` and ``kmyth-unseal``), not an
+importable Python package, and is not bundled in this repository. This adapter
+keeps secure-run integration optional: it can validate whether the tools are
+installed on ``PATH`` or supplied through ``kmyth_binary_dir`` / an optional
+local source checkout (``kmyth_source_dir``), and it can seal selected output
 artifacts only when a project explicitly opts in.
 """
 
@@ -102,7 +103,7 @@ class KmythSealOptions:
 
 
 def default_kmyth_source_dir() -> Path:
-    """Return the expected checkout path for the Kmyth git submodule."""
+    """Return the optional local Kmyth source checkout path."""
     return Path(__file__).resolve().parent / KMYTH_SUBMODULE_DIRNAME
 
 
@@ -113,11 +114,11 @@ def validate_kmyth_installation(
 ) -> KmythAvailability:
     """Validate that Kmyth source and command-line tools are available.
 
-    The adapter accepts either a built submodule at
-    ``infrastructure/steganography/kmyth/bin`` or an installation on ``PATH``.
-    The source checkout is reported because clean clones must initialize the
-    submodule before building, but a system install can still be used if the
-    checkout is absent.
+    The adapter accepts ``kmyth-seal`` and ``kmyth-unseal`` from
+    ``binary_dir``, an optional local source checkout at
+    ``infrastructure/steganography/kmyth/bin`` (or ``source_dir``), or ``PATH``.
+    Kmyth is not bundled with this repository; a system installation on
+    ``PATH`` is sufficient and no source checkout is required.
     """
     bin_dir = _optional_path(binary_dir)
     src_dir = _optional_path(source_dir) or default_kmyth_source_dir()
@@ -126,24 +127,24 @@ def validate_kmyth_installation(
 
     if not src_dir.exists():
         warnings.append(
-            f"Kmyth submodule source directory is missing at {src_dir}; run "
-            "`git submodule update --init --recursive` or install kmyth on PATH."
+            f"Optional Kmyth source checkout not found at {src_dir}; "
+            "install Kmyth on PATH or set kmyth_binary_dir to its bin directory."
         )
     elif not (src_dir / "README.md").exists() or not (src_dir / "Makefile").exists():
-        warnings.append(f"Kmyth source directory does not look like an initialized checkout: {src_dir}")
+        warnings.append(f"Kmyth source directory does not look like a source checkout: {src_dir}")
 
     seal_path = _resolve_tool(KMYTH_SEAL, binary_dir=bin_dir, source_dir=src_dir)
     unseal_path = _resolve_tool(KMYTH_UNSEAL, binary_dir=bin_dir, source_dir=src_dir)
 
     if seal_path is None:
         errors.append(
-            "kmyth-seal executable not found. Build the submodule with `make`, "
-            "set kmyth_binary_dir, or install kmyth on PATH."
+            "kmyth-seal executable not found. Install Kmyth on PATH, "
+            "set kmyth_binary_dir, or set kmyth_source_dir to a built source checkout."
         )
     if unseal_path is None:
         errors.append(
-            "kmyth-unseal executable not found. Build the submodule with `make`, "
-            "set kmyth_binary_dir, or install kmyth on PATH."
+            "kmyth-unseal executable not found. Install Kmyth on PATH, "
+            "set kmyth_binary_dir, or set kmyth_source_dir to a built source checkout."
         )
 
     return KmythAvailability(

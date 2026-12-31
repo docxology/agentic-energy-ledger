@@ -66,15 +66,16 @@ steganography:
 
   # ── Optional Kmyth / TPM Sealing ─────────────────────────────────────
   #
-  # Kmyth is bundled as a git submodule at infrastructure/steganography/kmyth
-  # and can also be discovered from PATH after a system install. It requires
-  # TPM 2.0 runtime support and is disabled by default because sealed .ski
-  # files are bound to the sealing TPM and selected PCR state.
+  # Kmyth is not bundled with this repository; install kmyth-seal and
+  # kmyth-unseal on PATH, or point kmyth_binary_dir at the directory that
+  # contains them. It requires TPM 2.0 runtime support and is disabled by
+  # default because sealed .ski files are bound to the sealing TPM and
+  # selected PCR state.
 
   kmyth_enabled: false          # Set true to write .ski sidecars through kmyth-seal
   kmyth_required: false         # Set true to fail secure_run.sh if Kmyth is unavailable
   # kmyth_binary_dir: ""        # Optional directory containing kmyth-seal/kmyth-unseal
-  # kmyth_source_dir: ""        # Optional override for the Kmyth source checkout
+  # kmyth_source_dir: ""        # Optional local Kmyth source checkout path
   kmyth_pcrs: []                # Example: [0, 2, 7] or "0, 2, 7"
   # kmyth_cipher: ""            # Optional kmyth-seal --cipher value
   kmyth_seal_artifacts:

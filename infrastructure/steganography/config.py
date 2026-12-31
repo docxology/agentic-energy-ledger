@@ -219,10 +219,11 @@ class SteganographyConfig:
         pdf_password: Optional password for PDF-level encryption.
         output_suffix: Suffix appended to the output filename.
         manifest_enabled: Whether to write a JSON hash manifest sidecar.
-        kmyth_enabled: Optional TPM sealing via the bundled Kmyth submodule or a system Kmyth install.
+        kmyth_enabled: Optional TPM sealing via a system Kmyth install or an explicit checkout/binary directory.
         kmyth_required: If True, missing Kmyth tools or seal failures are fatal.
         kmyth_binary_dir: Optional directory containing kmyth-seal and kmyth-unseal.
-        kmyth_source_dir: Optional Kmyth source checkout path; defaults to infrastructure/steganography/kmyth.
+        kmyth_source_dir: Optional local Kmyth source checkout path; defaults to
+            infrastructure/steganography/kmyth when present.
         kmyth_pcrs: Optional TPM PCR indexes passed to kmyth-seal.
         kmyth_cipher: Optional cipher string passed to kmyth-seal.
         kmyth_seal_artifacts: Which artifacts to seal: "hash_manifest" and/or "pdf".

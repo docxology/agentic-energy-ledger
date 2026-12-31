@@ -53,7 +53,6 @@ Chains: hashing → overlays → barcodes → metadata → encryption → manife
 | `hashing.py` | SHA-256/512, manifest JSON |
 | `encryption.py` | AES-GCM payload helpers, HMAC, AES-256 PDF password protection |
 | `kmyth_adapter.py` | Optional Kmyth/TPM validation and `.ski` sidecar sealing |
-| `kmyth/` | Git submodule for upstream `NationalSecurityAgency/kmyth` C sources |
 | `swtpm_mssim_proxy.py` | TCP proxy bridging mssim TCTI protocol to swtpm's socket protocol (macOS) |
 | `start_tpm_backend.py` | Launcher script for swtpm + proxy (init, start, stop, check) |
 
@@ -64,16 +63,16 @@ Chains: hashing → overlays → barcodes → metadata → encryption → manife
 - **`secure_run.sh`** — shell entry; `uv sync --group steganography`, then `python -m infrastructure.orchestration secure` ([`run_secure_pipeline`](../orchestration/secure_run.py)); pipeline DAG matches `./run.sh` via Python, not a `./run.sh` subprocess
 - **`infrastructure/config/secure_config.yaml`** — repository secure-run defaults
 - **`config.yaml`** — project `manuscript/config.yaml` `steganography:` section with per-technique booleans and overrides
-- **Kmyth optional preflight** — `./secure_run.sh --validate-kmyth [--project <name>]` validates `kmyth-seal` / `kmyth-unseal` from `kmyth_binary_dir`, the submodule `bin/`, or `PATH` without running the pipeline
+- **Kmyth optional preflight** — `./secure_run.sh --validate-kmyth [--project <name>]` validates `kmyth-seal` / `kmyth-unseal` from `kmyth_binary_dir`, an optional local source checkout's `bin/`, or `PATH` without running the pipeline
 
 ## Dependencies
 
 All Python dependencies are lazily imported: `pypdf`, `reportlab`, `qrcode[pil]`, `python-barcode`, `cryptography`.
 
-Kmyth is not installed by `uv sync`. It is a git submodule at
-`infrastructure/steganography/kmyth`; build it with `make -C
-infrastructure/steganography/kmyth` or install Kmyth separately on `PATH`
-before enabling `kmyth_enabled: true`.
+Kmyth is not installed by `uv sync` and is not bundled with this repository.
+Install Kmyth (`kmyth-seal` and `kmyth-unseal`) on `PATH`, set
+`kmyth_binary_dir`, or build an optional local source checkout and point
+`kmyth_source_dir` at it before enabling `kmyth_enabled: true`.
 
 ## TPM Backend Setup (macOS)
 
@@ -87,7 +86,7 @@ swtpm's native socket protocol.
 1. **swtpm**: `brew install swtpm`
 2. **TPM2-TSS libraries**: Built at `~/.kmyth-prefix/lib` (headers at
    `~/.kmyth-prefix/include`)
-3. **Kmyth binaries**: Built at `infrastructure/steganography/kmyth/bin/`
+3. **Kmyth binaries**: Installed on `PATH` or supplied through `kmyth_binary_dir` / an optional local source checkout
 
 ### Quick Start
 
@@ -95,9 +94,9 @@ swtpm's native socket protocol.
 # Start the TPM backend (swtpm + proxy)
 eval "$(uv run python infrastructure/steganography/start_tpm_backend.py start)"
 
-# Run the pipeline with Kmyth sealing
+# Run the pipeline with Kmyth sealing (binaries on PATH or in kmyth_binary_dir)
 uv run python projects/templates/template_redacted_report/scripts/generate_dev_variants.py \
-    --kmyth-binary-dir infrastructure/steganography/kmyth/bin \
+    --kmyth-binary-dir ~/.kmyth-prefix/bin \
     --kmyth-timeout-seconds 15
 
 # Stop the TPM backend when done
@@ -134,10 +133,10 @@ kmyth-seal → mssim TCTI → [proxy:2321/2322] → [swtpm:3321/3322]
 
 The upstream kmyth-seal does not flush transient TPM objects (storage
 keys) after sealing, which exhausts swtpm's limited transient object
-slots (~3) on the next invocation. The kmyth source at
-`kmyth/src/tpm/kmyth_seal_unseal_impl.c` has been patched to call
+slots (~3) on the next invocation. The reviewed `docxology/kmyth` fork
+patches `src/tpm/kmyth_seal_unseal_impl.c` to call
 `Tss2_Sys_FlushContext` for the storage key handle before
-`free_tpm2_resources`.
+`free_tpm2_resources`; verify that fix when building your own source checkout.
 
 ### Environment Variables
 
