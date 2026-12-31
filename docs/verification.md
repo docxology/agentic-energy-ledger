@@ -19,6 +19,7 @@ uv run python scripts/pipeline/stage_02_analysis.py --project active/energy_ledg
 | --- | --- |
 | Project tests and coverage floor | `uv run pytest projects/active/energy_ledger/tests --cov=projects/active/energy_ledger/src --cov-fail-under=90` |
 | Shell helper roots | `uv run python -m pytest tests/test_bash_utils.py -q` sources the helper in Bash with a conflicting `CDPATH`. It checks that `SCRIPT_DIR` stays intact and child processes receive the checkout root in `PROJECT_ROOT`. |
+| Filepath audit | `uv run python -m pytest tests/test_audit_filepaths.py -q` checks the repository-wide scan, JSON report and rejection of unsupported project filters before writing output. |
 | Root standard contract and version mapping | `uv run python -m pytest tests/test_repository_standard.py -q` |
 | Analysis regeneration | `uv run python scripts/pipeline/stage_02_analysis.py --project active/energy_ledger`; deterministic text artifacts are compared by CI |
 | Manuscript sources | eight files listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no placeholders |
