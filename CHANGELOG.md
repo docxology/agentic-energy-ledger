@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Include the Energy Ledger project tests in default pytest discovery from
+  the repository root. The explicit CI coverage command is unchanged.
 - Reject `--project` in the repository-wide filepath audit. Previously, a
   project selector silently produced a report for the entire repository.
 - Resolve the shell helper's project root from its own location. Keep the

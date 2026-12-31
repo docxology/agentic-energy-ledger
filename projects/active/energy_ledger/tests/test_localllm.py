@@ -1,11 +1,10 @@
-"""Local-LLM measurement + calibration against a real loopback Ollama-protocol server (see conftest)."""
+"""Local-LLM measurement + calibration against a real loopback Ollama-protocol server (see loopback)."""
 
 from __future__ import annotations
 
 import time
 
 import pytest
-from conftest import IDLE_W, J_OUT, J_PROMPT, LOAD_W, FakeOllama
 
 from energy_ledger import (
     CommandSource,
@@ -26,6 +25,8 @@ from energy_ledger import (
 from energy_ledger.energy import Band
 from energy_ledger.localllm import make_prompt
 from energy_ledger.power import RaplSource, rapl_available
+
+from .loopback import IDLE_W, J_OUT, J_PROMPT, LOAD_W, FakeOllama
 
 
 def test_power_sampler_integrates_constant_power() -> None:

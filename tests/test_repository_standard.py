@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +15,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _toml(rel: str) -> dict:
     return tomllib.loads((ROOT / rel).read_text(encoding="utf-8"))
+
+
+def test_default_discovery_includes_repository_and_ledger(pytestconfig: pytest.Config) -> None:
+    """Each suite must be discoverable from the root without an explicit path."""
+    paths = pytestconfig.getini("testpaths")
+    assert set(paths) == {"tests", "projects/active/energy_ledger/tests"}
+    for path in paths:
+        assert any((ROOT / path).rglob("test_*.py")), path
 
 
 def test_required_docs_exist() -> None:
@@ -69,9 +78,7 @@ def test_development_builds_and_manuscripts_share_a_calendar_version() -> None:
         assert "doi" not in config["publication"]
     for output in "pdf", "html":
         assert companion["render"]["formats"][output] is True
-    for metadata in (
-        _yaml(ROOT / "CITATION.cff"), _json(ROOT / ".zenodo.json"), _json(ROOT / "codemeta.json")
-    ):
+    for metadata in (_yaml(ROOT / "CITATION.cff"), _json(ROOT / ".zenodo.json"), _json(ROOT / "codemeta.json")):
         assert metadata["version"] == version
         assert not {"doi", "date-released", "publication_date", "identifier"}.intersection(metadata)
     headings = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()
