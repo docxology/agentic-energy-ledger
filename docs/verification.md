@@ -5,7 +5,14 @@ and manuscripts track the development version. The project citation and
 archive metadata retain the published edition. See the
 [version guide](guides/versioning-and-releases.md).
 
-Run these checks from a clean development checkout.
+Run these checks from the repository root in a clean development checkout.
+After `uv sync --locked`, use `uv run pytest` for both the repository checks
+and the Energy Ledger tests. The project tests use a local loopback server.
+Use `uv run pytest --collect-only -q` to inspect the selection without
+running the tests.
+
+The explicit project command below matches CI and enforces its coverage
+floor. A plain pytest run covers both suites without enforcing that floor.
 
 ```bash
 uv sync --locked
@@ -17,6 +24,7 @@ uv run python scripts/pipeline/stage_02_analysis.py --project active/energy_ledg
 
 | Surface | Verified by |
 | --- | --- |
+| Default test discovery | `uv run pytest` includes `tests/` and `projects/active/energy_ledger/tests/`. |
 | Project tests and coverage floor | `uv run pytest projects/active/energy_ledger/tests --cov=projects/active/energy_ledger/src --cov-fail-under=90` |
 | Shell helper roots | `uv run python -m pytest tests/test_bash_utils.py -q` sources the helper in Bash with a conflicting `CDPATH`. It checks that `SCRIPT_DIR` stays intact and child processes receive the checkout root in `PROJECT_ROOT`. |
 | Filepath audit | `uv run python -m pytest tests/test_audit_filepaths.py -q` checks the repository-wide scan, JSON report and rejection of unsupported project filters before writing output. |

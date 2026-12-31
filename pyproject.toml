@@ -287,7 +287,7 @@ include = [
 # Pytest configuration (consolidated from pytest.ini)
 # projects/templates/template_code_project/src is the canonical example project; add other project src/ paths here if needed
 pythonpath = [".", "infrastructure", "projects/templates/template_code_project/src"]
-testpaths = ["tests", "tests/integration"]
+testpaths = ["tests", "projects/active/energy_ledger/tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
