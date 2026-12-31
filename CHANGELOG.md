@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- Treat Kmyth as an optional system installation instead of declaring a
+  missing git submodule. Remove the empty `.gitmodules` declaration and update
+  the steganography guide, adapter messages, and configuration comments.
 - Include the Energy Ledger project tests in default pytest discovery from
   the repository root. The explicit CI coverage command is unchanged.
 - Reject `--project` in the repository-wide filepath audit. Previously, a

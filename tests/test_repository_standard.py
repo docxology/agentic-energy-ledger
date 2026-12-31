@@ -133,3 +133,16 @@ def test_relative_links_in_documentation_index_and_script_guides() -> None:
                     if not (page.parent / unquote(url.path)).exists():
                         missing.append(f"{page.relative_to(ROOT)}:{number} -> {href}")
     assert not missing, "\n".join(missing)
+
+
+def test_kmyth_is_documented_as_an_optional_system_install() -> None:
+    """Kmyth must not be declared as a submodule when no gitlink exists."""
+    assert not (ROOT / ".gitmodules").exists()
+    readme = (ROOT / "infrastructure/steganography/README.md").read_text(encoding="utf-8")
+    agents = (ROOT / "infrastructure/steganography/AGENTS.md").read_text(encoding="utf-8")
+    adapter = (ROOT / "infrastructure/steganography/kmyth_adapter.py").read_text(encoding="utf-8")
+    for text in (readme, agents, adapter):
+        assert "git submodule" not in text.lower()
+        assert "gitlink" not in text.lower()
+    assert "not bundled" in readme
+    assert "PATH" in readme and "kmyth_binary_dir" in readme

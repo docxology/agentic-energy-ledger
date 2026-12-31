@@ -60,7 +60,9 @@ overlay_bytes = create_watermark_overlay(page_width=612, page_height=792, text="
 ## Kmyth TPM Sealing (`kmyth_adapter.py`)
 
 Optional TPM-backed sealing of hash manifests and steganography PDFs
-into `.ski` sidecar files using the Kmyth toolkit.
+into `.ski` sidecar files using the Kmyth toolkit. Kmyth is not bundled;
+install `kmyth-seal` and `kmyth-unseal` on `PATH` or supply their directory
+through `binary_dir` / `kmyth_binary_dir`.
 
 ```python
 from infrastructure.steganography.kmyth_adapter import (
@@ -69,15 +71,15 @@ from infrastructure.steganography.kmyth_adapter import (
     validate_kmyth_installation,
 )
 
-# Validate that kmyth-seal/kmyth-unseal are available
-avail = validate_kmyth_installation(binary_dir="infrastructure/steganography/kmyth/bin")
+# Validate that kmyth-seal/kmyth-unseal are available on PATH
+avail = validate_kmyth_installation()
 print(avail.summary())
 
 # Seal a file (requires running TPM backend on macOS)
 ski_path = seal_file_with_kmyth(
     Path("output.pdf"),
     options=KmythSealOptions(
-        binary_dir=Path("infrastructure/steganography/kmyth/bin"),
+        binary_dir=Path.home() / ".kmyth-prefix" / "bin",
         tcti_config="mssim:host=127.0.0.1,port=2321",
         timeout_seconds=15,
     ),
@@ -94,7 +96,7 @@ eval "$(uv run python infrastructure/steganography/start_tpm_backend.py start)"
 
 # Run pipeline with Kmyth sealing
 uv run python projects/templates/template_redacted_report/scripts/generate_dev_variants.py \
-    --kmyth-binary-dir infrastructure/steganography/kmyth/bin
+    --kmyth-binary-dir ~/.kmyth-prefix/bin
 
 # Stop when done
 uv run python infrastructure/steganography/start_tpm_backend.py stop
