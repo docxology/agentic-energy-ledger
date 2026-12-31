@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from pathlib import PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts import ensure_repo_root_on_path  # noqa: E402
@@ -30,44 +29,11 @@ from infrastructure.core.project_paths import resolve_project_root, validate_pro
 from infrastructure.provenance import (  # noqa: E402
     Provenance,
     RunNode,
-    ArtifactNode,
     EdgeRelation,
 )
+from infrastructure.provenance.artifacts import project_file, stage_artifacts, validate_stage_edges  # noqa: E402
 
 logger = get_logger(__name__)
-
-
-def _confined_project_path(project_dir: Path, value: str, *, label: str) -> Path:
-    """Resolve a project-relative store or glob path without symlink escapes."""
-    if not isinstance(value, str) or not value or "\x00" in value or "\\" in value:
-        raise ValueError(f"{label} must be a non-empty relative POSIX path")
-    normalized = value.strip()
-    parts = PurePosixPath(normalized).parts
-    if normalized.startswith("/") or any(part in {"", ".", ".."} for part in parts):
-        raise ValueError(f"{label} must remain inside the project root")
-    root = project_dir.resolve()
-    raw = root.joinpath(*parts)
-    resolved = raw.resolve(strict=False)
-    try:
-        resolved.relative_to(root)
-    except ValueError as exc:
-        raise ValueError(f"{label} escapes the project root") from exc
-    current = root
-    for part in parts:
-        current = current / part
-        if current.is_symlink():
-            raise ValueError(f"{label} may not contain symlinks: {current}")
-    return raw
-
-
-def _validate_relative_pattern(value: str, *, label: str) -> str:
-    """Reject absolute or traversal-bearing input/output glob patterns."""
-    if not isinstance(value, str) or not value or "\x00" in value or "\\" in value:
-        raise ValueError(f"{label} must be a relative POSIX glob")
-    parts = PurePosixPath(value.strip()).parts
-    if value.startswith("/") or any(part in {"", ".", ".."} for part in parts):
-        raise ValueError(f"{label} must be a relative POSIX glob without traversal")
-    return value
 
 
 def main() -> int:
@@ -97,7 +63,11 @@ def main() -> int:
         return 2
 
     # Load config
-    config_path = project_dir / "manuscript" / "config.yaml"
+    try:
+        config_path = project_file(project_dir, "manuscript/config.yaml", label="config")
+    except (OSError, ValueError) as exc:
+        logger.error("Invalid provenance configuration path: %s", exc)
+        return 1
     store_path = args.store_path
     auto_record = True
 
@@ -111,7 +81,7 @@ def main() -> int:
                 logger.info("Provenance not enabled in config — skipping")
                 return 2
             auto_record = pc.get("auto_record", True)
-            if not store_path:
+            if store_path is None:
                 configured_store = pc.get("store_path", ".provenance/graph.json")
                 if not isinstance(configured_store, str):
                     raise ValueError("provenance.store_path must be a relative string")
@@ -124,57 +94,38 @@ def main() -> int:
         logger.info("auto_record is disabled — skipping")
         return 2
 
-    if not store_path:
+    if store_path is None:
         store_path = ".provenance/graph.json"
 
     try:
-        store_path = str(_confined_project_path(project_dir, store_path, label="store path"))
-    except ValueError as exc:
-        logger.error("Invalid provenance store path: %s", exc)
+        graph = project_file(project_dir, store_path, label="store path")
+        inputs, outputs = stage_artifacts(project_dir, graph, args.inputs, args.outputs)
+    except (OSError, ValueError) as exc:
+        logger.error("Invalid provenance paths: %s", exc)
         return 1
 
-    # Record the run node
-    store = Provenance.with_path(Path(store_path).parent, filename=Path(store_path).name)
-    run = store.record(
-        RunNode.create(
-            label=args.label or f"Pipeline: {args.stage}",
-            command=args.stage,
-            metadata={"project": args.project},
-        )
+    run = RunNode.create(
+        label=args.label or f"Pipeline: {args.stage}",
+        command=args.stage,
+        metadata={"project": args.project},
     )
+    store = Provenance.with_path(graph.parent, filename=graph.name)
+    try:
+        validate_stage_edges(store.query(), run, inputs, outputs)
+    except ValueError as exc:
+        logger.error("Invalid provenance edges: %s", exc)
+        return 1
+
+    store.record(run)
     logger.info(f"Recorded run node: {run.node_id}")
 
-    # Record outputs if glob given
-    if args.outputs:
-        import glob as glob_mod
-
-        try:
-            output_pattern = _validate_relative_pattern(args.outputs, label="outputs")
-        except ValueError as exc:
-            logger.error("Invalid output pattern: %s", exc)
-            return 1
-        for path_str in glob_mod.glob(str(project_dir / output_pattern), recursive=True):
-            p = Path(path_str)
-            if p.is_file():
-                if p.is_symlink():
-                    logger.error("Unsafe output path: symlinks are not recorded: %s", p)
-                    return 1
-                try:
-                    _confined_project_path(
-                        project_dir, str(p.resolve().relative_to(project_dir.resolve())), label="output"
-                    )
-                except ValueError as exc:
-                    logger.error("Unsafe output path: %s", exc)
-                    return 1
-                art = store.record(
-                    ArtifactNode.create(
-                        label=p.name,
-                        path=str(p.relative_to(project_dir)),
-                        size_bytes=p.stat().st_size,
-                    )
-                )
-                store.link(run.node_id, art.node_id, EdgeRelation.produced_by)
-                logger.info(f"  Produced: {p.name} ({art.node_id})")
+    for artifact in inputs:
+        store.record(artifact)
+        store.link(artifact.node_id, run.node_id, EdgeRelation.depends_on)
+    for artifact in outputs:
+        store.record(artifact)
+        store.link(run.node_id, artifact.node_id, EdgeRelation.produced_by)
+        logger.info(f"  Produced: {artifact.label} ({artifact.node_id})")
 
     log_success(f"Provenance recorded for stage: {args.stage}")
     return 0

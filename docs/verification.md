@@ -25,6 +25,11 @@ uv run python scripts/pipeline/stage_02_analysis.py --project active/energy_ledg
 | Manuscript sources | eight files listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no placeholders |
 | Versioning | The root tests check both lockfiles, manuscript and development metadata, plus the citation, release notes and archived DOI for v0.1.0. |
 
+Run `uv run python -m pytest tests/test_stage09_inputs.py -q` to verify
+[Stage 09](../scripts/pipeline/README.md#stage-09-provenance). The tests use
+real temporary stores and check edge direction, repeated runs, recursive
+matches, link handling, custom graph paths and unchanged stores on invalid input.
+
 Follow the [companion instructions](manuscript/README.md) to validate both PDF and HTML.
 Rendered outputs stay under ignored paths or the tracked release artifacts and
 must not be hand-edited.
