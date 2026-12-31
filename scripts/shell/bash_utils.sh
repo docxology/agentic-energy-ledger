@@ -38,16 +38,10 @@ readonly BOX_L='├'
 readonly BOX_R='┤'
 readonly BOX_X='┼'
 
-# Get script directory and repo root
-# When sourced, BASH_SOURCE[1] is the script that sourced this file
-# BASH_SOURCE[0] is this file (bash_utils.sh)
-sourcing_script="${BASH_SOURCE[1]:-${BASH_SOURCE[0]}}"
-SCRIPT_DIR="$(cd "$(dirname "$sourcing_script")" && pwd)"
-
-# Keep a caller's explicit root. This helper lives in scripts/shell/ regardless
-# of the working directory or the location of the script sourcing it.
-if [[ -z "${REPO_ROOT:-}" ]]; then
-    REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+# Keep absolute paths (including symlinks) to this checkout. An inherited
+# root can name another checkout, and SCRIPT_DIR belongs to the caller.
+if [[ ${REPO_ROOT:-} != /* || ! "$REPO_ROOT" -ef "$(dirname -- "${BASH_SOURCE[0]}")/../.." ]]; then
+    REPO_ROOT="$(CDPATH='' cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)" || return 1
 fi
 
 # Export for subprocess use
