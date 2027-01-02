@@ -14,7 +14,13 @@ from energy_ledger.information import Belief
 from energy_ledger.models import Step
 from energy_ledger.steps import run_step
 from energy_ledger.store import Ledger, LedgerError
-from energy_ledger.transcript import find_session_transcripts, parse_transcript, usage_from_json, usage_to_json
+from energy_ledger.transcript import (
+    deduplicate_usage,
+    find_session_transcripts,
+    parse_transcript,
+    usage_from_json,
+    usage_to_json,
+)
 
 
 def _open_file(led: Ledger) -> Path:
@@ -121,11 +127,11 @@ def _expand(transcripts: list[str]) -> list[Path]:
 
 
 def _cmd_report(a: argparse.Namespace, led: Ledger) -> int:
-    usages = parse_transcript(_expand(a.transcripts))
-    for uj in a.usage_json:
-        usages += usage_from_json(Path(uj).read_text())
+    usages = [usage for path in a.usage_json for usage in usage_from_json(Path(path).read_text())]
+    # Transcript metadata takes precedence when a request also appears in an export.
+    usages.extend(parse_transcript(_expand(a.transcripts)))
     model = EnergyModel.from_dict(json.loads(Path(a.energy_model).read_text())) if a.energy_model else EnergyModel()
-    rep = build_report(led, usages, model)
+    rep = build_report(led, deduplicate_usage(usages), model)
     text = report_json(rep) if a.format == "json" else render_markdown(rep)
     if a.out:
         Path(a.out).write_text(text)

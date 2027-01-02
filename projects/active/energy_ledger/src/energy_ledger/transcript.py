@@ -9,7 +9,8 @@ request). Sub-agent transcripts are included when passed as extra paths.
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
@@ -46,9 +47,7 @@ def _max(a: TokenUsage, b: TokenUsage) -> TokenUsage:
     )
 
 
-def parse_transcript(paths: Iterable[Path | str]) -> list[UsageRecord]:
-    """Deduplicated usage records sorted by time. Unparseable lines are skipped, not guessed."""
-    seen: dict[str, UsageRecord] = {}
+def _transcript_records(paths: Iterable[Path | str]) -> Iterator[UsageRecord]:
     for path in paths:
         for line in Path(path).read_text().splitlines():
             try:
@@ -77,21 +76,32 @@ def parse_transcript(paths: Iterable[Path | str]) -> list[UsageRecord]:
                 )
             except (KeyError, TypeError, ValueError, json.JSONDecodeError):
                 continue
-            old = seen.get(rec.message_id)
-            if old is None:
-                seen[rec.message_id] = rec
-            else:  # same request again: merge cumulative usage, keep earliest timestamp
-                seen[rec.message_id] = UsageRecord(
-                    rec.message_id,
-                    rec.model,
-                    min(old.timestamp, rec.timestamp),
-                    _max(old.usage, rec.usage),
-                    rec.session_id,
-                    rec.sidechain,
-                    rec.advisor_model,
-                    rec.effort,
-                )
-    return sorted(seen.values(), key=lambda r: r.timestamp)
+            yield rec
+
+
+def deduplicate_usage(records: Iterable[UsageRecord]) -> list[UsageRecord]:
+    """Merge cumulative usage for each message ID and sort by earliest time."""
+    seen: dict[str, UsageRecord] = {}
+    unidentified: list[UsageRecord] = []
+    for record in records:
+        key = record.message_id
+        if not key:
+            unidentified.append(record)
+            continue
+        old = seen.get(key)
+        if old is not None:
+            record = replace(
+                record,
+                timestamp=min(old.timestamp, record.timestamp),
+                usage=_max(old.usage, record.usage),
+            )
+        seen[key] = record
+    return sorted([*seen.values(), *unidentified], key=lambda record: record.timestamp)
+
+
+def parse_transcript(paths: Iterable[Path | str]) -> list[UsageRecord]:
+    """Deduplicated usage records sorted by time. Unparseable lines are skipped, not guessed."""
+    return deduplicate_usage(_transcript_records(paths))
 
 
 def find_session_transcripts(session_dir: Path | str) -> list[Path]:
