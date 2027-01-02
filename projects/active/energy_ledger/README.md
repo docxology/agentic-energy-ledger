@@ -44,6 +44,10 @@ energy-ledger --ledger output/ledger/ledger.jsonl verify
 energy-ledger --ledger output/ledger/ledger.jsonl report --usage-json data/creation_usage.json
 ```
 
+Reports merge overlapping transcript and usage-export records by provider
+message ID. They keep the earliest timestamp and the largest reported
+count for each token category. Records with an empty ID remain separate.
+
 ## Data dictionary
 
 | file | fields |

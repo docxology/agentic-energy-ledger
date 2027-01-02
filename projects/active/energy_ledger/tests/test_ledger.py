@@ -133,6 +133,52 @@ def _ledger_with_steps(tmp_path: Path) -> Ledger:
     return led
 
 
+def test_cli_report_deduplicates_overlapping_inputs(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from energy_ledger.cli import main
+
+    ledger = _ledger_with_steps(tmp_path)
+    model = "claude-sonnet-5-5"
+    transcript = tmp_path / "session.jsonl"
+    transcript.write_text(
+        "\n".join(
+            [
+                _line("first", model, T0 + 1, 5, 50),
+                _line("second", model, T0 + 11, 7, 20),
+            ]
+        )
+    )
+    export = tmp_path / "usage.json"
+    args = ["--ledger", str(ledger.path)]
+    assert main([*args, "export-usage", "--transcripts", str(transcript), "--out", str(export)]) == 0
+    capsys.readouterr()
+
+    command = [*args, "report", "--format", "json"]
+    assert main([*command, "--usage-json", str(export)]) == 0
+    expected = json.loads(capsys.readouterr().out)
+    assert expected["total"]["requests"] == 2
+    assert expected["total"]["tokens"][model]["output"] == 70
+
+    assert main([*command, "--usage-json", str(export), str(export), "--transcripts", str(transcript)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result == expected
+
+
+def test_cli_report_keeps_distinct_records_with_empty_ids(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from energy_ledger.cli import main
+
+    ledger = _ledger_with_steps(tmp_path)
+    export = tmp_path / "unidentified.json"
+    rows = [
+        {"message_id": "", "model": "claude-sonnet-5-5", "timestamp": T0 + i, "usage": {"output": i}}
+        for i in (1, 2)
+    ]
+    export.write_text(json.dumps(rows))
+    assert main(["--ledger", str(ledger.path), "report", "--usage-json", str(export), "--format", "json"]) == 0
+    total = json.loads(capsys.readouterr().out)["total"]
+    assert total["requests"] == 2
+    assert total["tokens"]["claude-sonnet-5-5"]["output"] == 3
+
+
 def test_report_attributes_tokens_to_step_windows(tmp_path: Path) -> None:
     f = tmp_path / "s.jsonl"
     f.write_text(
